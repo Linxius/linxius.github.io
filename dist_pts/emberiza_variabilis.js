@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["emberiza_variabilis"]=[[216,330,1],[288,26,1],[288,54,2],[347,352,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["emberiza_variabilis"]=[[216,332,1],[290,28,1],[290,56,2],[349,342,1]];

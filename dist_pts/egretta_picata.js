@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["egretta_picata"]=[[271,152,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["egretta_picata"]=[[272,156,1]];

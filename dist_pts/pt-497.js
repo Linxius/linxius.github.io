@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[497]=["台湾省花莲县"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[497]=["-售票处","130团场","[位置]","祥云湖公园","胡杨水韵旅游景区","胡杨水韵景区","胡杨河大酒店(胡杨河市)"];

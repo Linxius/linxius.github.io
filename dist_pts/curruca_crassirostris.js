@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["curruca_crassirostris"]=[[204,0,1],[566,38,2]];
+(window.__SP_PTS=window.__SP_PTS||{})["curruca_crassirostris"]=[[204,0,1],[570,39,2]];

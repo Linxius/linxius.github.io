@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["phylloscopus_occipitalis"]=[[566,20,3]];
+(window.__SP_PTS=window.__SP_PTS||{})["phylloscopus_occipitalis"]=[[570,20,3],[570,21,1],[570,22,3]];

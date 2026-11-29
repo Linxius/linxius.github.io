@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["phylloscopus_ijimae"]=[[277,42,1],[442,40,5],[442,259,1],[575,138,9]];
+(window.__SP_PTS=window.__SP_PTS||{})["phylloscopus_ijimae"]=[[279,45,1],[445,36,6],[445,256,1],[579,136,9]];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["nisaetus_cirrhatus"]=[[266,107,1],[266,201,1],[358,100,1],[390,92,1],[512,32,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["nisaetus_cirrhatus"]=[[267,101,1],[267,193,1],[360,103,1],[393,94,1],[516,32,1]];

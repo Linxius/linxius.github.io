@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["glareola_nordmanni"]=[[68,0,1],[306,2,1],[306,30,1],[306,80,1],[451,129,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["glareola_nordmanni"]=[[68,0,1],[308,2,1],[308,31,1],[308,83,1],[454,128,1]];

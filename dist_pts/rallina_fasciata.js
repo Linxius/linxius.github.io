@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["rallina_fasciata"]=[[274,58,1],[274,107,2],[274,163,1],[512,3,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["rallina_fasciata"]=[[275,66,1],[275,113,2],[275,171,1],[516,2,2],[516,3,1]];

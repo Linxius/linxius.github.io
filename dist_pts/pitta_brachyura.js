@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["pitta_brachyura"]=[[227,255,1],[399,104,1],[399,284,3],[520,206,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["pitta_brachyura"]=[[227,255,1],[402,101,1],[402,272,3],[524,205,1]];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["otus_elegans"]=[[79,0,1],[575,0,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["otus_elegans"]=[[79,0,1],[579,0,1]];
