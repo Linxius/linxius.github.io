@@ -313,6 +313,9 @@ function startMap() {
   var DEFAULT_DAYS = 7;
   var RANK_LIMIT = 30;      // 补点顺序展示条数（面板可滚动）
   var RANK_MARK_LIMIT = 10; // 地图气泡上显示序号的数量
+  // 下拉固定置顶：本地主要观鸟区域
+  var PROV_PRIORITY = ['广东省', '福建省'];
+  var CITY_PRIORITY = ['深圳市', '广州市', '福州市', '厦门市'];
   var palette = ['#e6194b', '#4363d8', '#f58231', '#42d4f4', '#f032e6', '#3cb44b', '#911eb4', '#ffe119',
                  '#46f0f0', '#bcf60c', '#008080', '#9a6324', '#808000', '#800000', '#000075', '#808080'];
 
@@ -1126,7 +1129,15 @@ function startMap() {
     var all = document.createElement('option');
     all.value = ''; all.textContent = '全国' + (total ? '（' + total + '种）' : '');
     selProv.appendChild(all);
-    Object.keys(CH).sort().forEach(function(p) {
+    Object.keys(CH).sort(function(a, b) {
+      var pa = PROV_PRIORITY.indexOf(a), pb = PROV_PRIORITY.indexOf(b);
+      if ((pa >= 0 || pb >= 0) && pa !== pb) {
+        return (pa >= 0 ? pa : 999) - (pb >= 0 ? pb : 999);
+      }
+      var na = counts ? setSize(counts[a]) : 0;
+      var nb = counts ? setSize(counts[b]) : 0;
+      return (nb - na) || a.localeCompare(b, 'zh');
+    }).forEach(function(p) {
       var o = document.createElement('option');
       o.value = p;
       var n = counts ? setSize(counts[p]) : 0;
@@ -1148,7 +1159,15 @@ function startMap() {
       if (prov && d.province !== prov) return;
       if (d.city) cities[d.city] = 1;
     });
-    Object.keys(cities).sort().forEach(function(name) {
+    Object.keys(cities).sort(function(a, b) {
+      var pa = CITY_PRIORITY.indexOf(a), pb = CITY_PRIORITY.indexOf(b);
+      if ((pa >= 0 || pb >= 0) && pa !== pb) {
+        return (pa >= 0 ? pa : 999) - (pb >= 0 ? pb : 999);
+      }
+      var na = counts ? setSize(counts[a]) : 0;
+      var nb = counts ? setSize(counts[b]) : 0;
+      return (nb - na) || a.localeCompare(b, 'zh');
+    }).forEach(function(name) {
       var o = document.createElement('option');
       o.value = name;
       var n = counts ? setSize(counts[name]) : 0;
