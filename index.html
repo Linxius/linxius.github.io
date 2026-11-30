@@ -84,6 +84,10 @@
     #birdPanel{left:0;right:0;bottom:0;width:auto;max-height:55vh;border-radius:14px 14px 0 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px rgba(0,0,0,.2);}
     #birdPanel .drawer-bar{display:block;width:40px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 10px;}
     #birdPanel .panel-title{font-size:14px;}
+    /* 头部（含右上角 ×）固定，长列表下滑后仍可关闭 */
+    #birdPanel .panel-head{position:sticky;top:-12px;z-index:3;background:#fff;
+      margin:-12px -16px 0;padding:12px 16px 8px;border-bottom:1px solid #f2f2f2;
+      border-radius:14px 14px 0 0;}
     #birdPanel .tag{margin:0 5px 5px 0;padding:3px 7px;}
   }
 </style>
@@ -318,6 +322,7 @@ function startMap() {
   var DEFAULT_DAYS = 7;
   var RANK_LIMIT = 30;      // 层级显示 / 贪心排序面板条数
   var COUNT_LIMIT = 50;     // 所有鸟点：直接列出鸟种数前 50 个点位
+  var rankItems = [];       // 推荐榜列表（全国模式下是具体点位，地图是省聚合）
   var RANK_MARK_LIMIT = 10; // 地图气泡上显示序号的数量
   // 下拉固定置顶：本地主要观鸟区域
   var PROV_PRIORITY = ['广东省', '福建省'];
@@ -515,7 +520,7 @@ function startMap() {
 
   // 互补分析：按当前筛选范围（全国/省/市）分组，计算独有种 / 互补价值 / 补点优先级
   // 排位覆盖全部点位（relPos 用于相对着色），面板只展示前 RANK_LIMIT（全国为省数）
-  function computeComplement(list, groupKey, skipGreedy) {
+  function computeComplement(list, groupKey, skipGreedy, poolCap) {
     var groups = {};
     list.forEach(function(d) {
       var c = groupKey || '全国';
@@ -555,6 +560,7 @@ function startMap() {
       var pool = group.slice().sort(function(a, b) {
         return (b.value[2] + b.value[3]) - (a.value[2] + a.value[3]);
       });
+      if (poolCap && pool.length > poolCap) pool = pool.slice(0, poolCap);
       var order = [];
       // 贪心排满全部点（不再只排前 N），颜色按相对排位；非贪心模式只保留统计
       for (var step = 0; !skipGreedy && step < pool.length; step++) {
@@ -918,7 +924,7 @@ function startMap() {
   }
 
   function renderRankPanel() {
-    var isNation = currentList.length > 0 && currentList[0].isAgg;
+    var isNation = rankItems.length > 0 && !!rankItems[0].isAgg;
     var isCount = selRankMode.value === 'count';
     var isGreedy = selRankMode.value === 'greedy';
     updateRankBack();
@@ -927,7 +933,7 @@ function startMap() {
       : scopeLabel + (isCount ? '鸟种数排名（前 50）'
         : (isGreedy ? '补点顺序（贪心）' : '鸟点排行（鸟种数）'));
     var limit = isCount ? COUNT_LIMIT : RANK_LIMIT;
-    var ranked = currentList.filter(function(d) {
+    var ranked = rankItems.filter(function(d) {
       return d.coverRank && (isNation || d.coverRank <= limit);
     }).sort(function(a, b) { return a.coverRank - b.coverRank; });
     if (!ranked.length) {
@@ -1084,27 +1090,59 @@ function startMap() {
       : region;
     // 层级显示时全国视图按省聚合成一个点（约 34 个），点击下钻；
     // 「所有鸟点」「贪心排序」不聚合，直接在全国范围排点位
-    var nationwide = !prov && !city && selRankMode.value === 'level';
-    currentList = nationwide ? aggregateByProvince(pointList) : pointList;
-    computeComplement(currentList, scopeKey, selRankMode.value !== 'greedy');
-    if (selRankMode.value !== 'greedy') {
+    var nationwide = !prov && !city;
+    // 全国地图始终按省聚合（约 35 个气泡），避免 3000+ 点位渲染卡顿；
+    // 推荐列表仍按各自模式排具体点位
+    var mapList = nationwide ? aggregateByProvince(pointList) : pointList;
+    var panelItems = (nationwide && selRankMode.value === 'level') ? mapList : pointList;
+    var isGreedyMode = selRankMode.value === 'greedy';
+    computeComplement(panelItems, scopeKey, !isGreedyMode,
+                      (nationwide && isGreedyMode) ? 400 : 0);
+    if (!isGreedyMode) {
       // 按当前筛选下「单点鸟种数」排序：普通点位看自身种数，
       // 省级聚合行看该省单点最好成绩（与省市下拉排序口径一致）
       var rankKey = function(d) {
         return d.isAgg ? (d.maxPt || 0) : (d.value[2] + d.value[3]);
       };
-      var byCount = currentList.slice().sort(function(a, b) {
+      var byCount = panelItems.slice().sort(function(a, b) {
         return (rankKey(b) - rankKey(a)) || (b.value[2] - a.value[2])
           || (b.value[3] - a.value[3]);
       });
+      if (nationwide && selRankMode.value === 'count') {
+        byCount = byCount.slice(0, COUNT_LIMIT);
+      }
       var nn = byCount.length;
       byCount.forEach(function(d, i) {
         d.coverRank = i + 1;
         d.coverGain = rankKey(d);
         d.relPos = nn > 1 ? i / (nn - 1) : 0;
       });
+      panelItems = byCount;
+    } else if (nationwide) {
+      var capped = panelItems.filter(function(d) { return d.coverRank; })
+        .sort(function(a, b) { return a.coverRank - b.coverRank; })
+        .slice(0, RANK_LIMIT);
+      var cn = capped.length;
+      capped.forEach(function(d, i) {
+        d.coverRank = i + 1;
+        d.relPos = cn > 1 ? i / (cn - 1) : 0;
+      });
+      panelItems = capped;
     }
-    currentStyled = styleList(currentList);
+    // 全国聚合气泡的着色/序号按各省鸟种数排（层级显示已由面板排序覆盖）
+    if (nationwide && selRankMode.value !== 'level') {
+      var mp = mapList.slice().sort(function(a, b) {
+        return b.value[2] - a.value[2];
+      });
+      var mn = mp.length;
+      mp.forEach(function(d, i) {
+        d.coverRank = i + 1;
+        d.relPos = mn > 1 ? i / (mn - 1) : 0;
+      });
+    }
+    currentList = mapList;
+    rankItems = panelItems;
+    currentStyled = styleList(mapList);
     renderRankPanel();
 
     var opt = { series: [{ data: currentStyled }] };
@@ -1500,6 +1538,7 @@ function startMap() {
     }).join('');
 
     panel.style.display = 'block';
+    layoutPanels();
   }
 
   if (panelBirds) {
@@ -1553,21 +1592,33 @@ function startMap() {
     }
     if (!node || node === rankList || !node.dataset) return;
     var target = null;
-    for (var i = 0; i < currentStyled.length; i++) {
-      if (currentStyled[i].name === node.dataset.name) { target = currentStyled[i]; break; }
+    for (var i = 0; i < rankItems.length; i++) {
+      if (rankItems[i].name === node.dataset.name) { target = rankItems[i]; break; }
     }
     if (!target) return;
     if (target.isAgg) { drillToProvince(target.province); return; }
     chart.setOption({ amap: { center: [target.value[0], target.value[1]],
                               zoom: Math.max(amap.getZoom(), 12) } });
-    showPanel(target);
+    showPanel(styleList([target])[0]);
   });
+
+  // 电脑端：控制面板与右侧推荐榜并排，避免重叠；小屏交给媒体查询
+  function layoutPanels() {
+    if (window.innerWidth <= 600) {
+      panel.style.right = '';
+      return;
+    }
+    var rankOpen = rankPanel.style.display !== 'none';
+    panel.style.right = (rankOpen ? rankPanel.offsetWidth + 32 : 20) + 'px';
+  }
 
   btnRank.addEventListener('click', function() {
     rankPanel.style.display = (rankPanel.style.display === 'block') ? 'none' : 'block';
+    layoutPanels();
   });
   document.getElementById('rankClose').addEventListener('click', function() {
     rankPanel.style.display = 'none';
+    layoutPanels();
   });
   rankBackProv.addEventListener('click', function(e) {
     e.stopPropagation();
@@ -1593,6 +1644,7 @@ function startMap() {
     chart.resize();
     setTimeout(updateScale, 100);
     syncRankTop();
+    layoutPanels();
   });
   setTimeout(syncRankTop, 0);
 }
