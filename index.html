@@ -30,6 +30,10 @@
   #picker #btnBack{color:#1565c0;font-weight:600;}
   #rankPanel{display:block;position:fixed;right:12px;top:96px;z-index:9998;width:268px;max-height:50vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(255,255,255,.97);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:8px 10px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:#333;}
   #rankPanel .rank-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:6px;}
+  #rankPanel .rank-head-l{display:flex;align-items:center;gap:6px;min-width:0;}
+  #rankPanel .rank-head-l #rankTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  #rankPanel .rank-back{cursor:pointer;color:#1976d2;font-weight:400;font-size:11px;white-space:nowrap;}
+  #rankPanel .rank-back:hover{text-decoration:underline;}
   #rankPanel .rank-close{cursor:pointer;color:#999;font-weight:400;padding:0 4px;font-size:16px;}
   #rankPanel .rank-close:hover{color:#c62828;}
   #rankPanel .item{display:flex;gap:6px;padding:4px 2px;border-bottom:1px solid #f0f0f0;cursor:pointer;align-items:center;}
@@ -142,7 +146,7 @@
 </div>
 
 <div id="rankPanel">
-  <div class="rank-head"><span id="rankTitle">市内补点顺序</span> <span class="rank-close" id="rankClose">×</span></div>
+  <div class="rank-head"><span class="rank-head-l"><span class="rank-back" id="rankBackProv" style="display:none"></span><span class="rank-back" id="rankBackNation" style="display:none"></span><span id="rankTitle">市内补点顺序</span></span> <span class="rank-close" id="rankClose">×</span></div>
   <div id="rankList"></div>
 </div>
 
@@ -721,6 +725,8 @@ function startMap() {
   var rankPanel = document.getElementById('rankPanel');
   var rankList = document.getElementById('rankList');
   var rankTitle = document.getElementById('rankTitle');
+  var rankBackProv = document.getElementById('rankBackProv');
+  var rankBackNation = document.getElementById('rankBackNation');
   var selRankMode = document.getElementById('selRankMode');
 
   try {
@@ -887,8 +893,28 @@ function startMap() {
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  // 推荐榜内的返回按钮：市内可回省或直接回全国，省内回全国
+  function updateRankBack() {
+    var prov = selProv.value, city = selCity.value;
+    if (city && prov) {
+      rankBackProv.style.display = '';
+      rankBackProv.textContent = '↑ ' + shortProv(prov);
+      rankBackProv.title = '返回 ' + prov + '（省内点位）';
+    } else {
+      rankBackProv.style.display = 'none';
+    }
+    if (prov) {
+      rankBackNation.style.display = '';
+      rankBackNation.textContent = '↑ 全国';
+      rankBackNation.title = '返回全国（按省聚合）';
+    } else {
+      rankBackNation.style.display = 'none';
+    }
+  }
+
   function renderRankPanel() {
     var isNation = currentList.length > 0 && currentList[0].isAgg;
+    updateRankBack();
     rankTitle.textContent = isNation
       ? '全国按省份补点顺序（点击下钻）'
       : scopeLabel + '补点顺序'
@@ -1012,27 +1038,31 @@ function startMap() {
     var cutoff = cutoffForDays(days);
     var region = [];
     var provSp = {}, citySp = {}, allSp = {};
+    var provPts = {}, cityPts = {};
     renderedAll.forEach(function(d) {
       if (d.src === 'ebird' && !showEbird.checked) return;
       var v = windowView(d, cutoff);
       if (!v) return;
-      // 下拉里的数字按「当前筛选下该省/市出现过的鸟种数」统计，与是否选中该省无关
+      // 括号里的数字按「当前筛选下该省/市出现过的鸟种数」去重统计；
+      // 下拉排序用点位数（一个点位算一次），与鸟种数无关
       var names = uniqSpecies(v);
       names.forEach(function(k) { allSp[k] = 1; });
       if (d.province) {
         var ps = provSp[d.province] || (provSp[d.province] = {});
         names.forEach(function(k) { ps[k] = 1; });
+        provPts[d.province] = (provPts[d.province] || 0) + 1;
       }
       if (d.city && (!prov || d.province === prov)) {
         var cs = citySp[d.city] || (citySp[d.city] = {});
         names.forEach(function(k) { cs[k] = 1; });
+        cityPts[d.city] = (cityPts[d.city] || 0) + 1;
       }
       if (prov && d.province !== prov) return;
       if (city && d.city !== city) return;
       region.push(v);
     });
-    buildProvOptions(provSp, setSize(allSp));
-    populateCities(citySp, prov ? setSize(provSp[prov]) : 0);
+    buildProvOptions(provSp, setSize(allSp), provPts);
+    populateCities(citySp, prov ? setSize(provSp[prov]) : 0, cityPts);
     populateBirds(region);
     var bird = selBird.value;
     var pointList = bird
@@ -1122,8 +1152,8 @@ function startMap() {
 
   function setSize(o) { return o ? Object.keys(o).length : 0; }
 
-  // 省/市下拉的括号数字 = 当前筛选（模式/天数/eBird）下的鸟种数，不是点位数
-  function buildProvOptions(counts, total) {
+  // 省/市下拉的括号数字 = 鸟种数（去重）；排序按当前筛选下的点位数
+  function buildProvOptions(counts, total, ptCounts) {
     var cur = selProv.value;
     selProv.innerHTML = '';
     var all = document.createElement('option');
@@ -1134,9 +1164,11 @@ function startMap() {
       if ((pa >= 0 || pb >= 0) && pa !== pb) {
         return (pa >= 0 ? pa : 999) - (pb >= 0 ? pb : 999);
       }
-      var na = counts ? setSize(counts[a]) : 0;
-      var nb = counts ? setSize(counts[b]) : 0;
-      return (nb - na) || a.localeCompare(b, 'zh');
+      var na = ptCounts ? (ptCounts[a] || 0) : 0;
+      var nb = ptCounts ? (ptCounts[b] || 0) : 0;
+      if (na !== nb) return nb - na;
+      return (setSize(counts && counts[b]) - setSize(counts && counts[a]))
+          || a.localeCompare(b, 'zh');
     }).forEach(function(p) {
       var o = document.createElement('option');
       o.value = p;
@@ -1147,7 +1179,7 @@ function startMap() {
     if (cur && hasOption(selProv, cur)) selProv.value = cur;
   }
 
-  function populateCities(counts, provTotal) {
+  function populateCities(counts, provTotal, ptCounts) {
     var prov = selProv.value, cur = selCity.value;
     selCity.innerHTML = '';
     var all = document.createElement('option');
@@ -1164,9 +1196,11 @@ function startMap() {
       if ((pa >= 0 || pb >= 0) && pa !== pb) {
         return (pa >= 0 ? pa : 999) - (pb >= 0 ? pb : 999);
       }
-      var na = counts ? setSize(counts[a]) : 0;
-      var nb = counts ? setSize(counts[b]) : 0;
-      return (nb - na) || a.localeCompare(b, 'zh');
+      var na = ptCounts ? (ptCounts[a] || 0) : 0;
+      var nb = ptCounts ? (ptCounts[b] || 0) : 0;
+      if (na !== nb) return nb - na;
+      return (setSize(counts && counts[b]) - setSize(counts && counts[a]))
+          || a.localeCompare(b, 'zh');
     }).forEach(function(name) {
       var o = document.createElement('option');
       o.value = name;
@@ -1512,6 +1546,14 @@ function startMap() {
   });
   document.getElementById('rankClose').addEventListener('click', function() {
     rankPanel.style.display = 'none';
+  });
+  rankBackProv.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (selProv.value) drillToProvince(selProv.value);
+  });
+  rankBackNation.addEventListener('click', function(e) {
+    e.stopPropagation();
+    goNationwide();
   });
 
   // 小屏：排行榜紧贴工具栏下方，避免工具栏换行后重叠
