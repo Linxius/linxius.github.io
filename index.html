@@ -750,8 +750,6 @@ function startMap() {
     if (cl && selCommonLevel.querySelector('option[value="' + cl + '"]')) {
       selCommonLevel.value = cl;
     }
-    var rm = localStorage.getItem('birdmap_rank_mode4');
-    if (rm) selRankMode.value = rm;
     showLabelChk.checked = showLabelPref;
     showRoadChk.checked = localStorage.getItem('birdmap_show_road') === '1';
     var mt = localStorage.getItem('birdmap_map_type2');
@@ -761,8 +759,8 @@ function startMap() {
     var md = localStorage.getItem('birdmap_days3');
     if (md && /^[0-9]+$/.test(md)) selDays.value = md;
   } catch (e) {}
+  // 每次打开默认「层级显示」，不记忆上次选择
   selRankMode.addEventListener('change', function() {
-    try { localStorage.setItem('birdmap_rank_mode4', selRankMode.value); } catch (e) {}
     applyFilter(true);
   });
   selCommonLevel.addEventListener('change', function() {
