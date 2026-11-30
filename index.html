@@ -1038,31 +1038,36 @@ function startMap() {
     var cutoff = cutoffForDays(days);
     var region = [];
     var provSp = {}, citySp = {}, allSp = {};
-    var provPts = {}, cityPts = {};
+    var provBest = {}, cityBest = {};
     renderedAll.forEach(function(d) {
       if (d.src === 'ebird' && !showEbird.checked) return;
       var v = windowView(d, cutoff);
       if (!v) return;
       // 括号里的数字按「当前筛选下该省/市出现过的鸟种数」去重统计；
-      // 下拉排序用点位数（一个点位算一次），与鸟种数无关
+      // 下拉排序用「该省/市内单个点位的鸟种数」最大值（单点高产者优先），
+      // 与该省总种数、点位总数都无关
       var names = uniqSpecies(v);
       names.forEach(function(k) { allSp[k] = 1; });
       if (d.province) {
         var ps = provSp[d.province] || (provSp[d.province] = {});
         names.forEach(function(k) { ps[k] = 1; });
-        provPts[d.province] = (provPts[d.province] || 0) + 1;
+        if (names.length > (provBest[d.province] || 0)) {
+          provBest[d.province] = names.length;
+        }
       }
       if (d.city && (!prov || d.province === prov)) {
         var cs = citySp[d.city] || (citySp[d.city] = {});
         names.forEach(function(k) { cs[k] = 1; });
-        cityPts[d.city] = (cityPts[d.city] || 0) + 1;
+        if (names.length > (cityBest[d.city] || 0)) {
+          cityBest[d.city] = names.length;
+        }
       }
       if (prov && d.province !== prov) return;
       if (city && d.city !== city) return;
       region.push(v);
     });
-    buildProvOptions(provSp, setSize(allSp), provPts);
-    populateCities(citySp, prov ? setSize(provSp[prov]) : 0, cityPts);
+    buildProvOptions(provSp, setSize(allSp), provBest);
+    populateCities(citySp, prov ? setSize(provSp[prov]) : 0, cityBest);
     populateBirds(region);
     var bird = selBird.value;
     var pointList = bird
@@ -1152,8 +1157,9 @@ function startMap() {
 
   function setSize(o) { return o ? Object.keys(o).length : 0; }
 
-  // 省/市下拉的括号数字 = 鸟种数（去重）；排序按当前筛选下的点位数
-  function buildProvOptions(counts, total, ptCounts) {
+  // 省/市下拉的括号数字 = 鸟种数（去重）；
+  // 排序按该省/市内单个点位的最大鸟种数（单点高产优先）
+  function buildProvOptions(counts, total, ptMax) {
     var cur = selProv.value;
     selProv.innerHTML = '';
     var all = document.createElement('option');
@@ -1164,8 +1170,8 @@ function startMap() {
       if ((pa >= 0 || pb >= 0) && pa !== pb) {
         return (pa >= 0 ? pa : 999) - (pb >= 0 ? pb : 999);
       }
-      var na = ptCounts ? (ptCounts[a] || 0) : 0;
-      var nb = ptCounts ? (ptCounts[b] || 0) : 0;
+      var na = ptMax ? (ptMax[a] || 0) : 0;
+      var nb = ptMax ? (ptMax[b] || 0) : 0;
       if (na !== nb) return nb - na;
       return (setSize(counts && counts[b]) - setSize(counts && counts[a]))
           || a.localeCompare(b, 'zh');
@@ -1179,7 +1185,7 @@ function startMap() {
     if (cur && hasOption(selProv, cur)) selProv.value = cur;
   }
 
-  function populateCities(counts, provTotal, ptCounts) {
+  function populateCities(counts, provTotal, ptMax) {
     var prov = selProv.value, cur = selCity.value;
     selCity.innerHTML = '';
     var all = document.createElement('option');
@@ -1196,8 +1202,8 @@ function startMap() {
       if ((pa >= 0 || pb >= 0) && pa !== pb) {
         return (pa >= 0 ? pa : 999) - (pb >= 0 ? pb : 999);
       }
-      var na = ptCounts ? (ptCounts[a] || 0) : 0;
-      var nb = ptCounts ? (ptCounts[b] || 0) : 0;
+      var na = ptMax ? (ptMax[a] || 0) : 0;
+      var nb = ptMax ? (ptMax[b] || 0) : 0;
       if (na !== nb) return nb - na;
       return (setSize(counts && counts[b]) - setSize(counts && counts[a]))
           || a.localeCompare(b, 'zh');
