@@ -758,9 +758,14 @@ function startMap() {
     selDays.value = String(DEFAULT_DAYS || 7);
     var md = localStorage.getItem('birdmap_days3');
     if (md && /^[0-9]+$/.test(md)) selDays.value = md;
+    var rm = localStorage.getItem('birdmap_rank_mode4');
+    if (rm && selRankMode.querySelector('option[value="' + rm + '"]')) {
+      selRankMode.value = rm;
+    }
   } catch (e) {}
-  // 每次打开默认「层级显示」，不记忆上次选择
+  // 记忆上次推荐榜模式；没有记忆时用 HTML 默认的「层级显示」
   selRankMode.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_rank_mode4', selRankMode.value); } catch (e) {}
     applyFilter(true);
   });
   selCommonLevel.addEventListener('change', function() {
