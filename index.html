@@ -135,9 +135,10 @@
     <option value="rare">仅罕见</option>
     <option value="all">全部</option>
   </select>
-  <select id="selRankMode" title="补点推荐排序方式">
-    <option value="count" selected>按鸟种数</option>
-    <option value="greedy">贪心互补</option>
+  <select id="selRankMode" title="推荐榜显示方式">
+    <option value="level" selected>层级显示</option>
+    <option value="count">所有鸟点（前50）</option>
+    <option value="greedy">贪心排序</option>
   </select>
   <button id="btnRank" type="button">推荐</button>
   <a id="distLink" href="鸟种分布_全国.html" target="_blank" title="鸟种分布图（按月份看历史分布）" style="font-size:11px;color:#1565c0;text-decoration:none;white-space:nowrap;">分布</a>
@@ -315,7 +316,8 @@ function startMap() {
   var DEFAULT_PROV = "";
   var DEFAULT_CITY = "深圳市";
   var DEFAULT_DAYS = 7;
-  var RANK_LIMIT = 30;      // 补点顺序展示条数（面板可滚动）
+  var RANK_LIMIT = 30;      // 层级显示 / 贪心排序面板条数
+  var COUNT_LIMIT = 50;     // 所有鸟点：直接列出鸟种数前 50 个点位
   var RANK_MARK_LIMIT = 10; // 地图气泡上显示序号的数量
   // 下拉固定置顶：本地主要观鸟区域
   var PROV_PRIORITY = ['广东省', '福建省'];
@@ -493,7 +495,10 @@ function startMap() {
           (d.value[2] + d.value[3]) > (g._anchor.value[2] + g._anchor.value[3])) {
         g._anchor = d;
       }
-      uniqSpecies(d).forEach(function(k) { g._species[k] = 1; });
+      var names = uniqSpecies(d);
+      // 该省单点最高鸟种数：省级排行与下拉排序都用它
+      if (names.length > (g.maxPt || 0)) g.maxPt = names.length;
+      names.forEach(function(k) { g._species[k] = 1; });
     });
     var out = [];
     Object.keys(map).forEach(function(p) {
@@ -510,7 +515,7 @@ function startMap() {
 
   // 互补分析：按当前筛选范围（全国/省/市）分组，计算独有种 / 互补价值 / 补点优先级
   // 排位覆盖全部点位（relPos 用于相对着色），面板只展示前 RANK_LIMIT（全国为省数）
-  function computeComplement(list, groupKey) {
+  function computeComplement(list, groupKey, skipGreedy) {
     var groups = {};
     list.forEach(function(d) {
       var c = groupKey || '全国';
@@ -551,8 +556,8 @@ function startMap() {
         return (b.value[2] + b.value[3]) - (a.value[2] + a.value[3]);
       });
       var order = [];
-      // 贪心排满全部点（不再只排前 N），颜色按相对排位
-      for (var step = 0; step < pool.length; step++) {
+      // 贪心排满全部点（不再只排前 N），颜色按相对排位；非贪心模式只保留统计
+      for (var step = 0; !skipGreedy && step < pool.length; step++) {
         var best = null, bestGain = 0;
         for (var i = 0; i < pool.length; i++) {
           var d = pool[i];
@@ -739,7 +744,7 @@ function startMap() {
     if (cl && selCommonLevel.querySelector('option[value="' + cl + '"]')) {
       selCommonLevel.value = cl;
     }
-    var rm = localStorage.getItem('birdmap_rank_mode2');
+    var rm = localStorage.getItem('birdmap_rank_mode4');
     if (rm) selRankMode.value = rm;
     showLabelChk.checked = showLabelPref;
     showRoadChk.checked = localStorage.getItem('birdmap_show_road') === '1';
@@ -751,7 +756,7 @@ function startMap() {
     if (md && /^[0-9]+$/.test(md)) selDays.value = md;
   } catch (e) {}
   selRankMode.addEventListener('change', function() {
-    try { localStorage.setItem('birdmap_rank_mode2', selRankMode.value); } catch (e) {}
+    try { localStorage.setItem('birdmap_rank_mode4', selRankMode.value); } catch (e) {}
     applyFilter(true);
   });
   selCommonLevel.addEventListener('change', function() {
@@ -914,13 +919,16 @@ function startMap() {
 
   function renderRankPanel() {
     var isNation = currentList.length > 0 && currentList[0].isAgg;
+    var isCount = selRankMode.value === 'count';
+    var isGreedy = selRankMode.value === 'greedy';
     updateRankBack();
     rankTitle.textContent = isNation
-      ? '全国按省份补点顺序（点击下钻）'
-      : scopeLabel + '补点顺序'
-        + (selRankMode.value === 'count' ? '（按鸟种数）' : '（贪心互补）');
+      ? '各省最佳鸟点排行（点击下钻）'
+      : scopeLabel + (isCount ? '鸟种数排名（前 50）'
+        : (isGreedy ? '补点顺序（贪心）' : '鸟点排行（鸟种数）'));
+    var limit = isCount ? COUNT_LIMIT : RANK_LIMIT;
     var ranked = currentList.filter(function(d) {
-      return d.coverRank && (isNation || d.coverRank <= RANK_LIMIT);
+      return d.coverRank && (isNation || d.coverRank <= limit);
     }).sort(function(a, b) { return a.coverRank - b.coverRank; });
     if (!ranked.length) {
       rankList.innerHTML = '<div style="color:#999;padding:4px 2px;">当前区域暂无推荐</div>';
@@ -934,9 +942,10 @@ function startMap() {
               '<span class="nm" title="' + esc(d.name) + '"'
               + (d.src === 'ebird' ? ' style="color:#00897b"' : '') + '>'
               + esc(d.isAgg ? shortProv(d.name) : d.name) + '</span>' +
-              '<span class="gain">' + d.value[2] + '种'
-              + (selRankMode.value === 'count' ? '' : ' / +' + d.coverGain)
-              + (d.isAgg ? ' · ' + d.pointCount + '点' : '')
+              '<span class="gain">' + (d.isAgg
+                  ? '最高' + d.maxPt + '种 · 全省' + d.value[2] + '种 · ' + d.pointCount + '点'
+                  : (d.value[2] + d.value[3]) + '种'
+                    + (selRankMode.value === 'greedy' ? ' / +' + d.coverGain : ''))
               + '</span></div>';
     });
     rankList.innerHTML = html;
@@ -1073,19 +1082,25 @@ function startMap() {
     var pointList = bird
       ? region.filter(function(d) { return uniqSpecies(d).indexOf(bird) > -1; })
       : region;
-    // 全国视图把点位按省聚合成一个点：4000+ 点直接渲染很卡，聚合后约 34 个
-    var nationwide = !prov && !city;
+    // 层级显示时全国视图按省聚合成一个点（约 34 个），点击下钻；
+    // 「所有鸟点」「贪心排序」不聚合，直接在全国范围排点位
+    var nationwide = !prov && !city && selRankMode.value === 'level';
     currentList = nationwide ? aggregateByProvince(pointList) : pointList;
-    computeComplement(currentList, scopeKey);
-    if (selRankMode.value === 'count') {
-      // 直接按当前筛选下的鸟种数排序（全部点位重排，颜色随之相对变化）
+    computeComplement(currentList, scopeKey, selRankMode.value !== 'greedy');
+    if (selRankMode.value !== 'greedy') {
+      // 按当前筛选下「单点鸟种数」排序：普通点位看自身种数，
+      // 省级聚合行看该省单点最好成绩（与省市下拉排序口径一致）
+      var rankKey = function(d) {
+        return d.isAgg ? (d.maxPt || 0) : (d.value[2] + d.value[3]);
+      };
       var byCount = currentList.slice().sort(function(a, b) {
-        return (b.value[2] - a.value[2]) || (b.value[3] - a.value[3]);
+        return (rankKey(b) - rankKey(a)) || (b.value[2] - a.value[2])
+          || (b.value[3] - a.value[3]);
       });
       var nn = byCount.length;
       byCount.forEach(function(d, i) {
         d.coverRank = i + 1;
-        d.coverGain = d.value[2];
+        d.coverGain = rankKey(d);
         d.relPos = nn > 1 ? i / (nn - 1) : 0;
       });
     }
@@ -1430,9 +1445,10 @@ function startMap() {
               + d.ebirdAdded + ' 种（同地点已合并）';
     }
     if (d.coverRank) {
-      meta += (selRankMode.value === 'count')
-        ? '<br/>' + scopeLabel + '鸟种数排名：第 ' + d.coverRank + ' 位（' + d.value[2] + ' 种）'
-        : '<br/>' + scopeLabel + '补点优先级：第 ' + d.coverRank + ' 位（新增 ' + d.coverGain + ' 种）';
+      meta += (selRankMode.value === 'greedy')
+        ? '<br/>' + scopeLabel + '补点优先级：第 ' + d.coverRank + ' 位（新增 ' + d.coverGain + ' 种）'
+        : '<br/>' + scopeLabel + '鸟种数排名：第 ' + d.coverRank + ' 位（'
+          + (d.value[2] + d.value[3]) + ' 种）';
     }
     if (d.approx) {
       meta += '<br/><span style="color:#f57c00;font-size:14px;">◌</span> '
