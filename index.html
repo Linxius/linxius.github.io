@@ -115,7 +115,7 @@
   <label title="显示高德路网（自带地名）"><input type="checkbox" id="showRoadChk">路网</label>
   <label title="不按缩放隐藏点位"><input type="checkbox" id="showAll">全部</label>
   <label title="显示 eBird 补充点位（青色圆点，与记录中心分开）"><input type="checkbox" id="showEbird" checked>eBird</label>
-  <select id="selCommonLevel" title="排除常见鸟的力度：广东/福建只剔除本地常见；其他省份本地常见但全国稀有的仍保留">
+  <select id="selCommonLevel" title="排除常见鸟的力度：按深圳市常见度判断；广东/福建只剔除深圳常见，其他省份深圳常见但全国稀有的仍保留">
     <option value="10" selected>排除常见 10%</option>
     <option value="20">排除常见 20%</option>
     <option value="30">排除常见 30%</option>
@@ -405,14 +405,13 @@ function startMap() {
         if (lth === undefined) lth = 0.1;
         var keep;
         if (mode === 'uncommon_local') {
-          // 本地少见度按点位自身城市判断（0=最常见，1=最少见）。
-          // eBird 用生成时按学名算好的 birdInfo.loc，避免中文名别名不一致。
+          // 本地少见度固定按深圳判断（0=最常见，1=最少见）。
+          // eBird 用生成时按学名算好的 birdInfo.loc（同样取深圳），避免中文名别名不一致。
           var lv;
           if (bi) {
             lv = bi.loc;
           } else {
-            var cityKey = d.city || selCity.value;
-            lv = ((window.LOCAL_RARITY || {})[cityKey] || {})[name];
+            lv = ((window.LOCAL_RARITY || {})['深圳市'] || {})[name];
           }
           var natRare = (rv === undefined || rv === null || rv >= th);
           // 缺本地数据时才回退到全国判断，避免别名/覆盖不全误删
@@ -850,7 +849,7 @@ function startMap() {
     var ebirdN = list.filter(function(d) { return d.src === 'ebird'; }).length;
     var modeTxt = {mine: '我的清单外',
                    uncommon: '排除常见(全国) ' + selCommonLevel.value + '%',
-                   uncommon_local: '排除常见(本地) ' + selCommonLevel.value + '%',
+                   uncommon_local: '排除常见(深圳) ' + selCommonLevel.value + '%',
                    rare: '仅罕见', all: '全部'}[selEbirdMode.value] || '';
     var scopeTxt = selCity.value || selProv.value || '全国';
     pickInfo.textContent = scopeTxt + ' · 近' + currentDays + '天 · ' + modeTxt
@@ -1170,7 +1169,7 @@ function startMap() {
 
     var modeLabel = {mine: '我的清单外',
                      uncommon: '排除常见(全国) ' + selCommonLevel.value + '%',
-                     uncommon_local: '排除常见(本地) ' + selCommonLevel.value + '%',
+                     uncommon_local: '排除常见(深圳) ' + selCommonLevel.value + '%',
                      rare: '仅罕见', all: '全部'}[selEbirdMode.value]
       || '我的清单外';
     var place = [d.province, d.city].filter(Boolean).join(' · ');
