@@ -22,6 +22,8 @@
   #subtitle,#missing{display:none !important;}
   #picker{position:fixed;right:12px;top:12px;z-index:9998;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.95);border-radius:7px;padding:6px 8px;box-shadow:0 3px 12px rgba(0,0,0,.16);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:#333;max-width:calc(100vw - 24px);}
   #picker select{max-width:132px;font-size:12px;padding:2px 4px;border:1px solid #ddd;border-radius:4px;background:#fff;color:#333;}
+  #picker #selBird{width:120px;font-size:12px;padding:2px 4px;border:1px solid #ddd;border-radius:4px;background:#fff;color:#333;}
+  #picker #selBird::placeholder{color:#999;}
   #picker .info{color:#888;font-size:11px;white-space:nowrap;}
   #picker label{display:flex;align-items:center;gap:3px;font-size:11px;color:#555;white-space:nowrap;cursor:pointer;}
   #picker label input{width:13px;height:13px;margin:0;}
@@ -60,6 +62,7 @@
   #birdPanel .tag{display:inline-block;margin:0 6px 6px 0;padding:3px 8px;border-radius:5px;background:#f2f2f2;color:#333;white-space:nowrap;}
   #birdPanel .tag.unique{background:#e3f2fd;color:#1565c0;border:1px solid #90caf9;}
   #birdPanel .tag.ebird{background:#e0f2f1;color:#00695c;border:1px solid #80cbc4;}
+  #birdPanel .tag.watch{background:#fff8e1;border:1px solid #ffe082;color:#8d6e00;}
   #birdPanel .tag .bdates{display:none;font-size:11px;color:#7a828a;margin-left:3px;}
   #birdPanel .tag.open .bdates{display:inline;}
   #birdPanel .tag .clk{font-size:10px;color:#b0b6bd;margin-left:3px;}
@@ -113,7 +116,9 @@
   <select id="selProv" title="选择省份"></select>
   <select id="selCity" title="选择城市"></select>
   <button id="btnBack" type="button" style="display:none;" title="返回上一级">← 返回</button>
-  <select id="selBird" title="按鸟种筛选"></select>
+  <input id="selBird" list="birdDatalist" autocomplete="off" placeholder="全部鸟种（可输入）"
+         title="按鸟种筛选：可直接输入鸟种名，也支持部分名称（如「柳莺」）">
+  <datalist id="birdDatalist"></datalist>
   <select id="selDays" title="只显示最近 N 天有记录的鸟点">
     <option value="1">近1天</option>
     <option value="3">近3天</option>
@@ -304,6 +309,11 @@ function startMap() {
   var RARE_SET = new Set(window.MAP_RARE || MD.rare || [] || []);
   // Keviathan 的 eBird 世界清单（生成时注入），与 Loratadine 清单并集用于「排除两人清单」
   var KEV_SEEN = new Set(["三趾滨鹬", "东亚石䳭", "东亚蝗莺 (史氏蝗莺)", "东方大苇莺", "东方白鹳", "丝光椋鸟", "中华鹧鸪", "中杓鹬", "中白鹭", "乌灰鸫", "乌鸫", "乌鹃", "乌鹟", "云雀", "亚历山大鹦鹉", "亚洲辉椋鸟", "仙八色鸫", "八哥", "八声杜鹃", "凤头䴙䴘", "凤头潜鸭", "凤头蜂鹰", "凤头鹰", "勺嘴鹬", "北椋鸟", "北灰鹟", "北红尾鸲", "北鹰鸮 (日本鹰鸮)", "印支绿鹊 (黄胸绿鹊)", "原鸽", "叉尾太阳鸟", "双斑绿柳莺", "反嘴鹬", "发冠卷尾", "喜鹊", "噪鹃", "四声杜鹃", "夜鹭", "大凤头燕鸥", "大嘴乌鸦", "大天鹅", "大山雀", "大拟啄木鸟", "大杓鹬", "大沙锥/针尾沙锥", "大滨鹬", "大白鹭", "大鸨", "大鹰鹃", "家八哥", "家燕", "寿带", "小䴙䴘", "小天鹅", "小杜鹃", "小灰山椒鸟", "小田鸡", "小白腰雨燕", "小葵花凤头鹦鹉", "小蝗莺", "小青脚鹬", "小鳞胸鹪鹛", "小鸦鹃", "小鹀", "山斑鸠", "山蓝仙鹟", "山鹡鸰", "岩鹭", "库页岛柳莺", "弯嘴滨鹬", "强脚树莺", "彩鹬", "彩鹮", "戴胜", "扇尾沙锥", "斑嘴鸭", "斑头秋沙鸭 (白秋沙鸭)", "斑头鸺鹠", "斑姬啄木鸟", "斑尾塍鹬", "斑文鸟", "斑鱼狗", "方尾鹟", "日本松雀鹰", "日本歌鸲", "普通夜鹰", "普通燕鸥", "普通燕鸻", "普通秋沙鸭", "普通秧鸡", "普通翠鸟", "普通鵟", "普通鸬鹚", "暗灰鹃鵙", "暗绿绣眼鸟", "未识别的Falco属隼", "未识别的天鹅", "未识别的柳莺", "未识别的鸥类", "朱背啄花鸟", "松雀鹰", "松鸦", "极北柳莺", "林夜鹰", "林鹬", "树鹨", "栗喉蜂虎", "栗耳鹀", "栗背伯劳", "栗背短脚鹎", "栗苇鳽", "栗鹀", "棕头鸦雀", "棕扇尾莺", "棕背伯劳", "棕颈钩嘴鹛", "楔尾伯劳", "橙头地鸫", "橙胸绿鸠", "水雉", "水鹨", "池鹭", "泽鹬", "海南蓝仙鹟", "淡眉雀鹛", "淡脚柳莺", "游隼", "火斑鸠", "灰卷尾", "灰喉山椒鸟", "灰喜鹊", "灰头鹀", "灰头麦鸡", "灰尾漂鹬", "灰山椒鸟", "灰斑鸠", "灰斑鸻", "灰树鹊", "灰椋鸟", "灰纹鹟", "灰翅浮鸥 (须浮鸥)", "灰背椋鸟", "灰背燕尾", "灰背鸫", "灰胸秧鸡 (蓝胸秧鸡)", "灰脸鵟鹰", "灰雁", "灰鹡鸰", "灰鹤", "烟腹毛脚燕", "燕隼", "爪哇金丝燕", "牛背鹭", "猎隼", "玄凤鹦鹉 (鸡尾鹦鹉)", "环颈雉", "环颈鸻", "珠颈斑鸠", "理氏鹨", "琵嘴鸭", "田鹀", "画眉", "疣鼻天鹅", "疣鼻栖鸭", "白喉斑秧鸡", "白喉林鹟", "白喉短翅鸫", "白喉矶鸫", "白喉红臀鹎", "白头鹎", "白头鹤", "白斑军舰鸟", "白枕鹤", "白琵鹭", "白眉姬鹟", "白眉棕啄木鸟", "白眉鸫", "白眉鸭", "白翅浮鸥", "白胸翡翠", "白胸苦恶鸟", "白脸鸻", "白腰文鸟", "白腰杓鹬", "白腰草鹬", "白腹凤鹛", "白腹毛脚燕", "白腹海雕", "白腹蓝鹟", "白腹鹞", "白颈鸦", "白额燕鸥", "白额雁", "白骨顶 (骨顶鸡)", "白鹇", "白鹈鹕", "白鹡鸰", "白鹤", "白鹭", "矛纹草鹛", "短嘴豆雁", "矶鹬", "粉红燕鸥", "紫啸鸫", "紫寿带", "紫水鸡", "紫翅椋鸟", "紫背苇鳽", "红原鸡", "红喉鹨", "红嘴巨燕鸥", "红嘴相思鸟", "红嘴蓝鹊", "红嘴鸥", "红头咬鹃", "红头潜鸭", "红头穗鹛", "红头长尾山雀", "红尾伯劳", "红尾歌鸲", "红翅凤头鹃", "红翅旋壁雀", "红耳鹎", "红胁绣眼鸟", "红胁蓝尾鸲", "红胸啄花鸟", "红胸田鸡", "红脚隼 (阿穆尔隼)", "红脚鹬", "红腹滨鹬", "红角鸮", "红隼", "红颈滨鹬", "红颈瓣蹼鹬", "纯色山鹪莺", "纵纹腹小鸮", "织女银鸥", "绒额䴓", "绿头鸭", "绿翅短脚鹎", "绿翅鸭", "绿鹭", "罗纹鸭", "翘嘴鹬", "翻石鹬", "花脸鸭", "苇鹀", "苍鹭", "苍鹰", "草鹭", "董鸡", "蒙古沙鸻", "蒙古沙鸻/青藏沙鸻", "蒙古银鸥", "蓝喉拟啄木鸟", "蓝喉歌鸲", "蓝喉蜂虎", "蓝歌鸲", "蓝矶鸫", "蓝翅希鹛", "蓝翡翠", "虎皮鹦鹉", "虎纹伯劳", "蚁䴕", "蛇雕", "蛎鹬", "褐冠鹃隼", "褐柳莺", "褐渔鸮", "褐翅燕鸥", "褐翅鸦鹃", "褐胸鹟", "豆雁", "赤红山椒鸟", "赤膀鸭", "赤颈鸭", "赤麻鸭", "远东树莺", "遗鸥", "金头拟缝叶莺", "金斑鸻", "金眶鸻", "金翅雀", "金腰燕", "针尾沙锥", "针尾鸭", "铁嘴沙鸻", "铁爪鹀", "铜蓝鹟", "银喉长尾山雀", "银耳相思鸟", "银鸥", "长嘴半蹼鹬", "长尾缝叶莺", "长耳鸮", "长趾滨鹬", "阔嘴鹬", "雀鹰", "震旦鸦雀", "青头潜鸭", "青脚滨鹬", "青脚鹬", "青藏沙鸻", "领角鸮", "高山短翅蝗莺", "鳞头树莺", "鸥嘴噪鸥", "鸲姬鹟", "鸿雁", "鹊鸲", "鹊鹞", "鹌鹑", "鹗", "鹤鹬", "麻雀 (树麻雀)", "黄嘴白鹭", "黄眉姬鹟", "黄眉柳莺", "黄胸鹀", "黄腰柳莺", "黄腹山鹪莺", "黄腹鹨", "黄苇鳽", "黄颊山雀", "黄鹡鸰", "黑冠鳽", "黑冠鹃隼", "黑卷尾", "黑喉噪鹛", "黑喉山鹪莺", "黑嘴鸥", "黑天鹅", "黑尾塍鹬", "黑尾蜡嘴雀", "黑尾鸥", "黑枕燕鸥", "黑枕王鹟", "黑枕黄鹂", "黑水鸡", "黑眉拟啄木鸟", "黑眉苇莺", "黑短脚鹎", "黑翅长脚鹬", "黑翅鸢", "黑脸噪鹛", "黑脸琵鹭", "黑腹滨鹬", "黑腹蛇鹈", "黑领噪鹛", "黑领椋鸟", "黑鸢"] || []);
+  // 当前用户（默认 Loratadine）的个人清单中文名，用于判断「清单外新鸟」；
+  // 直接按清单算，不用数据集里生成时的 ⭐（那份标记可能过期，或被名录外规则抹掉）
+  var LIFE_MINE = new Set(["三宝鸟", "三趾啄木鸟", "三趾滨鹬", "三趾鸦雀", "东亚石䳭", "东亚蝗莺", "东方中杜鹃", "东方大苇莺", "东方白鹳", "丝光椋鸟", "中华凤头燕鸥", "中华攀雀", "中华鹧鸪", "中杓鹬", "中白鹭", "乌灰鸫", "乌雕", "乌鸫", "乌鹃", "乌鹟", "云南柳莺", "云雀", "仙八色鸫", "八哥", "八声杜鹃", "冠纹柳莺", "凤头䴙䴘", "凤头潜鸭", "凤头蜂鹰", "凤头鹀", "凤头鹰", "北椋鸟", "北灰鹟", "北红尾鸲", "华南冠纹柳莺", "华西柳莺", "叉尾太阳鸟", "双斑绿柳莺", "反嘴鹬", "发冠卷尾", "喜山蓝短翅鸫", "喜鹊", "噪鹃", "四川山鹧鸪", "四川旋木雀", "四川柳莺", "四川褐头山雀", "夜鹭", "大凤头燕鸥", "大嘴乌鸦", "大噪鹛", "大天鹅", "大山雀", "大拟啄木鸟", "大杓鹬", "大滨鹬", "大白鹭", "大鵟", "大鹰鹃", "家燕", "小䴙䴘", "小云雀", "小仙鹟", "小天鹅", "小杜鹃", "小灰山椒鸟", "小燕尾", "小田鸡", "小白腰雨燕", "小蝗莺", "小鳞胸鹪鹛", "小鸦鹃", "小鹀", "小黑领噪鹛", "山噪鹛", "山斑鸠", "山蓝仙鹟", "岩燕", "岩鹭", "峨眉鹟莺", "异色树莺", "弯嘴滨鹬", "强脚树莺", "彩鹬", "彩鹮", "戴胜", "戴菊", "扇尾沙锥", "斑嘴鸭", "斑头秋沙鸭", "斑头鸺鹠", "斑姬啄木鸟", "斑尾塍鹬", "斑文鸟", "斑背潜鸭", "斑鱼狗", "方尾鹟", "日本松雀鹰", "日本歌鸲", "日本鹰鸮", "普通夜鹰", "普通朱雀", "普通燕鸥", "普通燕鸻", "普通秋沙鸭", "普通秧鸡", "普通翠鸟", "普通鵟", "普通鸬鹚", "暗灰鹃鵙", "暗绿柳莺", "暗绿绣眼鸟", "暗色鸦雀", "朱背啄花鸟", "松雀鹰", "松鸦", "林夜鹰", "林鹬", "树鹨", "栗啄木鸟", "栗喉蜂虎", "栗头织叶莺", "栗头鹟莺", "栗耳鹀", "栗背伯劳", "栗背短脚鹎", "栗苇鳽", "栗颈凤鹛", "棕头鸥", "棕头鸦雀", "棕尾褐鹟", "棕扇尾莺", "棕眉柳莺", "棕背伯劳", "棕胸岩鹨", "棕脸鹟莺", "棕腹仙鹟", "棕腹柳莺", "棕腹鹰鹃", "棕颈钩嘴鹛", "棕颈雪雀", "楔尾伯劳", "橙头地鸫", "橙斑翅柳莺", "橙翅噪鹛", "橙胸绿鸠", "橙腹叶鹎", "比氏鹟莺", "水雉", "水鹨", "池鹭", "泽鹬", "海南蓝仙鹟", "淡尾鹟莺", "淡眉柳莺", "淡眉雀鹛", "淡脚柳莺", "游隼", "火尾希鹛", "火斑鸠", "灰冠鹟莺", "灰卷尾", "灰喉山椒鸟", "灰喉柳莺", "灰喜鹊", "灰头灰雀", "灰头鸫", "灰头鹀", "灰头麦鸡", "灰尾漂鹬", "灰山椒鸟", "灰树鹊", "灰椋鸟", "灰燕鵙", "灰纹鹟", "灰翅浮鸥", "灰背伯劳", "灰背椋鸟", "灰背燕尾", "灰背鸫", "灰胸秧鸡", "灰胸竹鸡", "灰胸薮鹛", "灰脸鵟鹰", "灰蓝姬鹟", "灰雁", "灰鸻", "灰鹡鸰", "灰鹤", "烟腹毛脚燕", "煤山雀", "燕隼", "爪哇金丝燕", "牛背鹭", "猎隼", "环颈雉", "环颈鸻", "珠颈斑鸠", "琵嘴鸭", "田鹀", "田鹨", "画眉", "疣鼻天鹅", "白喉山鹪莺", "白喉林鹟", "白喉短翅鸫", "白喉矶鸫", "白喉红尾鸲", "白喉红臀鹎", "白喉针尾雨燕", "白头鹎", "白头鹤", "白尾蓝地鸲", "白斑军舰鸟", "白斑尾柳莺", "白斑翅拟蜡嘴雀", "白琵鹭", "白眉姬鹟", "白眉山鹧鸪", "白眉朱雀", "白眉林鸲", "白眉鸫", "白眉鸭", "白眶鹟莺", "白眼潜鸭", "白翅浮鸥", "白肩雕", "白胸翡翠", "白胸苦恶鸟", "白脸鸻", "白腰文鸟", "白腰杓鹬", "白腰燕鸥", "白腰草鹬", "白腰雨燕", "白腹凤鹛", "白腹海雕", "白腹蓝鹟", "白腹鹞", "白顶溪鸲", "白领凤鹛", "白颈长尾雉", "白颈鸦", "白颊噪鹛", "白额燕尾", "白额燕鸥", "白额雁", "白骨顶", "白鹇", "白鹡鸰", "白鹤", "白鹭", "短嘴山椒鸟", "短嘴豆雁", "短耳鸮", "石雀", "矶鹬", "紫啸鸫", "紫寿带", "紫水鸡", "紫翅椋鸟", "紫背苇鳽", "红喉姬鹟", "红喉歌鸲", "红喉鹨", "红嘴山鸦", "红嘴巨燕鸥", "红嘴相思鸟", "红嘴蓝鹊", "红嘴鸥", "红嘴鸦雀", "红头咬鹃", "红头潜鸭", "红头穗鹛", "红头长尾山雀", "红尾伯劳", "红尾歌鸲", "红尾水鸲", "红眉朱雀", "红翅凤头鹃", "红翅噪鹛", "红耳鹎", "红胁绣眼鸟", "红胁蓝尾鸲", "红胸啄花鸟", "红胸田鸡", "红脚隼", "红脚鹬", "红腹滨鹬", "红角鸮", "红隼", "红颈滨鹬", "红颈瓣蹼鹬", "纯色啄花鸟", "纯色山鹪莺", "纵纹腹小鸮", "纹喉凤鹛", "绿头鸭", "绿翅短脚鹎", "绿翅金鸠", "绿翅鸭", "绿背山雀", "绿鹭", "罗纹鸭", "翘嘴鹬", "翻石鹬", "胡兀鹫", "花彩雀莺", "花脸鸭", "苇鹀", "苍鹭", "苍鹰", "草鹭", "董鸡", "蒙古沙鸻", "蓝喉歌鸲", "蓝喉蜂虎", "蓝歌鸲", "蓝矶鸫", "蓝翅希鹛", "蓝翡翠", "虎纹伯劳", "蚁䴕", "蛇雕", "蛎鹬", "褐冠山雀", "褐冠鹃隼", "褐柳莺", "褐河乌", "褐翅燕鸥", "褐翅鸦鹃", "褐耳鹰", "褐胸鹟", "褐鸦雀", "西伯利亚银鸥", "豆雁", "赤嘴潜鸭", "赤红山椒鸟", "赤腹鹰", "赤膀鸭", "赤颈鸭", "遗鸥", "金头扇尾莺", "金眶鸻", "金翅雀", "金胸雀鹛", "金腰燕", "金色林鸲", "金色鸦雀", "金鸻", "针尾沙锥", "针尾鸭", "铁嘴沙鸻", "铁爪鹀", "铜蓝鹟", "银喉长尾山雀", "锈胸蓝姬鹟", "长嘴半蹼鹬", "长尾缝叶莺", "长耳鸮", "长趾滨鹬", "阔嘴鹬", "震旦鸦雀", "霍氏旋木雀", "青头潜鸭", "青脚滨鹬", "青脚鹬", "青藏沙鸻", "领角鸮", "领雀嘴鹎", "高山短翅蝗莺", "鳞头树莺", "鸥嘴噪鸥", "鸲姬鹟", "鸿雁", "鹊鸲", "鹊鹞", "鹌鹑", "鹗", "鹤鹬", "麻雀", "黄嘴栗啄木鸟", "黄嘴白鹭", "黄头鹡鸰", "黄斑苇鳽", "黄眉姬鹟", "黄眉林雀", "黄眉柳莺", "黄胸鹀", "黄腰柳莺", "黄腹山鹪莺", "黄腹树莺", "黄腹鹨", "黄颊山雀", "黄额鸦雀", "黄鹡鸰", "黑冠山雀", "黑冠鳽", "黑冠鹃隼", "黑卷尾", "黑喉噪鹛", "黑嘴鸥", "黑头奇鹛", "黑头鹀", "黑尾塍鹬", "黑尾鸥", "黑枕燕鸥", "黑枕王鹟", "黑枕黄鹂", "黑水鸡", "黑眉拟啄木鸟", "黑眉柳莺", "黑眉苇莺", "黑短脚鹎", "黑翅长脚鹬", "黑翅鸢", "黑脸噪鹛", "黑脸琵鹭", "黑腹滨鹬", "黑顶噪鹛", "黑领噪鹛", "黑领椋鸟", "黑颈鹤", "黑颏凤鹛", "黑鸢"] || []);
+  // 我的关注鸟（个人清单 watched），清单模式下与新鸟一起标记/统计
+  var WATCH_MINE = new Set(["东方中杜鹃", "中华攀雀", "乌鹃", "凤头䴙䴘", "喜山蓝短翅鸫", "四川山鹧鸪", "大鵟", "小云雀", "小鳞胸鹪鹛", "小黑领噪鹛", "暗色鸦雀", "松鸦", "棕胸岩鹨", "棕腹仙鹟", "棕腹鹰鹃", "火尾希鹛", "灰头鸫", "灰胸竹鸡", "灰胸薮鹛", "灰蓝姬鹟", "煤山雀", "画眉", "白喉矶鸫", "白尾蓝地鸲", "白斑翅拟蜡嘴雀", "白眉山鹧鸪", "白眉林鸲", "白腰燕鸥", "白颈长尾雉", "白额燕尾", "石雀", "红喉姬鹟", "红喉歌鸲", "红头咬鹃", "红翅凤头鹃", "红翅噪鹛", "红胁绣眼鸟", "红胸田鸡", "绿翅金鸠", "胡兀鹫", "花彩雀莺", "苍鹰", "褐冠鹃隼", "遗鸥", "金头扇尾莺", "金色林鸲", "青头潜鸭", "高山短翅蝗莺", "鸲姬鹟", "鹌鹑", "黄嘴栗啄木鸟", "黄嘴白鹭", "黄眉姬鹟", "黄眉林雀", "黄腹树莺", "黑枕王鹟", "黑颏凤鹛"] || []);
   var RARITY = MD.rarity || {} || {};
   // 排除最常见 N% 对应的全国稀有度阈值（combined_rarity，越高越少见）
   var RARITY_LEVELS = MD.levels || {} || {"11":0.42,"20":0.45,"30":0.55,"40":0.61,"50":0.65};
@@ -403,6 +413,17 @@ function startMap() {
     t.setDate(t.getDate() - days);
     return ymdLocal(t);
   }
+  // 当前是否处于清单模式（排除 Loratadine / Keviathan 清单）
+  function isListModeNow() {
+    return (selEbirdMode.value === 'mine' || selEbirdMode.value === 'kev');
+  }
+
+  // 这些模式都要查深圳本地少见度（清单模式的面板列表也用本地口径）
+  function needsLocalRarity() {
+    var m = selEbirdMode.value;
+    return (m === 'uncommon_local' || m === 'mine' || m === 'kev');
+  }
+
   // 「排除常见（深圳）」判定：本地少见度固定按深圳（0=最常见，1=最少见）
   function keepByLocal(d, name, bi) {
     var rv = bi ? bi.rarity : RARITY[name];
@@ -429,44 +450,53 @@ function startMap() {
     var fallback = dl.length ? dl[dl.length - 1] : '';
     var mode = selEbirdMode.value;
     var listMode = (mode === 'mine' || mode === 'kev');
-    var newB = [], watchedB = [], dates = [], display = [];
+    var kept = [], dates = [], display = [], nNew = 0, nWatch = 0;
     (d.birds || '').split(',').forEach(function(t) {
       t = t.trim();
       if (!t) return;
       var star = t.indexOf('⭐') > -1;
       var name = t.replace('⭐', '').trim();
       var bi = (d.src === 'ebird') ? ((d.birdInfo || {})[name] || {}) : null;
-      var seenMine = bi ? !!bi.seen : !star;   // Loratadine（记录中心⭐=新鸟）
-      var seenKev = KEV_SEEN.has(name);        // Keviathan（eBird 清单）
-      var keep = true;
+      // 清单模式按个人清单重新判新鸟；其他模式沿用数据集里的 ⭐ 标记
+      var isNew = (mode === 'kev') ? !KEV_SEEN.has(name) : !LIFE_MINE.has(name);
+      var isWatch = !isNew && WATCH_MINE.has(name);
+      var keep;
       if (mode === 'rare') keep = RARE_SET.has(name);
       else if (mode === 'uncommon') keep = keepByNational(name, bi);
       else if (mode === 'uncommon_local') keep = keepByLocal(d, name, bi);
-      else if (mode === 'mine') keep = !seenMine;
-      else if (mode === 'kev') keep = !seenKev;
+      else keep = (isNew || isWatch);
       var dt = bd[name] || fallback;
       if (!dt || dt < cutoff) return;
-      if (keep) {
-        dates.push(dt);
-        (star ? newB : watchedB).push(t);
+      // 清单模式：面板列出「新鸟 + 关注鸟 + 本地少见鸟」。
+      // 新鸟不看本地常见度（必须全部列出），种数也只算新鸟；
+      // 关注鸟单独计数（value[3]），本地少见鸟仅作参考、不计数
+      if (listMode) {
+        var localKeep = keepByLocal(d, name, bi);
+        if (!localKeep && !isNew && !isWatch) return;
+        display.push((isNew ? '⭐' : (isWatch ? '★' : '')) + name);
+        if (isNew) nNew++;
+        else if (isWatch) nWatch++;
+        if (!isNew) return;
       }
-      // 清单模式：点位面板列「本地排除常见(深圳)」口径的鸟，清单外新鸟标⭐排前
-      if (listMode && keepByLocal(d, name, bi)) {
-        var isNew = (mode === 'kev') ? !seenKev : !seenMine;
-        display.push((isNew ? '⭐' : '') + name);
-      }
+      dates.push(dt);
+      kept.push(listMode ? name : t);
     });
-    if (!newB.length && !watchedB.length) return null;
+    if (listMode ? (!nNew && !nWatch) : !kept.length) return null;
     var item = {};
     for (var k in d) { item[k] = d[k]; }
-    if (listMode) item.displayBirds = display;
-    var newTotal = newB.length + watchedB.length;
-    // 清单模式：value[2] 一律是「清单外新鸟」总数（面板、排行、气泡同一口径），
-    // 不再按记录中心 ⭐ 拆成新鸟/关注两段
-    item.value = (listMode || d.src === 'ebird')
-      ? [d.value[0], d.value[1], newTotal, 0]
-      : [d.value[0], d.value[1], newB.length, watchedB.length];
-    item.birds = newB.concat(watchedB).join(',');
+    if (listMode) {
+      item.displayBirds = display;
+      item.value = [d.value[0], d.value[1], nNew, nWatch];
+      item.birds = kept.join(',');
+    } else if (d.src === 'ebird') {
+      item.value = [d.value[0], d.value[1], kept.length, 0];
+      item.birds = kept.join(',');
+    } else {
+      var nb = 0, wb = 0;
+      kept.forEach(function(t) { if (t.indexOf('⭐') > -1) nb++; else wb++; });
+      item.value = [d.value[0], d.value[1], nb, wb];
+      item.birds = kept.join(',');
+    }
     dates.sort();
     item.dates = dates[0] === dates[dates.length - 1]
       ? dates[0] : (dates[0] + ' ~ ' + dates[dates.length - 1]);
@@ -639,8 +669,8 @@ function startMap() {
         color: color,
         opacity: d.approx ? 0.85 : 1,
         // eBird 用青色描边保留来源区分，填充仍按排位
-        borderColor: (d.src === 'ebird') ? '#00897b' : (d.approx ? color : '#ffffff'),
-        borderWidth: (d.src === 'ebird') ? 2.5 : (d.approx ? 3 : 2),
+        borderColor: (d.src === 'ebird') ? 'rgba(0,137,123,0.45)' : (d.approx ? color : '#ffffff'),
+        borderWidth: (d.src === 'ebird') ? 1 : (d.approx ? 3 : 2),
         shadowBlur: 9,
         shadowColor: 'rgba(0,0,0,0.6)'
       };
@@ -730,6 +760,7 @@ function startMap() {
   var selCity = document.getElementById('selCity');
   var btnBack = document.getElementById('btnBack');
   var selBird = document.getElementById('selBird');
+  var birdDatalist = document.getElementById('birdDatalist');
   var selDays = document.getElementById('selDays');
   var pickInfo = document.getElementById('pickInfo');
   var showAll = document.getElementById('showAll');
@@ -960,7 +991,8 @@ function startMap() {
               + esc(d.isAgg ? shortProv(d.name) : d.name) + '</span>' +
               '<span class="gain">' + (d.isAgg
                   ? '最高' + d.maxPt + '种 · 全省' + d.value[2] + '种 · ' + d.pointCount + '点'
-                  : (d.value[2] + d.value[3]) + '种'
+                  : (d.value[2] + (isListModeNow() ? 0 : d.value[3])) + '种'
+                    + (isListModeNow() && d.value[3] ? ' · 关注' + d.value[3] : '')
                     + (selRankMode.value === 'greedy' ? ' / +' + d.coverGain : ''))
               + '</span></div>';
     });
@@ -1004,7 +1036,6 @@ function startMap() {
   }
 
   function populateBirds(region) {
-    var keep = selBird.value;
     var counts = {};
     region.forEach(function(d) {
       uniqSpecies(d).forEach(function(k) { counts[k] = (counts[k] || 0) + 1; });
@@ -1012,16 +1043,16 @@ function startMap() {
     var names = Object.keys(counts).sort(function(a, b) {
       return counts[b] - counts[a] || a.localeCompare(b);
     });
-    selBird.innerHTML = '';
-    var all = document.createElement('option');
-    all.value = ''; all.textContent = '全部鸟种';
-    selBird.appendChild(all);
-    names.forEach(function(n) {
-      var o = document.createElement('option');
-      o.value = n; o.textContent = n + '（' + counts[n] + '）';
-      selBird.appendChild(o);
-    });
-    selBird.value = (keep && counts[keep]) ? keep : '';
+    // datalist 只做输入联想；地图筛选在 applyFilter 里按输入内容匹配
+    birdDatalist.innerHTML = names.map(function(n) {
+      return '<option value="' + esc(n) + '">' + esc(n) + '（' + counts[n] + '）</option>';
+    }).join('');
+    // 输入的字已经不是本区域鸟种时清空，避免换了省市后还筛着旧鸟种
+    var cur = (selBird.value || '').trim();
+    if (cur && !counts[cur]) {
+      var hit = names.some(function(n) { return n.indexOf(cur) > -1; });
+      if (!hit) selBird.value = '';
+    }
   }
 
   // 返回上一级：市内 → 省内 → 全国
@@ -1054,6 +1085,10 @@ function startMap() {
   }
 
   function applyFilter(keepView) {
+    if (needsLocalRarity() && !window.LOCAL_RARITY) {
+      // 本地少见度是异步加载的；模式记忆可能落在清单模式，启动时也要补加载
+      ensureLocalRarity(function() { applyFilter(true); });
+    }
     var prov = selProv.value, city = selCity.value;
     scopeLabel = city ? '市内' : (prov ? '省内' : '全国');
     updateBackBtn(prov, city);
@@ -1094,9 +1129,12 @@ function startMap() {
     buildProvOptions(provSp, setSize(allSp), provBest);
     populateCities(citySp, prov ? setSize(provSp[prov]) : 0, cityBest);
     populateBirds(region);
-    var bird = selBird.value;
+    var bird = (selBird.value || '').trim();
+    // 输入的鸟种名支持部分匹配（如「柳莺」筛出所有柳莺）
     var pointList = bird
-      ? region.filter(function(d) { return uniqSpecies(d).indexOf(bird) > -1; })
+      ? region.filter(function(d) {
+          return uniqSpecies(d).some(function(n) { return n.indexOf(bird) > -1; });
+        })
       : region;
     // 层级显示时全国视图按省聚合成一个点（约 34 个），点击下钻；
     // 「所有鸟点」「贪心排序」不聚合，直接在全国范围排点位
@@ -1111,8 +1149,10 @@ function startMap() {
     if (!isGreedyMode) {
       // 按当前筛选下「单点鸟种数」排序：普通点位看自身种数，
       // 省级聚合行看该省单点最好成绩（与省市下拉排序口径一致）
+      var listModeRank = isListModeNow();
       var rankKey = function(d) {
-        return d.isAgg ? (d.maxPt || 0) : (d.value[2] + d.value[3]);
+        if (d.isAgg) return d.maxPt || 0;
+        return listModeRank ? d.value[2] : (d.value[2] + d.value[3]);
       };
       var byCount = panelItems.slice().sort(function(a, b) {
         return (rankKey(b) - rankKey(a)) || (b.value[2] - a.value[2])
@@ -1359,6 +1399,10 @@ function startMap() {
     if (selProv.value) goNationwide();
   });
   selBird.addEventListener('change', function() { applyFilter(true); });
+  selBird.addEventListener('keydown', function(ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); applyFilter(true); }
+    else if (ev.key === 'Escape') { selBird.value = ''; applyFilter(true); }
+  });
   selDays.addEventListener('change', function() {
     try { localStorage.setItem('birdmap_days3', selDays.value); } catch (e) {}
     applyFilter(true);
@@ -1370,7 +1414,7 @@ function startMap() {
     applyFilter(false);
   });
 
-  if (selEbirdMode.value === 'uncommon_local') {
+  if (needsLocalRarity()) {
     ensureLocalRarity(function() { applyFilter(true); });
   }
 
@@ -1487,9 +1531,14 @@ function startMap() {
     var isListMode = (selEbirdMode.value === 'mine'
                       || selEbirdMode.value === 'kev');
     meta += isEbird
-      ? 'eBird 补充记录 · ' + d.value[2] + ' 种鸟（' + modeLabel + '）'
+      ? (isListMode
+          ? 'eBird 补充记录 · ' + d.value[2] + ' 种新鸟'
+            + (d.value[3] ? '、' + d.value[3] + ' 种关注' : '') + '（' + modeLabel + '）'
+          : 'eBird 补充记录 · ' + d.value[2] + ' 种鸟（' + modeLabel + '）')
       : (isListMode
-          ? '共 ' + d.value[2] + ' 种新鸟（' + modeLabel + '），下方列出本地少见鸟'
+          ? '共 ' + d.value[2] + ' 种新鸟'
+            + (d.value[3] ? '、' + d.value[3] + ' 种关注' : '')
+            + '（' + modeLabel + '）'
           : '共 ' + d.value[2] + ' 种（' + modeLabel + '），' + d.value[3] + ' 种关注');
     meta += '<br/>独有鸟种：' + (d.uniqueCount || 0) + ' 种';
     if (d.ebirdAdded) {
@@ -1500,7 +1549,9 @@ function startMap() {
       meta += (selRankMode.value === 'greedy')
         ? '<br/>' + scopeLabel + '补点优先级：第 ' + d.coverRank + ' 位（新增 ' + d.coverGain + ' 种）'
         : '<br/>' + scopeLabel + '鸟种数排名：第 ' + d.coverRank + ' 位（'
-          + (d.value[2] + d.value[3]) + ' 种）';
+          + (isListMode
+              ? d.value[2] + ' 种新鸟' + (d.value[3] ? '、' + d.value[3] + ' 种关注' : '')
+              : (d.value[2] + d.value[3]) + ' 种') + '）';
     }
     if (d.approx) {
       meta += '<br/><span style="color:#f57c00;font-size:14px;">◌</span> '
@@ -1518,30 +1569,38 @@ function startMap() {
 
     var uniqueSet = {};
     (d.uniqueBirds || []).forEach(function(n) { uniqueSet[n] = 1; });
-    // 清单模式：面板显示按本地10%口径筛选后的鸟，清单外新鸟（⭐）排最前
+    // 清单模式：面板显示按本地10%口径筛选后的鸟，清单外新鸟（⭐）在前，关注鸟（★）其次
     var list = d.displayBirds ? d.displayBirds.slice()
       : (d.birds ? d.birds.split(',') : []);
+    function birdRank(x) {
+      if (x.indexOf('⭐') > -1) return 0;
+      if (x.indexOf('★') > -1) return 1;
+      return 2;
+    }
+    function birdName(x) { return x.replace(/[⭐★]/g, '').trim(); }
     list.sort(function(a, b) {
-      var sa = a.indexOf('⭐') > -1, sb = b.indexOf('⭐') > -1;
-      if (sa !== sb) return sa ? -1 : 1;
-      var ra = birdRarity(d, a.replace('⭐', '').trim());
-      var rb = birdRarity(d, b.replace('⭐', '').trim());
+      var ra0 = birdRank(a), rb0 = birdRank(b);
+      if (ra0 !== rb0) return ra0 - rb0;
+      var ra = birdRarity(d, birdName(a));
+      var rb = birdRarity(d, birdName(b));
       if (rb !== ra) return rb - ra;
       return a.localeCompare(b, 'zh');
     });
     panelBirds.innerHTML = list.map(function(b) {
-      var name = b.replace('⭐', '').trim();
+      var name = birdName(b);
       var isNew = b.indexOf('⭐') > -1;
+      var isWatch = b.indexOf('★') > -1;
       var isFocus = isNew;
-      // 星号只在清单排除模式显示（清单外=新鸟）
+      // ⭐/★ 只在清单排除模式显示（清单外=新鸟，watched=关注）
       var showStar = (selEbirdMode.value === 'mine' || selEbirdMode.value === 'kev');
       var isUnique = !!uniqueSet[name];
       var cls = 'tag' + (isEbird ? ' ebird' : '') + (isNew ? ' focus' : '')
+                + (isWatch ? ' watch' : '')
                 + (isUnique ? ' unique' : '');
       var tip = isEbird
-        ? ('eBird 记录' + (isNew ? ' · 清单外新鸟' : '') + (isUnique ? ' · 同城内只有该点记录到' : ''))
-        : (isUnique ? '同城内只有该点记录到' : (isFocus ? '清单外新鸟' : '已见鸟'));
-      var mark = (showStar && isNew) ? '⭐ ' : '';
+        ? ('eBird 记录' + (isNew ? ' · 清单外新鸟' : (isWatch ? ' · 关注鸟' : '')) + (isUnique ? ' · 同城内只有该点记录到' : ''))
+        : (isUnique ? '同城内只有该点记录到' : (isNew ? '清单外新鸟' : (isWatch ? '关注鸟' : '已见鸟')));
+      var mark = (showStar && isNew) ? '⭐ ' : ((showStar && isWatch) ? '★ ' : '');
       var dl = (d.birdDateList || {})[name];
       if (!dl && (d.birdDates || {})[name]) dl = [d.birdDates[name]];
       dl = (dl || []).slice().sort();
