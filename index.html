@@ -61,9 +61,8 @@
   #birdPanel .panel-meta{color:#666;margin:8px 0 12px;padding-bottom:8px;border-bottom:1px solid #eee;line-height:1.7;}
   #birdPanel .tag{display:inline-block;margin:0 6px 6px 0;padding:3px 8px;border-radius:5px;background:#f2f2f2;color:#333;white-space:nowrap;}
   #birdPanel .tag.unique{background:#e3f2fd;color:#1565c0;border:1px solid #90caf9;}
-  #birdPanel .tag.ebird{background:none;border:none;color:#00897b;font-weight:600;padding:3px 0;}
-  #birdPanel .tag.focus,#birdPanel .tag.watch{background:#fff8e1;border:1px solid #ffd54f;color:#8d6e00;}
-  #birdPanel .tag.ebird.focus,#birdPanel .tag.ebird.watch{color:#00897b;}
+  #birdPanel .tag.ebird{background:none;border:none;color:#00897b;padding:3px 0;}
+  #birdPanel .tag.focus,#birdPanel .tag.watch{font-weight:700;}
   #birdPanel .tag .bdates{display:none;font-size:11px;color:#7a828a;margin-left:3px;}
   #birdPanel .tag.open .bdates{display:inline;}
   #birdPanel .tag .clk{font-size:10px;color:#b0b6bd;margin-left:3px;}
@@ -175,7 +174,7 @@
   <div class="panel-meta" id="panelMeta"></div>
   <div class="city-chart" id="panelCityChart"></div>
   <div id="panelBirds"></div>
-  <div class="legend">⭐ 新鸟（仅「我的清单外」） · 黄色框 = 新鸟/关注鸟 · 颜色 = 当前范围排位（红→灰） · 青色字 = 仅 eBird 的点 · ◆ 同城内独有 · 点击地图空白处或 × 关闭</div>
+  <div class="legend">⭐ 新鸟（仅「我的清单外」） · 加粗 = 新鸟/关注鸟 · 颜色 = 当前范围排位（红→灰） · 青色字 = 仅 eBird 的点 · ◆ 同城内独有 · 点击地图空白处或 × 关闭</div>
 </div>
 
 <script>
@@ -358,6 +357,11 @@ function startMap() {
       dates: d.dates || '',
       datesList: d.datesList || [],
       birdDates: d.birdDates || {},
+      birdDateList: d.birdDateList || {},
+      // 记录中心点位里既非新鸟也非关注的其他鸟种（排除常见后作参考）
+      extra: d.extra || '',
+      extraDates: d.extraDates || {},
+      extraDateList: d.extraDateList || {},
       province: d.province || '',
       city: d.city || '',
       approx: d.approx ? 1 : 0,
@@ -446,17 +450,25 @@ function startMap() {
   }
 
   function windowView(d, cutoff) {
-    var bd = d.birdDates || {};
+    // extra=记录中心点位里既非新鸟也非关注鸟的其他鸟种（供「排除常见」参考）
+    var bd = {};
+    for (var bk in (d.birdDates || {})) bd[bk] = d.birdDates[bk];
+    for (var ek in (d.extraDates || {})) bd[ek] = d.extraDates[ek];
     var dl = d.datesList || [];
     var fallback = dl.length ? dl[dl.length - 1] : '';
     var mode = selEbirdMode.value;
     var listMode = (mode === 'mine' || mode === 'kev');
     var kept = [], dates = [], display = [], nNew = 0, nWatch = 0;
-    (d.birds || '').split(',').forEach(function(t) {
+    var tokens = (d.birds || '').split(',');
+    if (d.extra) tokens = tokens.concat(d.extra.split(','));
+    var seenTok = {};
+    tokens.forEach(function(t) {
       t = t.trim();
       if (!t) return;
       var star = t.indexOf('⭐') > -1;
       var name = t.replace('⭐', '').trim();
+      if (!name || seenTok[name]) return;
+      seenTok[name] = 1;
       var bi = (d.src === 'ebird') ? ((d.birdInfo || {})[name] || {}) : null;
       // 清单模式按个人清单重新判新鸟；其他模式沿用数据集里的 ⭐ 标记
       var isNew = (mode === 'kev') ? !KEV_SEEN.has(name) : !LIFE_MINE.has(name);
@@ -465,18 +477,19 @@ function startMap() {
       if (mode === 'rare') keep = RARE_SET.has(name);
       else if (mode === 'uncommon') keep = keepByNational(name, bi);
       else if (mode === 'uncommon_local') keep = keepByLocal(d, name, bi);
-      else keep = (isNew || isWatch);
+      else keep = true;  // 全部 / 清单模式：清单模式下面另按 localKeep 过滤
+      if (!keep) return;
       var dt = bd[name] || fallback;
       if (!dt || dt < cutoff) return;
       // 清单模式：面板列出「新鸟 + 关注鸟 + 本地少见鸟」。
       // 新鸟不看本地常见度（必须全部列出），种数也只算新鸟；
       // 关注鸟单独计数（value[3]），本地少见鸟仅作参考、不计数
+      if (isNew) nNew++;
+      else if (isWatch) nWatch++;
       if (listMode) {
         var localKeep = keepByLocal(d, name, bi);
         if (!localKeep && !isNew && !isWatch) return;
         display.push((isNew ? '⭐' : (isWatch ? '★' : '')) + name);
-        if (isNew) nNew++;
-        else if (isWatch) nWatch++;
         if (!isNew) return;
       }
       dates.push(dt);
@@ -493,9 +506,8 @@ function startMap() {
       item.value = [d.value[0], d.value[1], kept.length, 0];
       item.birds = kept.join(',');
     } else {
-      var nb = 0, wb = 0;
-      kept.forEach(function(t) { if (t.indexOf('⭐') > -1) nb++; else wb++; });
-      item.value = [d.value[0], d.value[1], nb, wb];
+      // value = [lng, lat, 非关注种数, 关注种数]，两者相加 = 当前筛选下的种数
+      item.value = [d.value[0], d.value[1], kept.length - nWatch, nWatch];
       item.birds = kept.join(',');
     }
     dates.sort();
@@ -709,38 +721,65 @@ function startMap() {
     });
   }
 
-  var chart = echarts.init(document.getElementById('map'));
-
-  var option = {
-    tooltip: { show: false },
-    amap: {
-      center: [114.0579, 22.5431],
-      zoom: 10,
-      viewMode: '2D',
-      resizeEnable: true,
-      mapStyle: 'amap://styles/normal',
-      showLabel: showLabelPref,
-      renderOnMoving: true,
-      echartsLayerZIndex: 2019
-    },
-    series: [{
-      type: 'scatter',
-      coordinateSystem: 'amap',
-      data: [],
-      emphasis: { scale: 1.15 }
-    }]
-  };
-
-  chart.setOption(option);
-
-  var amapComp = chart.getModel().getComponent('amap');
-  if (!amapComp) {
-    throw new Error('高德地图组件未初始化（检查 Key / 域名白名单）');
+  var chart = null, amap = null;
+  try {
+    chart = echarts.init(document.getElementById('map'));
+    var option = {
+      tooltip: { show: false },
+      amap: {
+        center: [114.0579, 22.5431],
+        zoom: 10,
+        viewMode: '2D',
+        resizeEnable: true,
+        mapStyle: 'amap://styles/normal',
+        showLabel: showLabelPref,
+        renderOnMoving: true,
+        echartsLayerZIndex: 2019
+      },
+      series: [{
+        type: 'scatter',
+        coordinateSystem: 'amap',
+        data: [],
+        emphasis: { scale: 1.15 }
+      }]
+    };
+    chart.setOption(option);
+    var amapComp = chart.getModel().getComponent('amap');
+    if (!amapComp) {
+      throw new Error('高德地图组件未初始化（检查 Key / 域名白名单）');
+    }
+    amap = amapComp.getAMap();
+  } catch (e) {
+    // 本地预览/离线时高德底图可能不可用：保留列表、面板与筛选，地图留空
+    console.warn('地图不可用，仅显示列表与面板：', e);
+    chart = null;
+    amap = null;
   }
-  var amap = amapComp.getAMap();
+  if (!chart || !amap) {
+    chart = {
+      setOption: function() {}, on: function() {}, off: function() {},
+      getZr: function() { return { on: function() {} }; },
+      dispatchAction: function() {}, resize: function() {},
+      getModel: function() { return { getComponent: function() { return null; } }; }
+    };
+    amap = {
+      getZoom: function() { return 10; },
+      setZoom: function() {}, getCenter: function() { return { lng: 0, lat: 0 }; },
+      getSize: function() { return { width: 1, height: 1 }; },
+      getBounds: function() {
+        return {
+          getSouthWest: function() { return { lng: 0, lat: 0 }; },
+          getNorthEast: function() { return { lng: 0, lat: 0 }; },
+          contains: function() { return true; }
+        };
+      },
+      on: function() {}, off: function() {}, add: function() {},
+      remove: function() {}, setMapStyle: function() {}
+    };
+  }
   var satellite = null, roadnet = null;
 
-  if (AMap && AMap.TileLayer) {
+  if (typeof AMap !== 'undefined' && AMap.TileLayer) {
     try {
       satellite = new AMap.TileLayer.Satellite();
     } catch (e) { satellite = null; }
@@ -1607,8 +1646,10 @@ function startMap() {
         : (isUnique ? '同城内只有该点记录到' : (isNew ? '清单外新鸟' : (isWatch ? '关注鸟' : '已见鸟')));
       // 新鸟带 ⭐；关注鸟同样黄框但不加符号，靠框区分
       var mark = (showStar && isNew) ? '⭐ ' : '';
-      var dl = (d.birdDateList || {})[name];
+      var dl = (d.birdDateList || {})[name]
+        || (d.extraDateList || {})[name];
       if (!dl && (d.birdDates || {})[name]) dl = [d.birdDates[name]];
+      if (!dl && (d.extraDates || {})[name]) dl = [d.extraDates[name]];
       dl = (dl || []).slice().sort();
       var dstr = dl.map(function(x) { return x.slice(5); }).join('、');
       var dtip = tip + (dstr ? ' · 记录于 ' + dl.join('、') : '');
