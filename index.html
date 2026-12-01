@@ -460,8 +460,11 @@ function startMap() {
     var item = {};
     for (var k in d) { item[k] = d[k]; }
     if (listMode) item.displayBirds = display;
-    item.value = (d.src === 'ebird')
-      ? [d.value[0], d.value[1], newB.length + watchedB.length, 0]
+    var newTotal = newB.length + watchedB.length;
+    // 清单模式：value[2] 一律是「清单外新鸟」总数（面板、排行、气泡同一口径），
+    // 不再按记录中心 ⭐ 拆成新鸟/关注两段
+    item.value = (listMode || d.src === 'ebird')
+      ? [d.value[0], d.value[1], newTotal, 0]
       : [d.value[0], d.value[1], newB.length, watchedB.length];
     item.birds = newB.concat(watchedB).join(',');
     dates.sort();
@@ -1486,7 +1489,7 @@ function startMap() {
     meta += isEbird
       ? 'eBird 补充记录 · ' + d.value[2] + ' 种鸟（' + modeLabel + '）'
       : (isListMode
-          ? '共 ' + (d.value[2] + d.value[3]) + ' 种（' + modeLabel + '）'
+          ? '共 ' + d.value[2] + ' 种新鸟（' + modeLabel + '），下方列出本地少见鸟'
           : '共 ' + d.value[2] + ' 种（' + modeLabel + '），' + d.value[3] + ' 种关注');
     meta += '<br/>独有鸟种：' + (d.uniqueCount || 0) + ' 种';
     if (d.ebirdAdded) {
