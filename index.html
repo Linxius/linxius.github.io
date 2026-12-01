@@ -133,8 +133,8 @@
     <option value="50">排除常见 50%</option>
   </select>
   <select id="selEbirdMode" title="鸟种筛选（对记录中心和 eBird 同时生效）">
-    <option value="mine">我的清单外</option>
-    <option value="mine_both">排除两人清单</option>
+    <option value="mine">排除Loratadine清单</option>
+    <option value="kev">排除Keviathan清单</option>
     <option value="uncommon">排除常见（全国）</option>
     <option value="uncommon_local" selected>排除常见（深圳）</option>
     <option value="rare">仅罕见</option>
@@ -403,72 +403,63 @@ function startMap() {
     t.setDate(t.getDate() - days);
     return ymdLocal(t);
   }
+  // 「排除常见（深圳）」判定：本地少见度固定按深圳（0=最常见，1=最少见）
+  function keepByLocal(d, name, bi) {
+    var rv = bi ? bi.rarity : RARITY[name];
+    var th = RARITY_LEVELS[selCommonLevel.value] || 0.55;
+    var lth = LOCAL_LEVELS[selCommonLevel.value];
+    if (lth === undefined) lth = 0.1;
+    var lv = bi ? bi.loc : ((window.LOCAL_RARITY || {})['深圳市'] || {})[name];
+    var natRare = (rv === undefined || rv === null || rv >= th);
+    var locRare = (lv === undefined || lv === null) ? natRare : (lv >= lth);
+    var strict = (d.province === '广东省' || d.province === '福建省');
+    return strict ? locRare : (natRare || locRare);
+  }
+
+  // 「排除常见（全国）」判定
+  function keepByNational(name, bi) {
+    var rv = bi ? bi.rarity : RARITY[name];
+    var th = RARITY_LEVELS[selCommonLevel.value] || 0.55;
+    return (rv === undefined || rv === null || rv >= th);
+  }
+
   function windowView(d, cutoff) {
     var bd = d.birdDates || {};
     var dl = d.datesList || [];
     var fallback = dl.length ? dl[dl.length - 1] : '';
-    var newB = [], watchedB = [], dates = [];
+    var mode = selEbirdMode.value;
+    var listMode = (mode === 'mine' || mode === 'kev');
+    var newB = [], watchedB = [], dates = [], display = [];
     (d.birds || '').split(',').forEach(function(t) {
       t = t.trim();
       if (!t) return;
       var star = t.indexOf('⭐') > -1;
       var name = t.replace('⭐', '').trim();
-      var mode = selEbirdMode.value;
-      if (mode === 'rare' && !RARE_SET.has(name)) return;
-      if (mode === 'uncommon' || mode === 'uncommon_local') {
-        var bi = (d.src === 'ebird') ? ((d.birdInfo || {})[name] || {}) : null;
-        var rv = bi ? bi.rarity : RARITY[name];
-        var th = RARITY_LEVELS[selCommonLevel.value] || 0.55;
-        var lth = LOCAL_LEVELS[selCommonLevel.value];
-        if (lth === undefined) lth = 0.1;
-        var keep;
-        if (mode === 'uncommon_local') {
-          // 本地少见度固定按深圳判断（0=最常见，1=最少见）。
-          // eBird 用生成时按学名算好的 birdInfo.loc（同样取深圳），避免中文名别名不一致。
-          var lv;
-          if (bi) {
-            lv = bi.loc;
-          } else {
-            lv = ((window.LOCAL_RARITY || {})['深圳市'] || {})[name];
-          }
-          var natRare = (rv === undefined || rv === null || rv >= th);
-          // 缺本地数据时才回退到全国判断，避免别名/覆盖不全误删
-          var locRare = (lv === undefined || lv === null) ? natRare : (lv >= lth);
-          // 广东/福建只看本地（本地常见就剔除）；
-          // 其他省份保留「本地常见但全国稀有」的地方性鸟
-          var strictLocal = (d.province === '广东省' || d.province === '福建省');
-          keep = strictLocal ? locRare : (natRare || locRare);
-        } else {
-          keep = (rv === undefined || rv === null || rv >= th);
-        }
-        if (!keep) return;
-      }
-      if (mode === 'mine') {
-        if (d.src === 'ebird') {
-          var bi = (d.birdInfo || {})[name] || {};
-          if (bi.seen) return;
-        } else if (!star) {
-          return;   // 记录中心里已在个人清单中的种
-        }
-      }
-      if (mode === 'mine_both') {
-        // 两人清单并集：任一人见过的鸟种都剔除
-        if (KEV_SEEN.has(name)) return;
-        if (d.src === 'ebird') {
-          var bi2 = (d.birdInfo || {})[name] || {};
-          if (bi2.seen) return;
-        } else if (!star) {
-          return;
-        }
-      }
+      var bi = (d.src === 'ebird') ? ((d.birdInfo || {})[name] || {}) : null;
+      var seenMine = bi ? !!bi.seen : !star;   // Loratadine（记录中心⭐=新鸟）
+      var seenKev = KEV_SEEN.has(name);        // Keviathan（eBird 清单）
+      var keep = true;
+      if (mode === 'rare') keep = RARE_SET.has(name);
+      else if (mode === 'uncommon') keep = keepByNational(name, bi);
+      else if (mode === 'uncommon_local') keep = keepByLocal(d, name, bi);
+      else if (mode === 'mine') keep = !seenMine;
+      else if (mode === 'kev') keep = !seenKev;
       var dt = bd[name] || fallback;
       if (!dt || dt < cutoff) return;
-      dates.push(dt);
-      (star ? newB : watchedB).push(t);
+      if (keep) {
+        dates.push(dt);
+        (star ? newB : watchedB).push(t);
+      }
+      // 清单模式：点位面板列「本地排除常见(深圳)」口径的鸟，清单外新鸟标⭐排前
+      if (listMode && keepByLocal(d, name, bi)) {
+        var isNew = (mode === 'kev') ? !seenKev : !seenMine;
+        display.push((isNew ? '⭐' : '') + name);
+      }
     });
     if (!newB.length && !watchedB.length) return null;
     var item = {};
     for (var k in d) { item[k] = d[k]; }
+    if (listMode) item.displayBirds = display;
     item.value = (d.src === 'ebird')
       ? [d.value[0], d.value[1], newB.length + watchedB.length, 0]
       : [d.value[0], d.value[1], newB.length, watchedB.length];
@@ -997,7 +988,7 @@ function startMap() {
       ? (list.length + ' 点')
       : (list.length + ' / ' + currentList.length + ' 点');
     var ebirdN = list.filter(function(d) { return d.src === 'ebird'; }).length;
-    var modeTxt = {mine: '我的清单外', mine_both: '排除两人清单',
+    var modeTxt = {mine: '排除Loratadine清单', kev: '排除Keviathan清单',
                    uncommon: '排除常见(全国) ' + selCommonLevel.value + '%',
                    uncommon_local: '排除常见(深圳) ' + selCommonLevel.value + '%',
                    rare: '仅罕见', all: '全部'}[selEbirdMode.value] || '';
@@ -1483,16 +1474,20 @@ function startMap() {
     panelTitle.innerHTML = d.name + '<span class="panel-type type-point">'
       + (isEbird ? 'eBird' : (d.approx ? '近似点位' : '具体点位')) + '</span>';
 
-    var modeLabel = {mine: '我的清单外', mine_both: '排除两人清单',
+    var modeLabel = {mine: '排除Loratadine清单', kev: '排除Keviathan清单',
                      uncommon: '排除常见(全国) ' + selCommonLevel.value + '%',
                      uncommon_local: '排除常见(深圳) ' + selCommonLevel.value + '%',
                      rare: '仅罕见', all: '全部'}[selEbirdMode.value]
       || '我的清单外';
     var place = [d.province, d.city].filter(Boolean).join(' · ');
     var meta = (place ? '<div class="place">' + place + '</div>' : '');
+    var isListMode = (selEbirdMode.value === 'mine'
+                      || selEbirdMode.value === 'kev');
     meta += isEbird
       ? 'eBird 补充记录 · ' + d.value[2] + ' 种鸟（' + modeLabel + '）'
-      : '共 ' + d.value[2] + ' 种（' + modeLabel + '），' + d.value[3] + ' 种关注';
+      : (isListMode
+          ? '共 ' + (d.value[2] + d.value[3]) + ' 种（' + modeLabel + '）'
+          : '共 ' + d.value[2] + ' 种（' + modeLabel + '），' + d.value[3] + ' 种关注');
     meta += '<br/>独有鸟种：' + (d.uniqueCount || 0) + ' 种';
     if (d.ebirdAdded) {
       meta += '<br/><span style="color:#00897b;font-size:14px;">●</span> 含 eBird 补充 '
@@ -1520,8 +1515,12 @@ function startMap() {
 
     var uniqueSet = {};
     (d.uniqueBirds || []).forEach(function(n) { uniqueSet[n] = 1; });
-    var list = d.birds ? d.birds.split(',') : [];
+    // 清单模式：面板显示按本地10%口径筛选后的鸟，清单外新鸟（⭐）排最前
+    var list = d.displayBirds ? d.displayBirds.slice()
+      : (d.birds ? d.birds.split(',') : []);
     list.sort(function(a, b) {
+      var sa = a.indexOf('⭐') > -1, sb = b.indexOf('⭐') > -1;
+      if (sa !== sb) return sa ? -1 : 1;
       var ra = birdRarity(d, a.replace('⭐', '').trim());
       var rb = birdRarity(d, b.replace('⭐', '').trim());
       if (rb !== ra) return rb - ra;
@@ -1529,17 +1528,16 @@ function startMap() {
     });
     panelBirds.innerHTML = list.map(function(b) {
       var name = b.replace('⭐', '').trim();
-      var isFocus = !isEbird && b.indexOf('⭐') > -1;
-      var bi2 = isEbird ? ((d.birdInfo || {})[name] || {}) : null;
-      var isNew = isEbird ? (bi2 ? bi2.seen === 0 : false) : isFocus;
-      // 星号只标新鸟，且只在「我的清单外」模式显示
-      var showStar = selEbirdMode.value === 'mine';
+      var isNew = b.indexOf('⭐') > -1;
+      var isFocus = isNew;
+      // 星号只在清单排除模式显示（清单外=新鸟）
+      var showStar = (selEbirdMode.value === 'mine' || selEbirdMode.value === 'kev');
       var isUnique = !!uniqueSet[name];
       var cls = 'tag' + (isEbird ? ' ebird' : '') + (isNew ? ' focus' : '')
                 + (isUnique ? ' unique' : '');
       var tip = isEbird
-        ? ('eBird 记录 · 你未见过' + (isUnique ? ' · 同城内只有该点记录到' : ''))
-        : (isUnique ? '同城内只有该点记录到' : (isFocus ? '新鸟或关注鸟' : '已见鸟'));
+        ? ('eBird 记录' + (isNew ? ' · 清单外新鸟' : '') + (isUnique ? ' · 同城内只有该点记录到' : ''))
+        : (isUnique ? '同城内只有该点记录到' : (isFocus ? '清单外新鸟' : '已见鸟'));
       var mark = (showStar && isNew) ? '⭐ ' : '';
       var dl = (d.birdDateList || {})[name];
       if (!dl && (d.birdDates || {})[name]) dl = [d.birdDates[name]];
