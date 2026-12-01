@@ -61,8 +61,9 @@
   #birdPanel .panel-meta{color:#666;margin:8px 0 12px;padding-bottom:8px;border-bottom:1px solid #eee;line-height:1.7;}
   #birdPanel .tag{display:inline-block;margin:0 6px 6px 0;padding:3px 8px;border-radius:5px;background:#f2f2f2;color:#333;white-space:nowrap;}
   #birdPanel .tag.unique{background:#e3f2fd;color:#1565c0;border:1px solid #90caf9;}
-  #birdPanel .tag.ebird{background:#e0f2f1;color:#00695c;border:1px solid #80cbc4;}
-  #birdPanel .tag.watch{background:#fff8e1;border:1px solid #ffe082;color:#8d6e00;}
+  #birdPanel .tag.ebird{background:none;border:none;color:#00897b;font-weight:600;padding:3px 0;}
+  #birdPanel .tag.focus,#birdPanel .tag.watch{background:#fff8e1;border:1px solid #ffd54f;color:#8d6e00;}
+  #birdPanel .tag.ebird.focus,#birdPanel .tag.ebird.watch{color:#00897b;}
   #birdPanel .tag .bdates{display:none;font-size:11px;color:#7a828a;margin-left:3px;}
   #birdPanel .tag.open .bdates{display:inline;}
   #birdPanel .tag .clk{font-size:10px;color:#b0b6bd;margin-left:3px;}
@@ -174,7 +175,7 @@
   <div class="panel-meta" id="panelMeta"></div>
   <div class="city-chart" id="panelCityChart"></div>
   <div id="panelBirds"></div>
-  <div class="legend">⭐ 新鸟（仅「我的清单外」） · 颜色 = 当前范围排位（红→灰） · 青边 = 仅 eBird 的点 · ◆ 同城内独有 · 点击地图空白处或 × 关闭</div>
+  <div class="legend">⭐ 新鸟（仅「我的清单外」） · 黄色框 = 新鸟/关注鸟 · 颜色 = 当前范围排位（红→灰） · 青色字 = 仅 eBird 的点 · ◆ 同城内独有 · 点击地图空白处或 × 关闭</div>
 </div>
 
 <script>
@@ -668,9 +669,9 @@ function startMap() {
       item.itemStyle = {
         color: color,
         opacity: d.approx ? 0.85 : 1,
-        // eBird 用青色描边保留来源区分，填充仍按排位
-        borderColor: (d.src === 'ebird') ? 'rgba(0,137,123,0.45)' : (d.approx ? color : '#ffffff'),
-        borderWidth: (d.src === 'ebird') ? 1 : (d.approx ? 3 : 2),
+        // eBird 不做描边区分（来源看推荐榜里的青色字），填充仍按排位
+        borderColor: d.approx ? color : '#ffffff',
+        borderWidth: d.approx ? 3 : 2,
         shadowBlur: 9,
         shadowColor: 'rgba(0,0,0,0.6)'
       };
@@ -1044,12 +1045,14 @@ function startMap() {
       return counts[b] - counts[a] || a.localeCompare(b);
     });
     // datalist 只做输入联想；地图筛选在 applyFilter 里按输入内容匹配
-    birdDatalist.innerHTML = names.map(function(n) {
-      return '<option value="' + esc(n) + '">' + esc(n) + '（' + counts[n] + '）</option>';
-    }).join('');
+    // 首项固定「全部鸟种」，选中即清除鸟种筛选
+    birdDatalist.innerHTML = '<option value="全部鸟种">全部鸟种（不筛选）</option>'
+      + names.map(function(n) {
+          return '<option value="' + esc(n) + '">' + esc(n) + '（' + counts[n] + '）</option>';
+        }).join('');
     // 输入的字已经不是本区域鸟种时清空，避免换了省市后还筛着旧鸟种
     var cur = (selBird.value || '').trim();
-    if (cur && !counts[cur]) {
+    if (cur && cur !== '全部鸟种' && !counts[cur]) {
       var hit = names.some(function(n) { return n.indexOf(cur) > -1; });
       if (!hit) selBird.value = '';
     }
@@ -1130,6 +1133,7 @@ function startMap() {
     populateCities(citySp, prov ? setSize(provSp[prov]) : 0, cityBest);
     populateBirds(region);
     var bird = (selBird.value || '').trim();
+    if (bird === '全部鸟种') bird = '';
     // 输入的鸟种名支持部分匹配（如「柳莺」筛出所有柳莺）
     var pointList = bird
       ? region.filter(function(d) {
@@ -1594,13 +1598,15 @@ function startMap() {
       // ⭐/★ 只在清单排除模式显示（清单外=新鸟，watched=关注）
       var showStar = (selEbirdMode.value === 'mine' || selEbirdMode.value === 'kev');
       var isUnique = !!uniqueSet[name];
-      var cls = 'tag' + (isEbird ? ' ebird' : '') + (isNew ? ' focus' : '')
-                + (isWatch ? ' watch' : '')
+      var cls = 'tag' + (isEbird ? ' ebird' : '')
+                + (showStar && isNew ? ' focus' : '')
+                + (showStar && isWatch ? ' watch' : '')
                 + (isUnique ? ' unique' : '');
       var tip = isEbird
         ? ('eBird 记录' + (isNew ? ' · 清单外新鸟' : (isWatch ? ' · 关注鸟' : '')) + (isUnique ? ' · 同城内只有该点记录到' : ''))
         : (isUnique ? '同城内只有该点记录到' : (isNew ? '清单外新鸟' : (isWatch ? '关注鸟' : '已见鸟')));
-      var mark = (showStar && isNew) ? '⭐ ' : ((showStar && isWatch) ? '★ ' : '');
+      // 新鸟带 ⭐；关注鸟同样黄框但不加符号，靠框区分
+      var mark = (showStar && isNew) ? '⭐ ' : '';
       var dl = (d.birdDateList || {})[name];
       if (!dl && (d.birdDates || {})[name]) dl = [d.birdDates[name]];
       dl = (dl || []).slice().sort();
