@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["mirafra_javanica"]=[[308,145,2],[373,46,1],[373,50,1],[435,108,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["mirafra_javanica"]=[[308,151,2],[373,48,1],[373,52,1],[435,107,1]];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["hirundapus_celebensis"]=[[275,10,1],[275,40,2],[275,303,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["hirundapus_celebensis"]=[[275,9,1],[275,40,2],[275,298,1]];

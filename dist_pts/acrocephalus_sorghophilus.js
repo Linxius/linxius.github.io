@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["acrocephalus_sorghophilus"]=[[261,406,1],[297,27,1],[385,100,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["acrocephalus_sorghophilus"]=[[261,413,1],[297,28,1],[385,97,1]];

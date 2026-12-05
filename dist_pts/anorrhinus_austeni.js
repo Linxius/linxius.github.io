@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["anorrhinus_austeni"]=[[516,65,4],[516,115,2],[516,133,5],[516,134,2],[516,156,2]];
+(window.__SP_PTS=window.__SP_PTS||{})["anorrhinus_austeni"]=[[516,66,4],[516,119,2],[516,137,5],[516,139,2],[516,159,2]];

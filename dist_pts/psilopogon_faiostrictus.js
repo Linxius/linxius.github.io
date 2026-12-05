@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["psilopogon_faiostrictus"]=[[261,65,1],[339,41,22],[339,145,2],[339,180,5],[339,181,6],[339,183,3]];
+(window.__SP_PTS=window.__SP_PTS||{})["psilopogon_faiostrictus"]=[[261,65,1],[339,42,22],[339,146,2],[339,178,5],[339,179,6],[339,180,3]];

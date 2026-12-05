@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["antigone_antigone"]=[[480,41,1],[480,176,2]];
+(window.__SP_PTS=window.__SP_PTS||{})["antigone_antigone"]=[[480,39,1],[480,178,2]];

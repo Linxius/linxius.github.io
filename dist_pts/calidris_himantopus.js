@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["calidris_himantopus"]=[[281,28,1],[443,159,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["calidris_himantopus"]=[[281,30,1],[443,160,1]];

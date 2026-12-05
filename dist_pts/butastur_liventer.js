@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["butastur_liventer"]=[[347,72,1],[360,26,1],[360,244,1],[360,259,2],[428,29,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["butastur_liventer"]=[[347,71,1],[360,26,1],[360,246,1],[360,263,2],[428,30,1]];

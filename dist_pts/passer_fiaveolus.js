@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["passer_fiaveolus"]=[[220,110,1],[349,18,1],[516,40,1],[516,273,4]];
+(window.__SP_PTS=window.__SP_PTS||{})["passer_fiaveolus"]=[[220,107,1],[349,19,1],[516,39,1],[516,280,4]];

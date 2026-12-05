@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["gypsophila_huanjiangensis"]=[[424,62,1],[593,73,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["gypsophila_huanjiangensis"]=[[424,60,1],[593,74,1]];

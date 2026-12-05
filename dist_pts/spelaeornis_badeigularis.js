@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["spelaeornis_badeigularis"]=[[249,178,1],[402,60,7],[402,95,7],[402,180,5],[402,209,9],[402,210,8]];
+(window.__SP_PTS=window.__SP_PTS||{})["spelaeornis_badeigularis"]=[[249,177,1],[402,60,7],[402,96,7],[402,177,5],[402,204,9],[402,205,8]];

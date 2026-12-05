@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[501]=["台湾省花莲县","合欢山游客服务中心"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[501]=["台湾省花莲县","合欢山游客服务中心","花莲港外海赏鲸航线"];

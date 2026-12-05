@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["haliaeetus_humilis"]=[[126,0,1],[414,162,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["haliaeetus_humilis"]=[[126,0,1],[414,165,1]];

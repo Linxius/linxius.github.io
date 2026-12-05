@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["larvivora_ruficeps"]=[[332,100,1],[489,210,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["larvivora_ruficeps"]=[[332,97,1],[489,211,1]];

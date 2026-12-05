@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[336]=["垦丁国家公园","恒春镇白沙鼻"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[336]=["垦丁国家公园","垦丁牧场","垦丁社顶凌霄亭赏鹰平台","垦丁龙銮潭南岸","恒春镇白沙鼻"];
