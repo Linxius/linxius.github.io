@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["stercorarius_maccormicki"]=[[118,5,10],[356,41,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["stercorarius_maccormicki"]=[[118,5,10],[356,43,1]];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["loriculus_vernalis"]=[[6,23,1],[139,337,1],[139,354,1],[213,32,1],[379,37,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["loriculus_vernalis"]=[[6,26,1],[139,329,1],[139,345,1],[213,31,1],[379,39,1]];

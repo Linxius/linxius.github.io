@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["polysticta_stelleri"]=[[190,84,1],[369,1,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["polysticta_stelleri"]=[[190,79,1],[369,1,1]];

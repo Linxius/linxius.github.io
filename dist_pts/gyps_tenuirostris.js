@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["gyps_tenuirostris"]=[[174,47,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["gyps_tenuirostris"]=[[174,45,1]];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["leucophaeus_atricilla"]=[[358,56,79],[358,86,1],[358,87,1],[358,93,5],[358,120,5]];
+(window.__SP_PTS=window.__SP_PTS||{})["leucophaeus_atricilla"]=[[358,28,1],[358,58,79],[358,87,1],[358,94,5],[358,124,5]];

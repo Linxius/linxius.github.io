@@ -42,6 +42,7 @@
   #stats .ax span{flex:1;text-align:center;}
   #stats .line{margin-top:3px;color:#666;}
   #stats .line b{color:#333;font-weight:600;}
+  #stats .sup-note{margin-top:3px;color:#aaa;font-size:10px;}
   #modeLink{font-size:11px;color:#1565c0;text-decoration:none;}
   #modeLink:hover{text-decoration:underline;}
   #birdPanel{display:none;position:fixed;right:20px;bottom:20px;width:320px;max-height:60vh;overflow-y:auto;background:#fff;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:16px 18px;font-size:13px;z-index:9999;}
@@ -428,6 +429,23 @@ function startMap() {
         return x[0] + ' <b>' + fmtNum(x[1]) + '</b>';
       }).join(' · ') + '</div>';
     }
+    // eBird 补充信息（B2 居留型 + B3 每人时强度；ebd_info.js 预计算，可缺失）
+    var EBI = window.EBD_INFO || {};
+    var inf = EBI[String(sp[1] || '').toLowerCase().replace(/\s+/g, ' ').trim()];
+    if (inf) {
+      if (inf[0]) {
+        var confZh = {high: '高', medium: '中', low: '低'}[inf[1]] || '';
+        html += '<div class="line">居留型（eBird 推断）：<b>' + inf[0] + '</b>'
+          + (confZh ? ' · 置信度 ' + confZh : '') + '</div>';
+      }
+      var eff = [];
+      if (inf[2] != null) eff.push('每百人时 <b>' + inf[2] + '</b> 只');
+      if (inf[3] != null) eff.push('约 <b>' + inf[3] + '</b> 人时/只');
+      if (eff.length) {
+        html += '<div class="line">观察强度（eBird）：' + eff.join(' · ') + '</div>';
+      }
+      html += '<div class="sup-note">由 eBird EBD 数据推断（全国口径），仅供参照</div>';
+    }
     statsEl.innerHTML = html;
     statsEl.style.display = 'block';
   }
@@ -739,5 +757,6 @@ function startMap() {
 <script src="https://webapi.amap.com/maps?v=2.0&key=da973e365f9144e9feee0a00aa99bcdc" onload="mark('a',1)" onerror="mark('a',-1)"></script>
 <script src="echarts-extension-amap.min.js" onload="mark('e2',1)" onerror="loadFallback('e2','https://s4.zstatic.net/npm/echarts-extension-amap@1.12.0/dist/echarts-extension-amap.min.js')"></script>
 <script src="species_dist.js" onload="mark('d',1)" onerror="mark('d',-1)"></script>
+<script src="ebd_info.js"></script>
 </body>
 </html>

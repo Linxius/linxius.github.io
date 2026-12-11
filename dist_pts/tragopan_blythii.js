@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["tragopan_blythii"]=[[57,29,1],[308,223,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["tragopan_blythii"]=[[57,25,1],[308,229,1]];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["picus_vittatus"]=[[129,19,1],[357,182,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["picus_vittatus"]=[[129,20,1],[357,181,1]];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["pterodroma_solandri"]=[[72,124,1],[118,5,23],[235,37,1],[235,104,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["pterodroma_solandri"]=[[72,122,1],[118,5,23],[235,41,1],[235,115,1]];

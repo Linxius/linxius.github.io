@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["phoebastria_albatrus"]=[[72,138,1],[118,5,23],[235,268,3],[252,113,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["phoebastria_albatrus"]=[[72,137,1],[118,5,23],[235,276,3],[252,114,1]];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["zonotrichia_leucophrys"]=[[332,56,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["zonotrichia_leucophrys"]=[[332,58,1]];

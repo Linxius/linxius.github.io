@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["ducula_aenea"]=[[192,118,1],[306,3,1],[369,167,2],[369,168,5]];
+(window.__SP_PTS=window.__SP_PTS||{})["ducula_aenea"]=[[192,115,1],[306,2,1],[369,170,2],[369,171,5]];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["treron_formosae"]=[[69,37,1],[71,21,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["treron_formosae"]=[[69,40,1],[71,23,1]];

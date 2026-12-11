@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["pycnonotus_conradi"]=[[2,146,1],[51,62,1],[306,28,1],[306,271,1],[314,209,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["pycnonotus_conradi"]=[[2,153,1],[51,62,1],[306,27,1],[306,279,1],[314,207,1]];

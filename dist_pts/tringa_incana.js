@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["tringa_incana"]=[[6,304,1],[105,71,1],[157,49,1],[157,79,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["tringa_incana"]=[[6,310,1],[105,74,1],[157,50,1],[157,79,1]];

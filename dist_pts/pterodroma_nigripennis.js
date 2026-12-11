@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["pterodroma_nigripennis"]=[[72,124,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["pterodroma_nigripennis"]=[[72,122,1]];

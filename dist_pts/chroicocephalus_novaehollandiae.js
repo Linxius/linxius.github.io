@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["chroicocephalus_novaehollandiae"]=[[53,78,1],[53,79,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["chroicocephalus_novaehollandiae"]=[[53,73,1],[53,74,1]];

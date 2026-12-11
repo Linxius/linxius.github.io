@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["calidris_ptilocnemis"]=[[270,143,2]];
+(window.__SP_PTS=window.__SP_PTS||{})["calidris_ptilocnemis"]=[[270,141,2]];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["asarcornis_scutulata"]=[[6,58,1],[51,272,1],[176,206,1],[190,84,1],[264,11,1],[299,29,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["asarcornis_scutulata"]=[[6,60,1],[51,275,1],[176,203,1],[190,79,1],[264,11,1],[299,28,1]];

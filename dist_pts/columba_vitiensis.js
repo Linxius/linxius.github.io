@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["columba_vitiensis"]=[[190,84,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["columba_vitiensis"]=[[190,79,1]];

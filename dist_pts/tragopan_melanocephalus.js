@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["tragopan_melanocephalus"]=[[51,0,1],[139,62,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["tragopan_melanocephalus"]=[[51,0,1],[139,60,1]];

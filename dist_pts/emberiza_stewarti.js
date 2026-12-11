@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["emberiza_stewarti"]=[[98,79,1],[356,189,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["emberiza_stewarti"]=[[98,78,1],[356,191,1]];

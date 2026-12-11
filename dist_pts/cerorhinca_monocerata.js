@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["cerorhinca_monocerata"]=[[103,188,1],[103,189,1],[175,65,2],[190,84,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["cerorhinca_monocerata"]=[[103,180,1],[103,181,1],[175,65,2],[190,79,1]];

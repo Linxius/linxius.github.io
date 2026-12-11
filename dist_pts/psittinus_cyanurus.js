@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["psittinus_cyanurus"]=[[6,23,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["psittinus_cyanurus"]=[[6,26,1]];

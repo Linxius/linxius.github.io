@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["euodice_malabarica"]=[[6,11,1],[70,7,1],[70,13,1],[71,36,1],[372,9,1],[372,19,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["euodice_malabarica"]=[[6,14,1],[70,7,1],[70,13,1],[71,38,1],[372,9,1],[372,19,1]];
