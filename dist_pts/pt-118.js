@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[118]=["BANKOFAYUDHYA,SoiBandeklekSoi2,ThaPradu,罗勇,21000泰国"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[118]=["东海2342渔区","头城镇大坑","宜蘭壯圍","宜蘭外海","礁溪鄉王通塭","赤尾屿海域","钓鱼岛东南海域-信天翁邮轮观鸟团"];

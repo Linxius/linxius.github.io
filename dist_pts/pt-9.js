@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[9]=["เฟรชรีสอร์ทพัทยา"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[9]=["舟山群岛以东海域"];

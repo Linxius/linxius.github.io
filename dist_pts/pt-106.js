@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[106]=["CarltonGardensSouth,CarltonVIC3053,澳洲"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[106]=["天门红宝石水果采摘园","张家湖国家湿地公园","石家河镇王家咀","石家河镇许家嘴"];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["ficedula_ruficauda"]=[[368,183,1],[368,185,1],[494,124,1],[535,43,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["ficedula_ruficauda"]=[[158,187,1],[158,189,1],[284,124,1],[325,44,1]];

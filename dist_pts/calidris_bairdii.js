@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["calidris_bairdii"]=[[297,20,1],[297,62,1],[480,21,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["calidris_bairdii"]=[[87,22,1],[87,62,1],[270,23,1]];

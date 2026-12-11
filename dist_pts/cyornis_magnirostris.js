@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["cyornis_magnirostris"]=[[312,242,1],[402,48,2],[402,108,1],[402,112,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["cyornis_magnirostris"]=[[102,245,1],[192,52,2],[192,111,1],[192,116,1]];

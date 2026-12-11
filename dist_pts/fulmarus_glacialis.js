@@ -1,1 +1,0 @@
-(window.__SP_PTS=window.__SP_PTS||{})["fulmarus_glacialis"]=[[36,0,1]];

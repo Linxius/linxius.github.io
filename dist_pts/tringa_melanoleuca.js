@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["tringa_melanoleuca"]=[[480,28,4],[480,47,4],[480,116,17],[480,119,28],[480,167,2]];
+(window.__SP_PTS=window.__SP_PTS||{})["tringa_melanoleuca"]=[[270,32,4],[270,49,4],[270,119,17],[270,122,28],[270,168,2]];

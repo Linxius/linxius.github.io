@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[32]=["TheLakeViewBowness"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[32]=["扁花垸村"];

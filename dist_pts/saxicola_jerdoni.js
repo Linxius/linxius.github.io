@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["saxicola_jerdoni"]=[[216,398,1],[249,228,1],[360,19,1],[467,97,1],[516,53,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["saxicola_jerdoni"]=[[6,405,1],[39,224,1],[150,20,1],[257,98,1],[306,54,1]];

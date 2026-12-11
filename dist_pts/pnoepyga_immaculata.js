@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["pnoepyga_immaculata"]=[[384,29,30],[384,38,21],[384,45,17],[384,47,7],[384,67,13]];
+(window.__SP_PTS=window.__SP_PTS||{})["pnoepyga_immaculata"]=[[174,32,30],[174,40,21],[174,46,17],[174,48,7],[174,67,13]];

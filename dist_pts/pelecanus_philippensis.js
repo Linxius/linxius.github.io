@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["pelecanus_philippensis"]=[[31,0,1],[51,0,1],[72,1,1],[87,0,1],[113,0,1],[184,0,1],[216,73,1],[445,178,1],[468,139,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["pelecanus_philippensis"]=[[6,73,1],[235,164,1],[258,146,1]];

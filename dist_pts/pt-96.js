@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[96]=["SantaMonicaStateBeach"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[96]=["吐休艾日克","山海传奇沙漠公园","永安坝水库","永安湖自然风景区"];

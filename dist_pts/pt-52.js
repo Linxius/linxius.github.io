@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[52]=["花园"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[52]=["恩泽社区","格林豪泰酒店(北屯广美建材城店)"];

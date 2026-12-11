@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[97]=["Haldenstrasse2,6006Luzern卢塞恩,瑞士"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[97]=["中国区域"];

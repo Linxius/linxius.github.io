@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["ficedula_hypoleuca"]=[[234,69,1],[292,1,1],[566,31,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["ficedula_hypoleuca"]=[[24,70,1],[82,1,1],[356,29,1]];

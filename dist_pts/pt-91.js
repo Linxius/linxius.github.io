@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[91]=["BonTonAntiqueWoodenVillas","JalanGunungRaya,KampungPadangGaong,07000UluMelaka,吉打,马来西亚","KampungKualaMuda","MangroveVillage","兰卡威,吉打,马来西亚","艾姆帮-艾姆帮兰卡威雨林港酒店,07000Langkawi,吉打,马来西亚"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[91]=["台湾省嘉义县","嘉义布袋鱼港","嘉義特富野古道","阿里山","阿里山鄉迷糊步道(米洋溪步道)"];

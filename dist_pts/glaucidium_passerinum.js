@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["glaucidium_passerinum"]=[[290,12,18],[290,18,64],[290,19,37],[290,20,147],[290,130,24]];
+(window.__SP_PTS=window.__SP_PTS||{})["glaucidium_passerinum"]=[[80,11,18],[80,17,65],[80,18,37],[80,19,147],[80,130,24]];

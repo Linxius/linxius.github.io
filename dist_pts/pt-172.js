@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[172]=["Skeppsholmsbron,SE-11148斯德哥尔摩,瑞典"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[172]=["公园里","香山賞蟹步道里"];

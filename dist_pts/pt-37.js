@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[37]=["〒401-0305日本山梨县南都留郡富士河口湖町大石2585-2KITCHENFUJIYAMAVIEW","〒401-0305日本山梨县南都留郡富士河口湖町大石2585-4"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[37]=["什丁村","海南槟榔谷黎苗文化旅游区"];

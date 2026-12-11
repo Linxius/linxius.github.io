@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[61]=["市中心安卡拉河"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[61]=["台湾岛西南侧","台湾海峡东南侧","神狐海域"];

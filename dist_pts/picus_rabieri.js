@@ -1,1 +1,0 @@
-(window.__SP_PTS=window.__SP_PTS||{})["picus_rabieri"]=[[85,2,1]];

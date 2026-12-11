@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[68]=["ОртаМектебі"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[68]=["兰屿","宫古-香港邮轮台南线台湾海域","梦想号邮轮台湾海域"];

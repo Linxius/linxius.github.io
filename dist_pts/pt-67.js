@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[67]=["リンクう公園","日本大阪城"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[67]=["新疆可克达拉市64团金剑农资经销部","红旗水库北部","跃进二水库","跃进五水库"];

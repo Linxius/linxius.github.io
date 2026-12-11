@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["turdus_migratorius"]=[[14,0,1],[296,54,1],[296,57,6],[296,129,1],[296,146,2],[296,158,6]];
+(window.__SP_PTS=window.__SP_PTS||{})["turdus_migratorius"]=[[86,49,1],[86,52,6],[86,121,1],[86,140,2],[86,153,6]];

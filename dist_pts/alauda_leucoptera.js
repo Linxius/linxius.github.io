@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["alauda_leucoptera"]=[[566,316,1],[567,180,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["alauda_leucoptera"]=[[356,317,1],[357,182,1]];

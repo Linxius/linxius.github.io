@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["geokichla_wardii"]=[[384,29,1],[384,38,3]];
+(window.__SP_PTS=window.__SP_PTS||{})["geokichla_wardii"]=[[174,32,1],[174,40,3]];

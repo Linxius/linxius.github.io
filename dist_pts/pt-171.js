@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[171]=["FosshotelGlacierLagoon","ONPower,Jökulsárlón,Jökulsárlón,781霍纳夫杜市,冰岛"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[171]=["台湾省新竹县","尖石乡李埔","竹北市新庄里","豆子埔溪"];

@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[18]=["崩密列"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[18]=["抱社村"];

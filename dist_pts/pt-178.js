@@ -1,1 +1,1 @@
-(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[178]=["壷阪寺"];
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[178]=["昌江县石碌镇金波农场二队","昌江海尾湿地公园","海尾湿地公园","海尾镇"];

@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["psittacula_himalayana"]=[[216,23,1],[349,342,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["psittacula_himalayana"]=[[6,23,1],[139,355,1]];

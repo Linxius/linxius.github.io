@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["tropicoperdix_chloropus"]=[[79,0,1],[516,256,41],[516,257,76],[516,263,305],[516,265,68],[516,266,33]];
+(window.__SP_PTS=window.__SP_PTS||{})["tropicoperdix_chloropus"]=[[306,249,41],[306,250,76],[306,257,305],[306,259,69],[306,260,33]];

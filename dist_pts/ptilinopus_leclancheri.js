@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["ptilinopus_leclancheri"]=[[480,187,1],[579,138,1]];
+(window.__SP_PTS=window.__SP_PTS||{})["ptilinopus_leclancheri"]=[[270,188,1],[369,138,1]];

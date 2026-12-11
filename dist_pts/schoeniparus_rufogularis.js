@@ -1,1 +1,1 @@
-(window.__SP_PTS=window.__SP_PTS||{})["schoeniparus_rufogularis"]=[[516,115,8],[516,209,16],[516,211,11],[516,253,7],[516,281,31]];
+(window.__SP_PTS=window.__SP_PTS||{})["schoeniparus_rufogularis"]=[[306,111,8],[306,201,16],[306,203,11],[306,246,7],[306,271,31]];
