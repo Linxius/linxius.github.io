@@ -1,5 +1,5 @@
 /* 鸟讯地图 Service Worker：静态资源与数据分片缓存 */
-const CACHE = 'birdmap-7ddb9753';
+const CACHE = 'birdmap-8e001658';
 const TIMEOUT_MS = 3000;
 
 self.addEventListener('install', function () {
@@ -64,6 +64,9 @@ self.addEventListener('fetch', function (event) {
 
   const path = url.pathname;
   if (path.endsWith('/') || path.endsWith('/index.html')) {
+    event.respondWith(networkFirst(req));
+  } else if (path.endsWith('/alert_data/meta.js')) {
+    // meta.js 携带省/市静态数字，必须优先取新版本
     event.respondWith(networkFirst(req));
   } else if (path.indexOf('/alert_data/') > -1 || path.endsWith('/local_rarity.js')) {
     event.respondWith(staleWhileRevalidate(req));
