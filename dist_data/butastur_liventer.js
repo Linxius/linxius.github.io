@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["butastur_liventer"]=[[5,3,1],[5,4,1],[5,19,2],[63,8,1],[192,10,1]];

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["mareca_strepera_x_falcata"]={"Traveling":[[143,2,2.6,1]]};

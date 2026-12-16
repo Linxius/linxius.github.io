@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["gallinago_gallinago_delicata"]={"Stationary":[[137,7,10.0,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["suthora_przewalskii"]={"Traveling":[[129,1,1.9,1],[271,13,5.0,1]]};

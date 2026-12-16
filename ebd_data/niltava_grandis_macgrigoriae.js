@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["niltava_grandis_macgrigoriae"]={"Traveling":[[39,1,0.8,2],[39,24,1.2,2]]};

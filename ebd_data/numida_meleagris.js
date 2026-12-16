@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["numida_meleagris"]={"Traveling":[[198,20,7.1,1],[334,9,2.0,1],[364,9,3.0,2]]};

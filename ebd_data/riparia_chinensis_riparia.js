@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["riparia_chinensis_riparia"]={"Traveling":[[141,9,0.2,1]]};

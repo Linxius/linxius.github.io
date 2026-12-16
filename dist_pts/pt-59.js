@@ -1,0 +1,1 @@
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[59]=["南投縣溪頭自然教育園區","溪頭自然教育園區"];

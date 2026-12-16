@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["terpsiphone_incei_affinis"]={"Stationary":[[292,8,8.3,2]],"Traveling":[[141,9,0.5,2],[292,8,1.3,1],[292,12,1.1,2]]};

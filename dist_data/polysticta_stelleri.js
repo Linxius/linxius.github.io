@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["polysticta_stelleri"]=[[243,13,1],[377,15,1]];

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["iduna_hippolais_acrocephalus_sp"]={"Stationary":[[24,11,2.0,1]],"Traveling":[[34,15,5.3,1],[342,11,0.4,2]],"Incidental":[[43,11,25.0,1]]};

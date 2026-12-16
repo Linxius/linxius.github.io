@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["mareca_penelope_americana"]={"Stationary":[[67,1,16.7,1],[178,22,0.4,1]],"Traveling":[[196,22,1.1,1],[196,24,2.0,1]]};

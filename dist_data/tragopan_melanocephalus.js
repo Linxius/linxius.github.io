@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["tragopan_melanocephalus"]=[[29,8,1],[132,4,1]];

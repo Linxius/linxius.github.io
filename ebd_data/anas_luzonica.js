@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["anas_luzonica"]={"Stationary":[[67,7,9.8,4],[67,8,14.3,1]],"Traveling":[[67,7,12.7,17]]};

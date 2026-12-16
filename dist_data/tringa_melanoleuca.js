@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["tringa_melanoleuca"]=[[194,16,61]];

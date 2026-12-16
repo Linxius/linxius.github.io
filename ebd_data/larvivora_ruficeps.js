@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["larvivora_ruficeps"]={"Traveling":[[343,11,0.2,4]]};

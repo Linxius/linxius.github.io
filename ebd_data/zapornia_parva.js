@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["zapornia_parva"]={"Stationary":[[165,17,33.3,1],[165,18,42.9,3]],"Traveling":[[34,13,0.7,1],[165,17,35.7,10]]};

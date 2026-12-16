@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["apodidae_sp_large_swift_sp"]={"Stationary":[[271,11,18.9,7]]};

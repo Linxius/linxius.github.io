@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["asarcornis_scutulata"]=[[0,12,1],[8,2,1],[29,22,1],[53,9,1],[243,13,1],[351,19,1]];

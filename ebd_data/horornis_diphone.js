@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["horornis_diphone"]={"Stationary":[[6,24,0.5,1]],"Traveling":[[104,7,14.3,1],[223,6,8.6,3],[223,7,2.9,7]],"Incidental":[[6,24,0.5,1]]};

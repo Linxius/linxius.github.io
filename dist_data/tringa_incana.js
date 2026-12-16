@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["tringa_incana"]=[[0,15,1],[78,16,1],[133,16,2]];

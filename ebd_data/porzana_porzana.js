@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["porzana_porzana"]={"Stationary":[[342,11,3.0,2]],"Traveling":[[196,2,0.8,1],[342,11,0.6,3],[342,12,0.5,2],[342,13,0.8,4]]};

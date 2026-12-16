@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["procellariidae_sp"]={"Stationary":[[55,13,4.3,1]],"Traveling":[[266,13,1.9,1],[276,14,2.4,2]]};

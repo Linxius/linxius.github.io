@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["charadriiformes_sp_large_shorebird_sp"]={"Stationary":[[266,2,4.2,1]],"Traveling":[[64,8,1.0,1],[98,8,0.3,1],[196,4,5.0,1],[232,8,11.1,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["leucophaeus_atricilla"]={"Stationary":[[344,20,85.7,6],[344,21,53.8,7]],"Traveling":[[344,20,34.4,11],[344,21,34.9,15]],"Incidental":[[344,20,20.0,1],[344,21,33.3,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["nisaetus_cirrhatus"]=[[5,18,1],[10,7,1],[15,20,1],[150,7,1],[150,10,1]];

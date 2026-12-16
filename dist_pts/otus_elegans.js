@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["otus_elegans"]=[[369,0,1]];

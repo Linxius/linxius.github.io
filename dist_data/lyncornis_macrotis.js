@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["lyncornis_macrotis"]=[[5,3,1],[132,8,1]];

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["brachyramphus_perdix"]={"Stationary":[[306,1,14.3,1]],"Traveling":[[163,1,2.6,2],[306,2,10.0,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["thalasseus_sandvicensis"]={"Stationary":[[276,10,9.7,3],[276,11,14.3,2]],"Traveling":[[105,11,2.1,1],[276,11,8.3,5]],"Incidental":[[204,6,20.0,1]]};

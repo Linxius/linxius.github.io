@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["bucerotidae_sp"]={"Traveling":[[141,5,1.3,5],[141,15,0.5,1],[292,15,1.7,1]]};

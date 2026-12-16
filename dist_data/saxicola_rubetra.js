@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["saxicola_rubetra"]=[[176,11,5],[176,12,1],[177,9,1],[183,10,6],[207,5,1]];

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["cuculus_poliocephalus_micropterus"]={"Traveling":[[221,8,0.4,1],[221,12,0.8,1]]};

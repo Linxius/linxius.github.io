@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["erythrura_prasina"]={"Stationary":[[292,4,7.9,3]],"Traveling":[[171,5,10.0,1],[292,5,0.6,1]]};

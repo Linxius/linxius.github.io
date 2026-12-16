@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["calidris_subruficollis"]={"Stationary":[[204,17,70.0,7],[204,18,60.0,3]],"Traveling":[[204,17,54.3,19],[204,18,58.8,10]],"Incidental":[[98,9,3.0,1]]};

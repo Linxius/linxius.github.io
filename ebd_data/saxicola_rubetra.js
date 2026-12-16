@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["saxicola_rubetra"]={"Traveling":[[91,11,0.8,1]]};

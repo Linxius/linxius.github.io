@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ianthocincla_pterorhinus_sp"]={"Traveling":[[115,15,16.7,1]]};

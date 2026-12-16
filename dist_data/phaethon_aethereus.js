@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["phaethon_aethereus"]=[[100,20,2],[249,22,1],[334,10,1],[344,20,1]];

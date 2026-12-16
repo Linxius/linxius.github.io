@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["locustella_davidi_thoracica"]={"Traveling":[[343,9,0.3,3],[343,11,0.0,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["pycnonotus_goiavier"]={"Traveling":[[292,3,0.9,2],[292,15,1.7,1]]};

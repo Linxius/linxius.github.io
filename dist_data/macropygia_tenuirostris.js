@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["macropygia_tenuirostris"]=[[31,7,1],[31,13,1],[31,17,1]];

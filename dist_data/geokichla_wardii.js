@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["geokichla_wardii"]=[[330,7,1],[330,9,3]];

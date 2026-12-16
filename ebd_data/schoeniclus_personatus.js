@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["schoeniclus_personatus"]={"Stationary":[[223,7,6.2,2]],"Traveling":[[6,8,0.1,1],[104,7,14.3,1],[223,6,17.1,6],[223,7,11.6,28],[223,8,3.4,7]]};

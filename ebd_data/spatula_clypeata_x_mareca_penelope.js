@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["spatula_clypeata_x_mareca_penelope"]={"Stationary":[[192,22,7.1,1]],"Traveling":[[192,23,1.1,1]]};

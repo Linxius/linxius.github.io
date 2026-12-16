@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["dendrocopos_darjellensis_dryobates_cathpharius"]={"Traveling":[[39,23,0.9,1]]};

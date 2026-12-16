@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["columba_eversmanni"]={"Traveling":[[34,12,0.9,1]]};

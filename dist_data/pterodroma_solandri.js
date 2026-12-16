@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["pterodroma_solandri"]=[[37,6,23],[240,15,1],[244,15,2]];

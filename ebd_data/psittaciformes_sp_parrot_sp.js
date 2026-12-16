@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["psittaciformes_sp_parrot_sp"]={"Stationary":[[64,19,3.3,1]]};

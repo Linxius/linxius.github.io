@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["helopsaltes_amnicola"]=[[140,19,1],[345,12,28],[345,13,2],[345,14,1]];

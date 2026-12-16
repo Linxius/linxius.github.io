@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["tarsiger_sp"]={"Traveling":[[39,4,0.5,1],[129,20,5.4,3]]};

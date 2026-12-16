@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["meleagris_gallopavo"]={"Traveling":[[6,1,0.1,1]]};

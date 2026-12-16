@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["streptopelia_decaocto_tranquebarica"]={"Stationary":[[35,16,11.1,1],[148,12,16.7,1],[257,23,5.6,1]],"Traveling":[[221,5,0.4,1],[245,22,1.4,1],[266,19,0.6,1]]};

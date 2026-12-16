@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["rallus_aquaticus_indicus"]={"Stationary":[[178,6,0.3,1]],"Traveling":[[178,21,0.2,1]]};

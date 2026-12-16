@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["dendrocitta_vagabunda"]={"Traveling":[[141,2,0.3,2],[141,3,0.1,1],[141,24,1.0,2]],"Incidental":[[141,3,1.1,2]]};

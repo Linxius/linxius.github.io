@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["horornis_fortipes_acanthizoides"]={"Traveling":[[121,1,4.0,3]]};

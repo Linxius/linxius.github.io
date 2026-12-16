@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["sula_granti"]=[[37,6,16],[242,13,1]];

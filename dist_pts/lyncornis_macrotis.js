@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["lyncornis_macrotis"]=[[139,216,1],[150,110,1]];

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["onychoprion_lunatus"]={"Stationary":[[67,13,12.5,1],[178,13,15.0,32],[223,15,25.7,9]],"Traveling":[[6,13,0.3,1],[178,13,9.0,49]],"Incidental":[[178,13,3.2,4]]};

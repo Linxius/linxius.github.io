@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["tetrao_urogallus"]={"Stationary":[[342,19,25.0,5]],"Traveling":[[342,19,7.7,3]],"Incidental":[[342,19,11.1,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ficedula_narcissina_owstoni"]={"Traveling":[[6,8,0.1,1],[223,8,1.0,2]]};

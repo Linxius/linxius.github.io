@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["tetraoninae_sp"]={"Traveling":[[81,2,3.7,1]]};

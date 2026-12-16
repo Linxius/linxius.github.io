@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["alauda_leucoptera"]=[[76,9,1],[183,2,1]];

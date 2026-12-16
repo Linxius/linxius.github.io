@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["melophus_melanocephalus_bruniceps"]={"Traveling":[[6,6,0.1,1],[51,10,0.0,1],[196,2,0.8,1]],"Incidental":[[6,6,0.4,1]]};

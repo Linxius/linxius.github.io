@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["botaurus_cinnamomeus_eurhythmus"]={"Traveling":[[51,10,0.0,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["anous_minutus"]={"Stationary":[[221,9,11.5,6]],"Traveling":[[221,9,6.4,15]]};

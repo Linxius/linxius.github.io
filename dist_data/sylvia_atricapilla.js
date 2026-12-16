@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["sylvia_atricapilla"]=[[0,12,1],[128,8,1]];

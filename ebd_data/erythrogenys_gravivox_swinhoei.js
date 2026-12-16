@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["erythrogenys_gravivox_swinhoei"]={"Traveling":[[362,12,25.0,1],[368,9,13.5,5]]};

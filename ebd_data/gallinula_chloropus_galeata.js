@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["gallinula_chloropus_galeata"]={"Traveling":[[204,15,5.6,1]]};

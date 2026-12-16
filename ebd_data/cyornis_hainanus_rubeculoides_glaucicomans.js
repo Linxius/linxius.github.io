@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["cyornis_hainanus_rubeculoides_glaucicomans"]={"Stationary":[[141,5,1.4,2]],"Traveling":[[292,8,1.3,1]]};

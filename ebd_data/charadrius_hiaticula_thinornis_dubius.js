@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["charadrius_hiaticula_thinornis_dubius"]={"Stationary":[[178,8,0.4,1],[228,7,33.3,1],[269,7,2.8,1],[269,10,6.2,1]],"Traveling":[[148,2,4.5,1]]};

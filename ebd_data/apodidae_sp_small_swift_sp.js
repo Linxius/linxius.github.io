@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["apodidae_sp_small_swift_sp"]={"Traveling":[[51,21,0.2,2],[197,9,33.3,1],[221,7,0.3,1],[245,20,3.3,1]]};

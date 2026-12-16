@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["neophron_percnopterus"]=[[6,13,1],[42,5,1],[98,23,1],[98,56,2]];

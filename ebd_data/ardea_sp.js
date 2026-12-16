@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ardea_sp"]={"Stationary":[[51,16,0.5,1]],"Traveling":[[164,3,0.7,1],[178,18,0.2,1],[292,21,2.5,3]]};

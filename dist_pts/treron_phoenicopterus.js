@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["treron_phoenicopterus"]=[[39,165,1],[150,75,1],[150,157,1],[150,302,1],[174,114,1]];

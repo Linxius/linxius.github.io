@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["sula_dactylatra"]={"Traveling":[[223,13,4.7,2]],"Incidental":[[67,15,33.3,1],[223,15,16.7,1],[339,22,20.0,1]]};

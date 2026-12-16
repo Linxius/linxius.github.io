@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["treron_phoenicopterus"]={"Traveling":[[141,5,0.3,1]]};

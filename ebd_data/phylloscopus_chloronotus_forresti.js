@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["phylloscopus_chloronotus_forresti"]={"Stationary":[[167,12,9.5,4],[180,12,2.3,1]],"Incidental":[[167,12,1.3,3],[180,12,0.8,2]]};

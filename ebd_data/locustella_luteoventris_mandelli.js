@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["locustella_luteoventris_mandelli"]={"Traveling":[[20,14,2.4,1]]};

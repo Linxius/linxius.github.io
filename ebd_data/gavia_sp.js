@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["gavia_sp"]={"Traveling":[[352,2,0.9,1]]};

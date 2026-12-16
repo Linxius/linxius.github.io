@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["aythya_affinis"]=[[176,268,1],[321,112,1]];

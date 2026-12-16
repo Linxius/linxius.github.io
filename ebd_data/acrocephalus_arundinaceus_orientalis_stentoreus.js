@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["acrocephalus_arundinaceus_orientalis_stentoreus"]={"Stationary":[[51,16,0.5,1]],"Traveling":[[6,7,0.1,1],[21,11,0.9,1],[164,14,2.6,3],[164,19,1.1,1],[180,22,1.0,3]]};

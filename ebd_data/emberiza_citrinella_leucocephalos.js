@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["emberiza_citrinella_leucocephalos"]={"Traveling":[[24,9,3.4,1]]};

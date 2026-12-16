@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["estrilda_melpoda"]=[[32,3,2],[32,16,1],[40,5,1],[40,7,1],[40,23,1]];

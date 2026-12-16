@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ampeliceps_coronatus"]={"Traveling":[[141,19,0.6,1]]};

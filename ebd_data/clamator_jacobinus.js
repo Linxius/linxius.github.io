@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["clamator_jacobinus"]={"Stationary":[[141,19,2.4,1]],"Traveling":[[141,19,0.6,1]]};

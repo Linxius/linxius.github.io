@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ninox_scutulata_japonica"]={"Stationary":[[6,7,0.4,1]],"Traveling":[[255,7,4.2,2]],"Incidental":[[57,20,3.6,1]]};

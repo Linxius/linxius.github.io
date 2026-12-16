@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["picus_chlorolophus_chrysophlegma_flavinucha"]={"Traveling":[[25,1,0.6,2],[25,3,0.4,1],[25,14,14.3,3],[25,20,3.7,4],[141,1,0.4,1],[180,22,0.3,1],[292,5,2.5,4]]};

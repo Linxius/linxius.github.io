@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["serilophus_lunatus_rubropygius"]={"Stationary":[[292,2,1.8,1]],"Traveling":[[141,9,0.2,1]]};

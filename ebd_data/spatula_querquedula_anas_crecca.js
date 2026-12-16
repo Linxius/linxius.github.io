@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["spatula_querquedula_anas_crecca"]={"Traveling":[[214,2,1.9,1]]};

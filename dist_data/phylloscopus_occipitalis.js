@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["phylloscopus_occipitalis"]=[[334,8,3],[334,10,1],[334,12,3]];

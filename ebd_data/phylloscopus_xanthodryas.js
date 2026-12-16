@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["phylloscopus_xanthodryas"]={"Traveling":[[104,18,14.3,1],[221,9,0.9,2],[223,9,1.5,6],[266,9,0.5,1]],"Incidental":[[6,10,0.4,1]]};

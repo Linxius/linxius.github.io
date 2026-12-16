@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["schoeniparus_sp"]={"Traveling":[[311,12,1.2,1]]};

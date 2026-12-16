@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["remiz_sp"]={"Traveling":[[34,11,1.1,1],[76,20,1.1,1]]};

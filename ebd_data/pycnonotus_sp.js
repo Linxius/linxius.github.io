@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["pycnonotus_sp"]={"Traveling":[[131,2,0.3,1],[221,13,0.9,1]],"Incidental":[[235,2,25.0,1]]};

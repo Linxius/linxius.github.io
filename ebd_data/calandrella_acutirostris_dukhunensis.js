@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["calandrella_acutirostris_dukhunensis"]={"Traveling":[[181,12,5.6,1],[212,13,0.7,1],[343,10,0.2,4]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["fringilla_coelebs_montifringilla"]={"Stationary":[[24,5,40.0,2],[24,6,20.0,1]],"Traveling":[[24,5,18.2,2],[111,22,10.0,1],[258,20,33.3,1]]};

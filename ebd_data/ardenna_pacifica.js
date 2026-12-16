@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ardenna_pacifica"]={"Traveling":[[223,15,2.3,2],[352,20,0.9,1]]};

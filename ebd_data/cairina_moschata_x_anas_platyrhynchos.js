@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["cairina_moschata_x_anas_platyrhynchos"]={"Traveling":[[164,16,1.0,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["zoothera_mollissima_salimalii"]={"Traveling":[[21,1,4.7,6],[39,3,0.4,1],[39,5,0.4,1],[162,15,13.3,2],[180,22,0.7,2]]};

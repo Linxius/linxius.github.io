@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["arborophila_tropicoperdix_sp"]={"Traveling":[[39,24,0.6,1],[141,3,0.1,1],[141,15,1.0,2],[292,24,0.3,1]]};

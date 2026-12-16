@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["larus_brachyrhynchus"]=[[6,118,1]];

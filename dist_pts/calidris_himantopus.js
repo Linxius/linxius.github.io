@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["calidris_himantopus"]=[[71,28,1],[233,163,1]];

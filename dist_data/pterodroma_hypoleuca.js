@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["pterodroma_hypoleuca"]=[[0,10,2]];

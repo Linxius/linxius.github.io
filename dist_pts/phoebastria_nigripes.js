@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["phoebastria_nigripes"]=[[118,5,72],[235,157,20],[235,283,3]];

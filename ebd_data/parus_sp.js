@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["parus_sp"]={"Incidental":[[343,21,12.5,1]]};

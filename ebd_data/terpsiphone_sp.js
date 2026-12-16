@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["terpsiphone_sp"]={"Traveling":[[105,10,1.5,1]]};

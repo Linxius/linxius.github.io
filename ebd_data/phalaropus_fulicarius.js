@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["phalaropus_fulicarius"]={"Stationary":[[51,21,11.4,33],[228,12,40.0,2]],"Traveling":[[51,21,1.3,15],[316,17,12.5,1]],"Incidental":[[51,21,0.9,1],[364,3,25.0,1]]};

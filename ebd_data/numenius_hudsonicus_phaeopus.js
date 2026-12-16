@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["numenius_hudsonicus_phaeopus"]={"Traveling":[[245,22,1.4,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["urocissa_flavirostris_erythroryncha"]={"Stationary":[[39,5,0.7,1],[307,3,5.6,1]],"Traveling":[[21,10,1.1,1]],"Incidental":[[21,1,4.6,6]]};

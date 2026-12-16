@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["sinosuthora_przewalskii"]=[[63,1,1],[63,2,1],[63,9,1],[63,10,1],[71,9,3],[71,10,2],[71,12,1]];

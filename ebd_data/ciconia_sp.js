@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ciconia_sp"]={"Traveling":[[137,6,1.6,1]],"Incidental":[[269,21,16.7,1]]};

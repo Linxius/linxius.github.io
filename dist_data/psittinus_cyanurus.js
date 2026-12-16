@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["psittinus_cyanurus"]=[[0,9,1]];

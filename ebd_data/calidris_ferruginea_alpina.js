@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["calidris_ferruginea_alpina"]={"Traveling":[[196,21,9.1,1],[339,21,5.6,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["hydroprogne_thalasseus_sp"]={"Traveling":[[221,9,0.4,1]]};

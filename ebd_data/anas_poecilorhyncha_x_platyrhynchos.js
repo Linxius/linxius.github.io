@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["anas_poecilorhyncha_x_platyrhynchos"]={"Traveling":[[95,5,1.1,1],[164,2,0.8,1]]};

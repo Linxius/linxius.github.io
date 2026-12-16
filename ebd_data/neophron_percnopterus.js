@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["neophron_percnopterus"]={"Traveling":[[91,12,3.9,6]]};

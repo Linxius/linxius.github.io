@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["anas_platyrhynchos_x_netta_rufina"]={"Traveling":[[51,3,0.3,3],[51,4,0.1,1],[51,6,0.1,1],[51,24,0.3,3]],"Incidental":[[51,3,0.7,1],[51,24,0.7,1]]};

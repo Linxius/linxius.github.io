@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["pittidae_sp"]={"Traveling":[[292,8,1.3,1],[292,24,0.3,1]]};

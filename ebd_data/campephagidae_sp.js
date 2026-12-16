@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["campephagidae_sp"]={"Traveling":[[25,4,1.6,2]]};

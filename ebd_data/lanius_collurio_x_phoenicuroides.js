@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["lanius_collurio_x_phoenicuroides"]={"Traveling":[[342,13,1.2,6]]};

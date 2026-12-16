@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["pyrrhula_nipalensis_erythaca"]={"Stationary":[[39,5,0.7,1],[112,15,8.3,1],[265,9,3.0,1]],"Traveling":[[95,15,0.6,1]]};

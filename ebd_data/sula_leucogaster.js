@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["sula_leucogaster"]={"Traveling":[[82,10,0.4,1],[104,17,3.6,1],[148,18,5.9,1],[232,10,25.0,1]]};

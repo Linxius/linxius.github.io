@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["aegithina_sp"]={"Traveling":[[292,12,2.7,5]]};

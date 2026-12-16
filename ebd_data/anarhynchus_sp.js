@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["anarhynchus_sp"]={"Traveling":[[368,18,10.0,1]]};

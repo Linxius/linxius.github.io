@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["vanellus_gregarius"]=[[90,53,1]];

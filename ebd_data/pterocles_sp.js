@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["pterocles_sp"]={"Traveling":[[342,14,0.9,2]]};

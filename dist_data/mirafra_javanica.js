@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["mirafra_javanica"]=[[176,14,2],[329,3,1],[329,16,1],[372,7,1]];

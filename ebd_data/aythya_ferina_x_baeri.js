@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["aythya_ferina_x_baeri"]={"Traveling":[[6,5,0.1,1],[51,5,0.1,2],[51,21,0.1,1]]};

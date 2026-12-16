@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["gallinago_hardwickii"]=[[103,140,1]];

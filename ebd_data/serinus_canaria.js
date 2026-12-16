@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["serinus_canaria"]={"Traveling":[[6,15,0.3,1]]};

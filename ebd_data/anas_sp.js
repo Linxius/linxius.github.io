@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["anas_sp"]={"Traveling":[[131,23,0.6,1],[221,18,0.4,1]],"Incidental":[[131,16,0.3,1]]};

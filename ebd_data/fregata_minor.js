@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["fregata_minor"]={"Stationary":[[6,18,1.3,4]],"Traveling":[[6,18,0.3,3]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["phylloscopus_fuscatus_fuligiventer"]={"Traveling":[[119,19,4.3,1],[212,15,1.8,3]]};

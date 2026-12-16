@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["tachymarptis_melba"]=[[34,34,1],[360,59,3],[360,70,1]];

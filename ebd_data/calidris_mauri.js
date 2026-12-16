@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["calidris_mauri"]={"Traveling":[[223,20,2.1,2]]};

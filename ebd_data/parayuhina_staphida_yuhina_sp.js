@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["parayuhina_staphida_yuhina_sp"]={"Traveling":[[141,11,5.6,3]]};

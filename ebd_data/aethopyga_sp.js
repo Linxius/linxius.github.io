@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["aethopyga_sp"]={"Traveling":[[149,8,0.3,1],[255,5,5.7,2]]};

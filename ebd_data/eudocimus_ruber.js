@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["eudocimus_ruber"]={"Traveling":[[57,6,3.3,1]]};

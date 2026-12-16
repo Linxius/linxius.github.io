@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["carpodacus_rubicilloides_rubicilla"]={"Stationary":[[212,14,2.0,1]],"Traveling":[[162,11,2.0,1],[216,16,1.9,2]],"Incidental":[[343,16,3.7,1]]};

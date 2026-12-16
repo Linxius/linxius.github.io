@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["zosterops_simplex_japonicus"]={"Traveling":[[6,21,0.1,1],[6,22,0.1,1],[6,23,0.1,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["threskiornis_melanocephalus"]={"Stationary":[[21,12,10.0,1],[21,14,22.2,4]],"Traveling":[[21,14,10.5,4],[21,15,2.7,1]],"Incidental":[[21,15,3.8,1]]};

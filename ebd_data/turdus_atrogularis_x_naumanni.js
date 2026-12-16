@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["turdus_atrogularis_x_naumanni"]={"Traveling":[[51,1,0.1,1]]};

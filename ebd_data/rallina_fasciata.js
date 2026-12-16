@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["rallina_fasciata"]={"Traveling":[[64,13,3.7,1],[292,10,1.5,1]]};

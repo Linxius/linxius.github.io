@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["lonchura_maja"]={"Traveling":[[51,21,0.1,1]]};

@@ -1,0 +1,2286 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>全国鸟讯地图</title>
+<link rel="preconnect" href="https://webapi.amap.com">
+<link rel="dns-prefetch" href="https://webapi.amap.com">
+<link rel="dns-prefetch" href="https://is.autonavi.com">
+<link rel="dns-prefetch" href="https://cdn.bootcdn.net">
+<link rel="dns-prefetch" href="https://s4.zstatic.net">
+<style>
+  html,body{height:100%;margin:0;overflow:hidden;}
+  #map{width:100%;height:100vh;height:100dvh;}
+  #boot{position:fixed;inset:0;background:#fafafa;z-index:99999;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  #boot .item{margin:6px 0;font-size:14px;color:#999;}
+  #boot .ok{color:#2e7d32;}
+  #boot .err{color:#d32f2f;font-weight:600;}
+  #boot .tip{margin-top:22px;max-width:86vw;font-size:13px;color:#777;line-height:1.8;text-align:center;}
+
+
+  #subtitle,#missing{display:none !important;}
+  #picker{position:fixed;right:12px;top:12px;z-index:9998;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.95);border-radius:7px;padding:6px 8px;box-shadow:0 3px 12px rgba(0,0,0,.16);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:#333;max-width:calc(100vw - 24px);}
+  #picker select{max-width:132px;font-size:12px;padding:2px 4px;border:1px solid #ddd;border-radius:4px;background:#fff;color:#333;}
+  #picker #selBird{width:120px;font-size:12px;padding:2px 4px;border:1px solid #ddd;border-radius:4px;background:#fff;color:#333;}
+  #picker #selBird::placeholder{color:#999;}
+  #picker .info{color:#888;font-size:11px;white-space:nowrap;}
+  #picker label{display:flex;align-items:center;gap:3px;font-size:11px;color:#555;white-space:nowrap;cursor:pointer;}
+  #picker label input{width:13px;height:13px;margin:0;}
+  #picker button{font-size:11px;padding:2px 8px;border:1px solid #ddd;border-radius:4px;background:#fff;color:#333;cursor:pointer;}
+  #picker button:hover{border-color:#999;}
+  #picker #btnBack{color:#1565c0;font-weight:600;}
+  #rankPanel{display:block;position:fixed;right:12px;top:96px;z-index:9998;width:268px;max-height:50vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:rgba(255,255,255,.97);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:8px 10px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:#333;}
+  #rankPanel .rank-head{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:6px;}
+  #rankPanel .rank-head-l{display:flex;align-items:center;gap:6px;min-width:0;}
+  #rankPanel .rank-head-l #rankTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  #rankPanel .rank-back{cursor:pointer;color:#1976d2;font-weight:400;font-size:11px;white-space:nowrap;}
+  #rankPanel .rank-back:hover{text-decoration:underline;}
+  #rankPanel .rank-close{cursor:pointer;color:#999;font-weight:400;padding:0 4px;font-size:16px;}
+  #rankPanel .rank-close:hover{color:#c62828;}
+  #rankPanel .item{display:flex;gap:6px;padding:4px 2px;border-bottom:1px solid #f0f0f0;cursor:pointer;align-items:center;}
+  #rankPanel .item:hover{background:#f7f7f7;}
+  #rankPanel .no{color:#c62828;font-weight:700;width:20px;flex-shrink:0;}
+  #rankPanel .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  #rankPanel .gain{color:#888;white-space:nowrap;font-size:11px;}
+
+  #subtitle{position:fixed;left:12px;bottom:12px;z-index:9997;background:rgba(255,255,255,.85);border-radius:6px;padding:4px 8px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;color:#555;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  #scalebar{position:fixed;left:12px;bottom:12px;z-index:9997;background:rgba(255,255,255,.85);border-radius:5px;padding:4px 7px 3px;font-size:10px;color:#333;line-height:1.1;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  #scalebar .bar{height:7px;border:1px solid #333;border-top:none;box-sizing:border-box;margin-bottom:2px;}
+  #missing{position:fixed;right:12px;bottom:12px;z-index:9997;background:rgba(255,243,224,.92);color:#e65100;border-radius:6px;padding:4px 8px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+  #missing:empty{display:none;}
+
+  #birdPanel{display:none;position:fixed;right:20px;bottom:20px;width:340px;max-height:65vh;overflow-y:auto;background:#fff;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:16px 18px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;z-index:9999;-webkit-overflow-scrolling:touch;}
+  #birdPanel .drawer-bar{display:none;}
+  #birdPanel .panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  #birdPanel .panel-title{font-size:15px;font-weight:700;color:#222;line-height:1.35;}
+  #birdPanel .panel-type{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:middle;white-space:nowrap;}
+  #birdPanel .type-point{background:#e8f5e9;color:#2e7d32;}
+  #birdPanel .panel-close{cursor:pointer;color:#999;font-size:22px;line-height:1;padding:6px 10px;flex-shrink:0;margin:-6px -10px -6px 0;}
+  #birdPanel .panel-close:hover{color:#d32f2f;}
+  #birdPanel .panel-meta{color:#666;margin:8px 0 12px;padding-bottom:8px;border-bottom:1px solid #eee;line-height:1.7;}
+  #birdPanel .tag{display:inline-block;margin:0 6px 6px 0;padding:3px 8px;border-radius:5px;background:#f2f2f2;color:#333;white-space:nowrap;}
+  #birdPanel .tag.unique{text-decoration:underline;}
+  #birdPanel .tag.outside{color:#d32f2f;}
+  #birdPanel .tag.ebird{background:none;border:none;color:#00897b;padding:3px 0;}
+  #birdPanel .tag.focus,#birdPanel .tag.watch{font-weight:700;}
+  #birdPanel .tag.has-dates{cursor:pointer;}
+  #birdPanel .tag.has-dates:hover{background:#e8e8e8;}
+  #birdPanel .tag.ebird.has-dates:hover{background:none;text-decoration:underline;}
+  #birdPanel .tag .bdates{display:none;font-size:11px;color:#7a828a;margin-left:3px;}
+  #birdPanel .tag.open .bdates{display:inline;}
+  #birdPanel .tag .clk{font-size:10px;color:#b0b6bd;margin-left:3px;}
+  #birdPanel .subspots{margin-top:10px;padding-top:8px;border-top:1px dashed #e2e2e2;}
+  #birdPanel .subspot-head{cursor:pointer;color:#555;font-size:12px;padding:3px 0;user-select:none;}
+  #birdPanel .subspot-head:hover{color:#1565c0;}
+  #birdPanel .subspot-head .arw{display:inline-block;margin-right:3px;transition:transform .15s;}
+  #birdPanel .subspot.open .subspot-head .arw{transform:rotate(90deg);}
+  #birdPanel .subspot-body{display:none;padding:4px 0 2px 10px;}
+  #birdPanel .subspot.open .subspot-body{display:block;}
+  #birdPanel .legend{margin-top:10px;color:#999;font-size:12px;}
+  #birdPanel .city-chart{display:none;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #eee;}
+  #birdPanel .city-chart .ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:11px;color:#888;margin-bottom:5px;}
+  #birdPanel .city-chart .ch b{color:#333;font-weight:600;}
+  #birdPanel .city-chart .bars{display:flex;align-items:flex-end;gap:3px;height:52px;}
+  #birdPanel .city-chart .bar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;}
+  #birdPanel .city-chart .bar i{display:block;width:100%;background:#bbdefb;border-radius:2px 2px 0 0;min-height:2px;}
+  #birdPanel .city-chart .bar.hot i{background:#1565c0;}
+  #birdPanel .city-chart .ax{display:flex;gap:3px;font-size:9px;color:#b5bac0;margin-top:3px;}
+  #birdPanel .city-chart .ax span{flex:1;text-align:center;}
+  #birdPanel .place{color:#333;font-size:12px;margin-bottom:6px;}
+  #birdPanel .merge-place{color:#333;font-size:12px;margin-bottom:6px;}
+  #birdPanel .merge-head{cursor:pointer;user-select:none;color:#555;}
+  #birdPanel .merge-head:hover{color:#1565c0;}
+  #birdPanel .merge-head .arw{display:inline-block;margin-right:3px;transition:transform .15s;}
+  /* 必须用直接子代选择器：否则外层展开时，内层鸟种块也被点亮 */
+  #birdPanel .merge-place.open > .merge-head .arw{transform:rotate(90deg);}
+  #birdPanel .merge-body{display:none;padding:4px 0 2px 10px;}
+  #birdPanel .merge-place.open > .merge-body{display:block;}
+  #birdPanel .merge-item{padding:2px 0;line-height:1.5;}
+  #birdPanel .merge-item .md{color:#999;font-size:11px;margin-left:4px;}
+  #birdPanel .merge-bird{display:inline-block;margin:2px 4px 2px 0;padding:1px 6px;border:1px solid #ddd;border-radius:9px;font-size:11px;color:#444;background:#fafafa;}
+  #birdPanel .merge-bird.watch{font-weight:700;}
+  #birdPanel .merge-bird .md{color:#999;font-size:10px;margin-left:3px;}
+
+  /* 合并点子点的轻量提示：只显名字+种数，不打开完整面板 */
+  #subTip{display:none;position:fixed;z-index:10000;pointer-events:none;max-width:280px;background:rgba(38,50,56,.93);color:#fff;font-size:12px;line-height:1.45;padding:5px 10px;border-radius:6px;box-shadow:0 3px 10px rgba(0,0,0,.3);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  #subTip .cnt{color:#b0bec5;margin-left:5px;}
+
+  @media (max-width:600px){
+    #rankPanel{left:6px;right:6px;width:auto;top:104px;max-height:40vh;}
+    #picker{left:6px;right:6px;top:6px;justify-content:center;padding:5px 6px;}
+    #picker select{max-width:38vw;}
+    #subtitle{left:6px;bottom:6px;max-width:40vw;}
+    #missing{right:6px;bottom:6px;}
+    #birdPanel{left:0;right:0;bottom:0;width:auto;max-height:55vh;border-radius:14px 14px 0 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px rgba(0,0,0,.2);}
+    #birdPanel .drawer-bar{display:block;width:40px;height:4px;background:#ddd;border-radius:2px;margin:0 auto 10px;}
+    #birdPanel .panel-title{font-size:14px;}
+    /* 头部（含右上角 ×）固定，长列表下滑后仍可关闭 */
+    #birdPanel .panel-head{position:sticky;top:-12px;z-index:3;background:#fff;
+      margin:-12px -16px 0;padding:12px 16px 8px;border-bottom:1px solid #f2f2f2;
+      border-radius:14px 14px 0 0;}
+    #birdPanel .tag{margin:0 5px 5px 0;padding:3px 7px;}
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="boot">
+  <div class="item" id="b1" data-name="ECharts">⏳ ECharts</div>
+  <div class="item" id="b2" data-name="高德地图">⏳ 高德地图</div>
+  <div class="item" id="b3" data-name="ECharts-AMap 扩展">⏳ ECharts-AMap 扩展</div>
+  <div class="tip" id="btip">正在加载，请稍候…</div>
+</div>
+
+<div id="picker">
+  <select id="selMapType" title="地图类型">
+    <option value="normal" selected>标准</option>
+    <option value="satellite">卫星</option>
+    <option value="dark">暗色</option>
+    <option value="light">浅色</option>
+    <option value="grey">灰白</option>
+  </select>
+  <select id="selProv" title="选择省份"></select>
+  <select id="selCity" title="选择城市"></select>
+  <button id="btnBack" type="button" style="display:none;" title="返回上一级">← 返回</button>
+  <input id="selBird" list="birdDatalist" autocomplete="off" placeholder="全部鸟种（可输入）"
+         title="按鸟种筛选：可直接输入鸟种名，也支持部分名称（如「柳莺」）">
+  <datalist id="birdDatalist"></datalist>
+  <select id="selDays" title="只显示最近 N 天有记录的鸟点">
+    <option value="1">近1天</option>
+    <option value="3">近3天</option>
+    <option value="7" selected>近7天</option>
+    <option value="15">近15天</option>
+  </select>
+  <label title="显示地图文字标注（切换后自动刷新）"><input type="checkbox" id="showLabelChk">地名</label>
+  <label title="显示高德路网（自带地名）"><input type="checkbox" id="showRoadChk">路网</label>
+  <label title="不按缩放隐藏点位"><input type="checkbox" id="showAll">全部</label>
+  <label title="显示 eBird 补充点位（青色圆点，与记录中心分开）"><input type="checkbox" id="showEbird" checked>eBird</label>
+  <select id="selCommonLevel" title="排除常见鸟的力度：按深圳市常见度判断；广东/福建只剔除深圳常见，其他省份深圳常见但全国稀有的仍保留">
+    <option value="10" selected>排除常见 10%</option>
+    <option value="20">排除常见 20%</option>
+    <option value="30">排除常见 30%</option>
+    <option value="40">排除常见 40%</option>
+    <option value="50">排除常见 50%</option>
+  </select>
+  <select id="selEbirdMode" title="鸟种筛选（对记录中心和 eBird 同时生效）">
+    <option value="mine">排除Loratadine清单</option>
+    <option value="ebird:Keviathan">排除Keviathan清单</option>
+    <option value="list:FFF8E7">排除FFF8E7清单</option>
+    <option value="uncommon">排除常见（全国）</option>
+    <option value="uncommon_local" selected>排除常见（深圳）</option>
+    <option value="rare">仅罕见</option>
+    <option value="all">全部</option>
+  </select>
+  <select id="selRankMode" title="推荐榜显示方式">
+    <option value="level" selected>层级显示</option>
+    <option value="count">所有鸟点（前50）</option>
+    <option value="greedy">贪心排序</option>
+  </select>
+  <button id="btnRank" type="button">推荐</button>
+  <a id="distLink" href="鸟种分布_全国.html" target="_blank" title="鸟种分布图（按月份看历史分布）" style="font-size:11px;color:#1565c0;text-decoration:none;white-space:nowrap;">分布</a>
+  <a id="regionLink" href="地区鸟类_全国.html" title="地区鸟类排行（按省/市和月份看鸟种）" style="font-size:11px;color:#1565c0;text-decoration:none;white-space:nowrap;">地区</a>
+  <span class="info" id="pickInfo"></span>
+</div>
+
+<div id="rankPanel">
+  <div class="rank-head"><span class="rank-head-l"><span class="rank-back" id="rankBackProv" style="display:none"></span><span class="rank-back" id="rankBackNation" style="display:none"></span><span id="rankTitle">市内补点顺序</span></span> <span class="rank-close" id="rankClose">×</span></div>
+  <div id="rankList"></div>
+</div>
+
+<div id="scalebar"><div class="bar" id="scaleBarLine"></div><span id="scaleText">—</span></div>
+<div id="subtitle">Loratadine · 近 15 天（12-01 ~ 12-16） · 全国 · 记录时间见点位面板</div>
+<div id="missing"></div>
+<div id="subTip"></div>
+
+<div id="birdPanel">
+  <div class="drawer-bar"></div>
+  <div class="panel-head">
+    <div class="panel-title" id="panelTitle"></div>
+    <div class="panel-close" id="panelClose">×</div>
+  </div>
+  <div class="panel-meta" id="panelMeta"></div>
+  <div class="city-chart" id="panelCityChart"></div>
+  <div id="panelBirds"></div>
+  <div class="legend">⭐ 新鸟（仅「我的清单外」） · 加粗 = 新鸟/关注鸟 · 颜色 = 当前范围排位（红→灰） · 青色字 = 仅 eBird 的点 · 下划线 = 同城内独有 · 红字 = 地名外（逃逸） · 点击地图空白处或 × 关闭</div>
+</div>
+
+<script>
+var ready = {e:0, a:0, x:0};
+var started = false;
+
+function tryStart() {
+  if (started) return;
+  if (ready.e !== 1 || ready.a !== 1 || ready.x !== 1) return;
+  if (typeof startMap !== 'function') return;
+  if (window.__MAP_DATA_READY__ === 0) return;
+  started = true;
+  try {
+    startMap();
+    document.getElementById('boot').style.display = 'none';
+  } catch (e) {
+    document.getElementById('btip').textContent = '初始化失败: ' + (e && e.message ? e.message : e);
+  }
+}
+
+function mark(k, v) {
+  ready[k] = v;
+  var id = {e:'b1', a:'b2', x:'b3'}[k];
+  var el = document.getElementById(id);
+  if (v === 1) { el.textContent = '✅ ' + el.dataset.name + ' 已加载'; el.className = 'item ok'; }
+  if (v === -1) { el.textContent = '❌ ' + el.dataset.name + ' 加载失败'; el.className = 'item err'; }
+  tryStart();
+}
+
+function loadFallback(key, url) {
+  var s = document.createElement('script');
+  s.src = url;
+  s.onload = function () { mark(key, 1); };
+  s.onerror = function () { mark(key, -1); };
+  document.body.appendChild(s);
+}
+
+setTimeout(function () {
+  if (ready.e !== 1 || ready.a !== 1 || ready.x !== 1) {
+    var miss = [];
+    if (ready.e !== 1) miss.push('ECharts');
+    if (ready.a !== 1) miss.push('高德');
+    if (ready.x !== 1) miss.push('扩展');
+    document.getElementById('btip').innerHTML =
+      '⚠️ 超过 20 秒仍未完成：' + miss.join('、') +
+      '<br>请检查网络。若三项都 ✅ 但地图仍空白，是高德 Key 的域名白名单问题。';
+  }
+}, 20000);
+</script>
+
+<script>window._AMapSecurityConfig = {securityJsCode: "8ca7feb6b8b7b991d7c2d1729ebe2d10"};</script>
+
+<script src="echarts.min.js" onload="mark('e',1)" onerror="loadFallback('e','https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js')"></script>
+<script src="https://webapi.amap.com/maps?v=2.0&key=da973e365f9144e9feee0a00aa99bcdc" onload="mark('a',1)" onerror="mark('a',-1)"></script>
+<script src="echarts-extension-amap.min.js" onload="mark('x',1)" onerror="loadFallback('x','https://s4.zstatic.net/npm/echarts-extension-amap@1.12.0/dist/echarts-extension-amap.min.js')"></script>
+
+
+<script>
+(function () {
+  window.__BUILD_VER__ = '11c8ef3e';
+  window.__MAP_DATA_READY__ = 0;
+  window.MAP_POINTS = [];
+  window.MAP_EBIRD = [];
+  var CH = {"上海市":{"n":265,"p":"p0.js","e":"e0.js"},"云南省":{"n":334,"p":"p1.js","e":"e1.js"},"内蒙古自治区":{"n":68,"p":"p2.js","e":"e2.js"},"北京市":{"n":237,"p":"p3.js","e":"e3.js"},"台湾省":{"n":13,"p":"p4.js"},"吉林省":{"n":33,"p":"p5.js","e":"e5.js"},"四川省":{"n":302,"p":"p6.js","e":"e6.js"},"天津市":{"n":55,"p":"p7.js","e":"e7.js"},"宁夏回族自治区":{"n":22,"p":"p8.js","e":"e8.js"},"安徽省":{"n":108,"p":"p9.js","e":"e9.js"},"山东省":{"n":123,"p":"p10.js","e":"e10.js"},"山西省":{"n":47,"p":"p11.js","e":"e11.js"},"广东省":{"n":449,"p":"p12.js","e":"e12.js"},"广西壮族自治区":{"n":192,"p":"p13.js","e":"e13.js"},"新疆维吾尔自治区":{"n":18,"p":"p14.js","e":"e14.js"},"江苏省":{"n":339,"p":"p15.js","e":"e15.js"},"江西省":{"n":105,"p":"p16.js","e":"e16.js"},"河北省":{"n":55,"p":"p17.js","e":"e17.js"},"河南省":{"n":86,"p":"p18.js","e":"e18.js"},"浙江省":{"n":350,"p":"p19.js","e":"e19.js"},"海南省":{"n":124,"p":"p20.js","e":"e20.js"},"海域":{"n":1,"p":"p21.js"},"湖北省":{"n":130,"p":"p22.js","e":"e22.js"},"湖南省":{"n":126,"p":"p23.js","e":"e23.js"},"澳门":{"n":4,"p":"p24.js"},"甘肃省":{"n":25,"p":"p25.js","e":"e25.js"},"福建省":{"n":182,"p":"p26.js","e":"e26.js"},"西藏自治区":{"n":133,"p":"p27.js","e":"e27.js"},"贵州省":{"n":49,"p":"p28.js","e":"e28.js"},"辽宁省":{"n":55,"p":"p29.js","e":"e29.js"},"重庆市":{"n":79,"p":"p30.js","e":"e30.js"},"陕西省":{"n":84,"p":"p31.js","e":"e31.js"},"青海省":{"n":17,"p":"p32.js"},"香港":{"n":26,"p":"p33.js"},"黑龙江省":{"n":28,"p":"p34.js"}};
+  var BOOT = "广东省";
+  var tip = document.getElementById('btip');
+  var loaded = {};
+  var failed = {};      // 重试后仍失败的分片 src -> 1
+  var retryOK = {};     // src -> 重试成功后的数据合并回调
+  function setTip(t) { if (tip) tip.textContent = t; }
+  function failBanner() {
+    var n = 0, k;
+    for (k in failed) n++;
+    var el = document.getElementById('chunkFailTip');
+    if (!n) { if (el) el.style.display = 'none'; return; }
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'chunkFailTip';
+      el.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;'
+        + 'background:#fff3f3;border:1px solid #e6194b;color:#c0392b;padding:6px 12px;'
+        + 'border-radius:6px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.15)';
+      document.body.appendChild(el);
+    }
+    el.textContent = '';
+    el.appendChild(document.createTextNode('\u26a0 ' + n + ' 个数据分片加载失败，地图可能不完整'));
+    var btn = document.createElement('button');
+    btn.textContent = '重试';
+    btn.style.cssText = 'margin-left:8px;cursor:pointer;border:1px solid #c0392b;'
+      + 'background:#fff;color:#c0392b;border-radius:4px;padding:1px 8px';
+    btn.onclick = retryFailed;
+    el.appendChild(btn);
+    el.style.display = '';
+  }
+  function retryFailed() {
+    var list = [], k;
+    for (k in failed) list.push(k);
+    if (!list.length) { failBanner(); return; }
+    var j = 0;
+    (function next() {
+      if (j >= list.length) {
+        failBanner();
+        if (typeof window.__onChunkLoaded === 'function') window.__onChunkLoaded();
+        return;
+      }
+      var src = list[j++];
+      loadOne(src, function () {
+        delete failed[src];
+        var h = retryOK[src];
+        if (h) h();
+        next();
+      }, function () { next(); });
+    })();
+  }
+  function loadOne(src, ok, fail) {
+    var tries = 0;
+    // 构建版本查询串：Service Worker 对 alert_data 走 stale-while-revalidate，
+    // 不带版本首刷会先拿到上一次构建的旧分片（数字与实时不一致）
+    var ver = window.__BUILD_VER__ || '';
+    function attempt() {
+      var s = document.createElement('script');
+      s.src = 'alert_data/' + src + (ver ? '?v=' + ver : '');
+      s.onload = function () { ok(); };
+      s.onerror = function () {
+        if (s.parentNode) s.parentNode.removeChild(s);
+        if (++tries <= 3) { setTimeout(attempt, 300 * tries); return; }
+        failed[src] = 1;
+        failBanner();
+        if (fail) fail(); else ok();
+      };
+      document.head.appendChild(s);
+    }
+    attempt();
+  }
+  function loadProv(prov, cb) {
+    if (loaded[prov]) return cb();
+    var e = CH[prov];
+    if (!e) { loaded[prov] = 1; return cb(); }
+    var left = (e.p ? 1 : 0) + (e.e ? 1 : 0);
+    if (!left) { loaded[prov] = 1; return cb(); }
+    function fin() {
+      if (--left > 0) return;
+      loaded[prov] = 1;
+      if (typeof window.__onChunkLoaded === 'function') window.__onChunkLoaded();
+      cb();
+    }
+    if (e.p) {
+      retryOK[e.p] = function () {
+        window.MAP_POINTS = window.MAP_POINTS.concat(window.__CHUNK_POINTS || []);
+      };
+      loadOne(e.p, function () { retryOK[e.p](); fin(); }, fin);
+    }
+    if (e.e) {
+      retryOK[e.e] = function () {
+        window.MAP_EBIRD = window.MAP_EBIRD.concat(window.__CHUNK_EBIRD || []);
+      };
+      loadOne(e.e, function () { retryOK[e.e](); fin(); }, fin);
+    }
+  }
+  window.__MAP_INDEX__ = CH;
+  window.__BOOT_PROV__ = BOOT;
+  window.__loadProv = loadProv;
+  window.__provLoaded = loaded;
+  function startNow() {
+    window.__MAP_DATA_READY__ = 1;
+    if (typeof tryStart === 'function') tryStart();
+  }
+  var metaOk = 0, dataOk = 0;
+  function checkStart() {
+    if (metaOk && dataOk) { setTip(''); startNow(); }
+  }
+  function okMeta() { metaOk = 1; checkStart(); }
+  function boot() {
+    if (BOOT && CH[BOOT]) {
+      setTip('正在加载地图数据…');
+      loadProv(BOOT, function () { dataOk = 1; checkStart(); });
+    } else {
+      setTip('正在加载地图数据…');
+      var ps = Object.keys(CH), i = 0;
+      function next() { if (i >= ps.length) { dataOk = 1; checkStart(); return; } loadProv(ps[i++], next); }
+      next();
+    }
+  }
+  retryOK['meta.js'] = okMeta;
+  loadOne('meta.js', okMeta, okMeta);
+  boot();
+})();
+</script>
+
+<script>
+function startMap() {
+  var showLabelPref = true;
+  try {
+    showLabelPref = localStorage.getItem('birdmap_show_label') !== '0';
+  } catch (e) {}
+  var MD = window.MAP_META || {};
+  var RARE_SET = new Set(window.MAP_RARE || MD.rare || [] || []);
+  var LIFE_DEFAULT_USER = "Loratadine" || '';
+  // eBird 世界清单（life_list.ebird_users，生成时注入）：{用户名: [鸟种中文名]}
+  var EBIRD_USERS = ["Keviathan"] || [];
+  var EBIRD_LISTS = {"Keviathan": ["三趾滨鹬", "东亚石䳭", "东亚蝗莺", "东方大苇莺", "东方白鹳", "丝光椋鸟", "中华鹧鸪", "中杓鹬", "中白鹭", "乌灰鸫", "乌鸫", "乌鹃", "乌鹟", "云雀", "亚历山大鹦鹉", "亚洲辉椋鸟", "仙八色鸫", "八哥", "八声杜鹃", "凤头䴙䴘", "凤头潜鸭", "凤头蜂鹰", "凤头鹰", "勺嘴鹬", "北椋鸟", "北灰鹟", "北红尾鸲", "原鸽", "叉尾太阳鸟", "双斑绿柳莺", "反嘴鹬", "发冠卷尾", "喜鹊", "噪鹃", "四声杜鹃", "夜鹭", "大凤头燕鸥", "大嘴乌鸦", "大天鹅", "大山雀", "大拟啄木鸟", "大杓鹬", "大沙锥/针尾沙锥", "大滨鹬", "大白鹭", "大鸨", "大鹰鹃", "家八哥", "家燕", "寿带", "小䴙䴘", "小天鹅", "小杜鹃", "小灰山椒鸟", "小田鸡", "小白腰雨燕", "小葵花凤头鹦鹉", "小蝗莺", "小青脚鹬", "小鳞胸鹪鹛", "小鸦鹃", "小鹀", "山斑鸠", "山蓝仙鹟", "山鹡鸰", "岩鹭", "库页岛柳莺", "弯嘴滨鹬", "强脚树莺", "彩鹬", "彩鹮", "戴胜", "扇尾沙锥", "斑嘴鸭", "斑头秋沙鸭", "斑头鸺鹠", "斑姬啄木鸟", "斑尾塍鹬", "斑文鸟", "斑鱼狗", "方尾鹟", "日本松雀鹰", "日本歌鸲", "日本鹰鸮", "普通夜鹰", "普通燕鸥", "普通燕鸻", "普通秋沙鸭", "普通秧鸡", "普通翠鸟", "普通鵟", "普通鸬鹚", "暗灰鹃鵙", "暗绿绣眼鸟", "未识别的Falco属隼", "未识别的天鹅", "未识别的柳莺", "未识别的鸥类", "朱背啄花鸟", "松雀鹰", "松鸦", "极北柳莺", "林夜鹰", "林鹬", "树鹨", "栗喉蜂虎", "栗头织叶莺", "栗耳鹀", "栗背伯劳", "栗背短脚鹎", "栗苇鳽", "栗鹀", "棕头鸦雀", "棕扇尾莺", "棕背伯劳", "棕颈钩嘴鹛", "楔尾伯劳", "橙头地鸫", "橙胸绿鸠", "毛脚燕", "水雉", "水鹨", "池鹭", "泽鹬", "海南蓝仙鹟", "淡眉雀鹛", "淡脚柳莺", "游隼", "火斑鸠", "灰卷尾", "灰喉山椒鸟", "灰喜鹊", "灰头鹀", "灰头麦鸡", "灰尾漂鹬", "灰山椒鸟", "灰斑鸠", "灰树鹊", "灰椋鸟", "灰纹鹟", "灰翅浮鸥", "灰背椋鸟", "灰背燕尾", "灰背鸫", "灰胸秧鸡", "灰脸鵟鹰", "灰雁", "灰鸻", "灰鹡鸰", "灰鹤", "烟腹毛脚燕", "燕隼", "爪哇金丝燕", "牛背鹭", "猎隼", "玄凤鹦鹉 (鸡尾鹦鹉)", "环颈雉", "环颈鸻", "珠颈斑鸠", "琵嘴鸭", "田鹀", "田鹨", "画眉", "疣鼻天鹅", "疣鼻栖鸭", "白喉山鹪莺", "白喉斑秧鸡", "白喉林鹟", "白喉短翅鸫", "白喉矶鸫", "白喉红臀鹎", "白头鹎", "白头鹤", "白斑军舰鸟", "白枕鹤", "白琵鹭", "白眉姬鹟", "白眉棕啄木鸟", "白眉鸫", "白眉鸭", "白翅浮鸥", "白胸翡翠", "白胸苦恶鸟", "白脸鸻", "白腰文鸟", "白腰杓鹬", "白腰草鹬", "白腹凤鹛", "白腹海雕", "白腹蓝鹟", "白腹鹞", "白颈鸦", "白额燕鸥", "白额雁", "白骨顶", "白鹇", "白鹈鹕", "白鹡鸰", "白鹤", "白鹭", "矛纹草鹛", "短嘴豆雁", "矶鹬", "粉红燕鸥", "紫啸鸫", "紫寿带", "紫水鸡", "紫翅椋鸟", "紫背苇鳽", "红原鸡", "红喉鹨", "红嘴巨燕鸥", "红嘴相思鸟", "红嘴蓝鹊", "红嘴鸥", "红头咬鹃", "红头潜鸭", "红头穗鹛", "红头长尾山雀", "红尾伯劳", "红尾歌鸲", "红翅凤头鹃", "红翅旋壁雀", "红耳鹎", "红胁绣眼鸟", "红胁蓝尾鸲", "红胸啄花鸟", "红胸田鸡", "红脚隼", "红脚鹬", "红腹滨鹬", "红角鸮", "红隼", "红颈滨鹬", "红颈瓣蹼鹬", "纯色山鹪莺", "纵纹腹小鸮", "绒额䴓", "绿头鸭", "绿翅短脚鹎", "绿翅鸭", "绿鹭", "罗纹鸭", "翘嘴鹬", "翻石鹬", "花脸鸭", "苇鹀", "苍鹭", "苍鹰", "草鹭", "董鸡", "蒙古沙鸻", "蒙古沙鸻/青藏沙鸻", "蓝喉拟啄木鸟", "蓝喉歌鸲", "蓝喉蜂虎", "蓝歌鸲", "蓝矶鸫", "蓝翅希鹛", "蓝翡翠", "虎皮鹦鹉", "虎纹伯劳", "蚁䴕", "蛇雕", "蛎鹬", "褐冠鹃隼", "褐柳莺", "褐渔鸮", "褐翅燕鸥", "褐翅鸦鹃", "褐胸鹟", "西伯利亚银鸥", "豆雁", "赤红山椒鸟", "赤膀鸭", "赤颈鸭", "赤麻鸭", "远东树莺", "遗鸥", "金眶鸻", "金翅雀", "金腰燕", "金鸻", "针尾沙锥", "针尾鸭", "铁嘴沙鸻", "铁爪鹀", "铜蓝鹟", "银喉长尾山雀", "银耳相思鸟", "银鸥", "长嘴半蹼鹬", "长尾缝叶莺", "长耳鸮", "长趾滨鹬", "阔嘴鹬", "雀鹰", "震旦鸦雀", "青头潜鸭", "青脚滨鹬", "青脚鹬", "青藏沙鸻", "领角鸮", "高山短翅蝗莺", "鳞头树莺", "鸥嘴噪鸥", "鸲姬鹟", "鸿雁", "鹊鸲", "鹊鹞", "鹌鹑", "鹗", "鹤鹬", "麻雀", "黄嘴白鹭", "黄斑苇鳽", "黄眉姬鹟", "黄眉柳莺", "黄胸绿鹊", "黄胸鹀", "黄腰柳莺", "黄腹山鹪莺", "黄腹鹨", "黄颊山雀", "黄鹡鸰", "黑冠鳽", "黑冠鹃隼", "黑卷尾", "黑喉噪鹛", "黑嘴鸥", "黑天鹅", "黑尾塍鹬", "黑尾蜡嘴雀", "黑尾鸥", "黑枕燕鸥", "黑枕王鹟", "黑枕黄鹂", "黑水鸡", "黑眉拟啄木鸟", "黑眉苇莺", "黑短脚鹎", "黑翅长脚鹬", "黑翅鸢", "黑脸噪鹛", "黑脸琵鹭", "黑腹滨鹬", "黑腹蛇鹈", "黑领噪鹛", "黑领椋鸟", "黑鸢"]} || {};
+  // 额外记录中心清单（life_list.record_users 注入）：{用户名: [鸟种中文名]}
+  var EXTRA_LISTS = {"FFF8E7": ["三宝鸟", "三趾滨鹬", "东亚石䳭", "东方大苇莺", "东方白鹳", "丝光椋鸟", "中华鹧鸪", "中杓鹬", "中白鹭", "乌灰鸫", "乌雕", "乌鸫", "云雀", "亚历山大鹦鹉", "仙八色鸫", "八哥", "八声杜鹃", "凤头䴙䴘", "凤头潜鸭", "凤头鹰", "勺嘴鹬", "北灰鹟", "北红尾鸲", "厚嘴绿鸠", "叉尾太阳鸟", "双斑绿柳莺", "反嘴鹬", "发冠卷尾", "喜鹊", "噪鹃", "夜鹭", "大嘴乌鸦", "大山雀", "大拟啄木鸟", "大斑啄木鸟", "大杓鹬", "大滨鹬", "大白鹭", "家八哥", "家燕", "寿带", "小䴙䴘", "小杜鹃", "小白腰雨燕", "小蝗莺", "小青脚鹬", "小鹀", "山斑鸠", "山蓝仙鹟", "岩鹭", "崖沙燕", "彩鹬", "扇尾沙锥", "斑嘴鸭", "斑头鸺鹠", "斑姬啄木鸟", "斑尾塍鹬", "斑文鸟", "斑鱼狗", "方尾鹟", "日本松雀鹰", "日本歌鸲", "日本鹰鸮", "星头啄木鸟", "普通燕鸻", "普通翠鸟", "普通鵟", "普通鸬鹚", "暗绿绣眼鸟", "极北柳莺", "林鹬", "树鹨", "栗头织叶莺", "栗耳鹀", "栗背短脚鹎", "栗鹀", "棕头鸦雀", "棕背伯劳", "橙头地鸫", "橙胸绿鸠", "水雉", "池鹭", "泽鹬", "淡眉雀鹛", "游隼", "火斑鸠", "灰卷尾", "灰喜鹊", "灰头鹀", "灰头麦鸡", "灰尾漂鹬", "灰斑鸠", "灰椋鸟", "灰纹鹟", "灰背椋鸟", "灰背燕尾", "灰背鸫", "灰鸻", "灰鹡鸰", "烟腹毛脚燕", "燕雀", "爪哇金丝燕", "牛背鹭", "玄燕鸥", "环颈鸻", "珠颈斑鸠", "琵嘴鸭", "田鹨", "画眉", "白喉山鹪莺", "白喉红臀鹎", "白头鹎", "白尾蓝地鸲", "白琵鹭", "白眉姬鹟", "白眉鸫", "白胸翡翠", "白胸苦恶鸟", "白腰文鸟", "白腰杓鹬", "白腰草鹬", "白腹海雕", "白颈鸦", "白骨顶", "白鹇", "白鹡鸰", "白鹭", "矶鹬", "紫啸鸫", "紫翅椋鸟", "紫背苇鳽", "红喉鹨", "红嘴蓝鹊", "红嘴鸥", "红头穗鹛", "红头长尾山雀", "红尾伯劳", "红尾歌鸲", "红耳鹎", "红胸田鸡", "红胸秋沙鸭", "红脚鹬", "红角鸮", "红隼", "红颈滨鹬", "红颈瓣蹼鹬", "纯色山鹪莺", "绿翅短脚鹎", "绿翅鸭", "翘嘴鹬", "翻石鹬", "苍鹭", "草鹭", "蓝喉歌鸲", "蓝矶鸫", "蓝翡翠", "褐柳莺", "褐渔鸮", "褐翅鸦鹃", "西伯利亚银鸥", "豆雁", "赤红山椒鸟", "赤腹鹰", "赤颈鸭", "金头扇尾莺", "金眶鸻", "金翅雀", "金腰燕", "金鸻", "铁嘴沙鸻", "铜蓝鹟", "银喉长尾山雀", "长尾缝叶莺", "长趾滨鹬", "青脚滨鹬", "青脚鹬", "青藏沙鸻", "领角鸮", "鳞头树莺", "鹊鸲", "鹊鹞", "鹌鹑", "鹗", "麻雀", "黄嘴白鹭", "黄斑苇鳽", "黄眉柳莺", "黄眉鹀", "黄胸鹀", "黄腰柳莺", "黄腹山雀", "黄腹山鹪莺", "黄雀", "黄颊山雀", "黄鹡鸰", "黑卷尾", "黑嘴鸥", "黑头蜡嘴雀", "黑尾塍鹬", "黑尾蜡嘴雀", "黑枕燕鸥", "黑水鸡", "黑眉拟啄木鸟", "黑眉苇莺", "黑短脚鹎", "黑翅长脚鹬", "黑翅鸢", "黑脸噪鹛", "黑脸琵鹭", "黑腹滨鹬", "黑领噪鹛", "黑领椋鸟", "黑鸢"]} || {};
+  // 当前用户（默认 life_list 所属用户）的个人清单中文名，用于判断「清单外新鸟」；
+  // 直接按清单算，不用数据集里生成时的 ⭐（那份标记可能过期，或被名录外规则抹掉）
+  var LIFE_MINE = new Set(["三宝鸟", "三趾啄木鸟", "三趾滨鹬", "三趾鸦雀", "东亚石䳭", "东亚蝗莺", "东方中杜鹃", "东方大苇莺", "东方白鹳", "丝光椋鸟", "中华凤头燕鸥", "中华攀雀", "中华鹧鸪", "中杓鹬", "中白鹭", "乌灰鸫", "乌雕", "乌鸫", "乌鹃", "乌鹟", "云南柳莺", "云雀", "仙八色鸫", "八哥", "八声杜鹃", "冠纹柳莺", "凤头䴙䴘", "凤头潜鸭", "凤头蜂鹰", "凤头鹀", "凤头鹰", "北椋鸟", "北灰鹟", "北红尾鸲", "华南冠纹柳莺", "华西柳莺", "叉尾太阳鸟", "双斑绿柳莺", "反嘴鹬", "发冠卷尾", "喜山蓝短翅鸫", "喜鹊", "噪鹃", "四川山鹧鸪", "四川旋木雀", "四川柳莺", "四川褐头山雀", "夜鹭", "大凤头燕鸥", "大嘴乌鸦", "大噪鹛", "大天鹅", "大山雀", "大拟啄木鸟", "大杓鹬", "大滨鹬", "大白鹭", "大鵟", "大鹰鹃", "家燕", "小䴙䴘", "小云雀", "小仙鹟", "小天鹅", "小杜鹃", "小灰山椒鸟", "小燕尾", "小田鸡", "小白腰雨燕", "小蝗莺", "小鳞胸鹪鹛", "小鸦鹃", "小鹀", "小黑领噪鹛", "山噪鹛", "山斑鸠", "山蓝仙鹟", "岩燕", "岩鹭", "峨眉鹟莺", "异色树莺", "弯嘴滨鹬", "强脚树莺", "彩鹬", "彩鹮", "戴胜", "戴菊", "扇尾沙锥", "斑嘴鸭", "斑头秋沙鸭", "斑头鸺鹠", "斑姬啄木鸟", "斑尾塍鹬", "斑文鸟", "斑背潜鸭", "斑鱼狗", "方尾鹟", "日本松雀鹰", "日本歌鸲", "日本鹰鸮", "普通夜鹰", "普通朱雀", "普通燕鸥", "普通燕鸻", "普通秋沙鸭", "普通秧鸡", "普通翠鸟", "普通鵟", "普通鸬鹚", "暗灰鹃鵙", "暗绿柳莺", "暗绿绣眼鸟", "暗色鸦雀", "朱背啄花鸟", "松雀鹰", "松鸦", "林夜鹰", "林鹬", "树鹨", "栗啄木鸟", "栗喉蜂虎", "栗头织叶莺", "栗头鹟莺", "栗耳鹀", "栗背伯劳", "栗背短脚鹎", "栗苇鳽", "栗颈凤鹛", "棕头鸥", "棕头鸦雀", "棕尾褐鹟", "棕扇尾莺", "棕眉柳莺", "棕背伯劳", "棕胸岩鹨", "棕脸鹟莺", "棕腹仙鹟", "棕腹柳莺", "棕腹鹰鹃", "棕颈钩嘴鹛", "棕颈雪雀", "楔尾伯劳", "橙头地鸫", "橙斑翅柳莺", "橙翅噪鹛", "橙胸绿鸠", "橙腹叶鹎", "比氏鹟莺", "水雉", "水鹨", "池鹭", "泽鹬", "海南蓝仙鹟", "淡尾鹟莺", "淡眉柳莺", "淡眉雀鹛", "淡脚柳莺", "游隼", "火尾希鹛", "火斑鸠", "灰冠鹟莺", "灰卷尾", "灰喉山椒鸟", "灰喉柳莺", "灰喜鹊", "灰头灰雀", "灰头鸫", "灰头鹀", "灰头麦鸡", "灰尾漂鹬", "灰山椒鸟", "灰树鹊", "灰椋鸟", "灰燕鵙", "灰纹鹟", "灰翅浮鸥", "灰背伯劳", "灰背椋鸟", "灰背燕尾", "灰背鸫", "灰胸秧鸡", "灰胸竹鸡", "灰胸薮鹛", "灰脸鵟鹰", "灰蓝姬鹟", "灰雁", "灰鸻", "灰鹡鸰", "灰鹤", "烟腹毛脚燕", "煤山雀", "燕隼", "爪哇金丝燕", "牛背鹭", "猎隼", "环颈雉", "环颈鸻", "珠颈斑鸠", "琵嘴鸭", "田鹀", "田鹨", "画眉", "疣鼻天鹅", "白喉山鹪莺", "白喉林鹟", "白喉短翅鸫", "白喉矶鸫", "白喉红尾鸲", "白喉红臀鹎", "白喉针尾雨燕", "白头鹎", "白头鹤", "白尾蓝地鸲", "白斑军舰鸟", "白斑尾柳莺", "白斑翅拟蜡嘴雀", "白琵鹭", "白眉姬鹟", "白眉山鹧鸪", "白眉朱雀", "白眉林鸲", "白眉鸫", "白眉鸭", "白眶鹟莺", "白眼潜鸭", "白翅浮鸥", "白肩雕", "白胸翡翠", "白胸苦恶鸟", "白脸鸻", "白腰文鸟", "白腰杓鹬", "白腰燕鸥", "白腰草鹬", "白腰雨燕", "白腹凤鹛", "白腹海雕", "白腹蓝鹟", "白腹鹞", "白顶溪鸲", "白领凤鹛", "白颈长尾雉", "白颈鸦", "白颊噪鹛", "白额燕尾", "白额燕鸥", "白额雁", "白骨顶", "白鹇", "白鹡鸰", "白鹤", "白鹭", "短嘴山椒鸟", "短嘴豆雁", "短耳鸮", "石雀", "矶鹬", "紫啸鸫", "紫寿带", "紫水鸡", "紫翅椋鸟", "紫背苇鳽", "红喉姬鹟", "红喉歌鸲", "红喉鹨", "红嘴山鸦", "红嘴巨燕鸥", "红嘴相思鸟", "红嘴蓝鹊", "红嘴鸥", "红嘴鸦雀", "红头咬鹃", "红头潜鸭", "红头穗鹛", "红头长尾山雀", "红尾伯劳", "红尾斑鸫", "红尾歌鸲", "红尾水鸲", "红眉朱雀", "红翅凤头鹃", "红翅噪鹛", "红耳鹎", "红胁绣眼鸟", "红胁蓝尾鸲", "红胸啄花鸟", "红胸田鸡", "红胸秋沙鸭", "红脚隼", "红脚鹬", "红腹滨鹬", "红角鸮", "红隼", "红颈滨鹬", "红颈瓣蹼鹬", "纯色啄花鸟", "纯色山鹪莺", "纵纹腹小鸮", "纹喉凤鹛", "绿头鸭", "绿翅短脚鹎", "绿翅金鸠", "绿翅鸭", "绿背山雀", "绿鹭", "罗纹鸭", "翘嘴鹬", "翻石鹬", "胡兀鹫", "花彩雀莺", "花脸鸭", "苇鹀", "苍鹭", "苍鹰", "草鹭", "董鸡", "蒙古沙鸻", "蓝喉歌鸲", "蓝喉蜂虎", "蓝歌鸲", "蓝矶鸫", "蓝翅希鹛", "蓝翡翠", "虎纹伯劳", "蚁䴕", "蛇雕", "蛎鹬", "褐冠山雀", "褐冠鹃隼", "褐林鸮", "褐柳莺", "褐河乌", "褐翅燕鸥", "褐翅鸦鹃", "褐耳鹰", "褐胸鹟", "褐鸦雀", "西伯利亚银鸥", "豆雁", "赤嘴潜鸭", "赤红山椒鸟", "赤腹鹰", "赤膀鸭", "赤颈鸭", "遗鸥", "金头扇尾莺", "金眶鸻", "金翅雀", "金胸雀鹛", "金腰燕", "金色林鸲", "金色鸦雀", "金鸻", "针尾沙锥", "针尾鸭", "铁嘴沙鸻", "铁爪鹀", "铜蓝鹟", "银喉长尾山雀", "锈胸蓝姬鹟", "长嘴半蹼鹬", "长尾缝叶莺", "长耳鸮", "长趾滨鹬", "阔嘴鹬", "震旦鸦雀", "霍氏旋木雀", "青头潜鸭", "青脚滨鹬", "青脚鹬", "青藏沙鸻", "领角鸮", "领雀嘴鹎", "高山短翅蝗莺", "鳞头树莺", "鸥嘴噪鸥", "鸲姬鹟", "鸿雁", "鹊鸲", "鹊鹞", "鹌鹑", "鹗", "鹤鹬", "麻雀", "黄嘴栗啄木鸟", "黄嘴白鹭", "黄头鹡鸰", "黄斑苇鳽", "黄眉姬鹟", "黄眉林雀", "黄眉柳莺", "黄眉鹀", "黄胸鹀", "黄腰柳莺", "黄腹山鹪莺", "黄腹树莺", "黄腹鹨", "黄颊山雀", "黄额鸦雀", "黄鹡鸰", "黑冠山雀", "黑冠鳽", "黑冠鹃隼", "黑卷尾", "黑喉噪鹛", "黑嘴鸥", "黑头奇鹛", "黑头鹀", "黑尾塍鹬", "黑尾蜡嘴雀", "黑尾鸥", "黑枕燕鸥", "黑枕王鹟", "黑枕黄鹂", "黑水鸡", "黑眉拟啄木鸟", "黑眉柳莺", "黑眉苇莺", "黑短脚鹎", "黑翅长脚鹬", "黑翅鸢", "黑脸噪鹛", "黑脸琵鹭", "黑腹滨鹬", "黑顶噪鹛", "黑领噪鹛", "黑领椋鸟", "黑颈鹤", "黑颏凤鹛", "黑鸢"] || []);
+  // 我的关注鸟（个人清单 watched），清单模式下与新鸟一起标记/统计
+  var WATCH_MINE = new Set(["东方中杜鹃", "中华攀雀", "乌鹃", "凤头䴙䴘", "喜山蓝短翅鸫", "四川山鹧鸪", "大鵟", "小云雀", "小鳞胸鹪鹛", "小黑领噪鹛", "暗色鸦雀", "松鸦", "棕胸岩鹨", "棕腹仙鹟", "棕腹鹰鹃", "火尾希鹛", "灰头鸫", "灰胸竹鸡", "灰胸薮鹛", "灰蓝姬鹟", "煤山雀", "画眉", "白喉矶鸫", "白尾蓝地鸲", "白斑翅拟蜡嘴雀", "白眉山鹧鸪", "白眉林鸲", "白腰燕鸥", "白颈长尾雉", "白额燕尾", "石雀", "红喉姬鹟", "红喉歌鸲", "红头咬鹃", "红翅凤头鹃", "红翅噪鹛", "红胁绣眼鸟", "红胸田鸡", "绿翅金鸠", "胡兀鹫", "花彩雀莺", "苍鹰", "褐冠鹃隼", "遗鸥", "金头扇尾莺", "金色林鸲", "青头潜鸭", "高山短翅蝗莺", "鸲姬鹟", "鹌鹑", "黄嘴栗啄木鸟", "黄嘴白鹭", "黄眉姬鹟", "黄眉林雀", "黄腹树莺", "黑枕王鹟", "黑颏凤鹛"] || []);
+  // 可排除的清单：mode → Set。额外用户用 list:<用户名> 作为 mode。
+  var LIST_SETS = {mine: LIFE_MINE};
+  for (var _eu in EBIRD_LISTS) {
+    LIST_SETS['ebird:' + _eu] = new Set(EBIRD_LISTS[_eu] || []);
+  }
+  for (var _lu in EXTRA_LISTS) {
+    LIST_SETS['list:' + _lu] = new Set(EXTRA_LISTS[_lu] || []);
+  }
+  function isListMode(mode) { return !!LIST_SETS[mode]; }
+  // eBird 多对一时的显示名是「记录中心名（eBird 中文名）」，清单里只存记录中心名，
+  // 判断新鸟/关注鸟时先按完整名匹配，再退回括号前的基础名
+  function inList(set, name) {
+    if (!set || !name) return false;
+    if (set.has(name)) return true;
+    var i = name.indexOf('（');
+    return i > 0 && set.has(name.slice(0, i));
+  }
+  function listLabel(mode) {
+    if (mode === 'mine') return '排除' + LIFE_DEFAULT_USER + '清单';
+    if (mode && mode.indexOf('ebird:') === 0) return '排除' + mode.slice(6) + '清单';
+    if (mode && mode.indexOf('list:') === 0) return '排除' + mode.slice(5) + '清单';
+    return '';
+  }
+  var RARITY = MD.rarity || {} || {};
+  // 按时间窗口的逃逸判定：{天数: {城市: [鸟种]}}；选定范围内全是 outside_type=1
+  var OUTSIDE_BY_DAYS = {"1": {"北京市": ["斑头雁", "暗绿绣眼鸟", "红尾伯劳", "蓝孔雀", "青头潜鸭", "黑喉鸫"], "南京市": ["大鵟", "红胸姬鹟", "褐燕鹱", "赤麻鸭"], "深圳市": ["原鸽", "棕头鸥", "灰喜鹊", "灰斑鸠", "绿头鸭"], "咸阳市": ["大鵟", "小天鹅", "白冠攀雀", "黄腹鹨"], "西双版纳傣族自治州": ["印度池鹭", "白腹蓝鹟"], "宁波市": ["赤麻鸭"], "南宁市": ["靴篱莺"], "福州市": ["大沙锥", "白腹隼雕"], "石嘴山市": ["黑翅鸢"], "台州市": ["卷羽鹈鹕"], "常德市": ["小黑背银鸥"], "上海市": ["北长尾山雀", "大红鹳", "黑头鹀"], "九江市": ["白尾海雕", "白肩雕", "长嘴半蹼鹬"], "汕尾市": ["黑颈䴙䴘"], "海口市": ["家麻雀"], "广州市": ["黑喉石䳭", "黑颈䴙䴘"], "梅州市": ["长嘴剑鸻"], "徐州市": ["纵纹腹小鸮", "蓝额红尾鸲"], "绵阳市": ["红头灰雀"], "江门市": ["棕头鸥", "白额雁"], "西安市": ["栗腹矶鸫", "黄腹山鹪莺", "黄腹鹨", "黄腿银鸥"], "扬州市": ["中华秋沙鸭"], "肇庆市": ["黑喉石䳭"], "张家界市": ["斑脸海番鸭"], "玉溪市": ["西南橙腹叶鹎", "黑冠黄鹎"], "大理白族自治州": ["丽星鹩鹛"], "普洱市": ["云南柳莺"], "温州市": ["原鸽"], "哈尔滨市": ["白头鹎"], "北海市": ["普通海鸥"], "丽江市": ["针尾沙锥"], "长春市": ["白胸苦恶鸟"]}, "3": {"合肥市": ["栗鸮", "棕三趾鹑", "花脸鸭", "蓝胸鹑", "长尾夜鹰", "领角鸮"], "西双版纳傣族自治州": ["印度池鹭", "普通雨燕", "灰背鸫", "白眉鹀", "白腹蓝鹟", "锈胸蓝姬鹟"], "北京市": ["原鸽", "斑头雁", "暗绿绣眼鸟", "红尾伯劳", "蓝孔雀", "角䴙䴘", "长尾雀", "黑喉鸫"], "南京市": ["大鵟", "红胸姬鹟", "褐燕鹱"], "深圳市": ["原鸽", "棕头鸥", "灰喜鹊", "灰斑鸠", "绿头鸭", "蓝翅希鹛", "黄胸绿鹊", "黑喉石䳭"], "咸阳市": ["大鵟", "小天鹅", "淡色崖沙燕", "白冠攀雀", "角䴙䴘", "黄腹鹨"], "临沧市": ["褐头雀鹛", "黄喉穗鹛"], "长春市": ["白胸苦恶鸟", "赤颈鸫"], "汕头市": ["秃鼻乌鸦"], "迪庆藏族自治州": ["沼泽山雀", "蓝头红尾鸲", "锡嘴雀"], "宁波市": ["赤麻鸭"], "福州市": ["大沙锥", "白腰雨燕", "白腹隼雕", "赤麻鸭", "黑喉噪鹛"], "温州市": ["原鸽", "绿背鸬鹚", "黑喉潜鸟"], "林芝市": ["棕腹仙鹟"], "湛江市": ["家八哥", "家麻雀", "纯蓝仙鹟", "黑喉石䳭"], "佳木斯市": ["欧亚大山雀", "猎隼", "黑啄木鸟"], "石嘴山市": ["黑翅鸢"], "台州市": ["卷羽鹈鹕"], "常德市": ["小黑背银鸥"], "上海市": ["北长尾山雀", "大红鹳", "黑头鹀"], "九江市": ["白尾海雕", "白肩雕", "长嘴半蹼鹬"], "汕尾市": ["黑颈䴙䴘"], "海口市": ["家麻雀"], "哈尔滨市": ["白头鹎", "西灰伯劳"], "茂名市": ["黄臀鹎", "黑喉山鹪莺"], "重庆市": ["崖沙燕", "白额雁", "黑脸噪鹛"], "肇庆市": ["银耳相思鸟", "黑喉石䳭"], "广州市": ["亚历山大鹦鹉", "家八哥", "灰喜鹊", "长嘴剑鸻", "黑喉石䳭", "黑颈䴙䴘"], "泉州市": ["苇鹀"], "珠海市": ["赤胸鸫"], "香港": ["家八哥", "斑胸钩嘴鹛", "日本歌鸲", "比氏鹟莺", "灰斑鸠", "白喉矶鸫", "绒额䴓", "蓝翅希鹛", "远东树莺", "钳嘴鹳", "银耳相思鸟", "黑颈䴙䴘"], "眉山市": ["红喉潜鸟"], "阿里地区": ["纵纹腹小鸮"], "百色市": ["印度池鹭", "栗臀䴓", "银耳相思鸟", "领雀嘴鹎"], "澄迈县": ["紫翅椋鸟"], "梅州市": ["长嘴剑鸻"], "徐州市": ["纵纹腹小鸮", "蓝额红尾鸲"], "绵阳市": ["红头灰雀"], "中山市": ["棕头鸥"], "江门市": ["棕头鸥", "白额雁"], "西安市": ["栗腹矶鸫", "角䴙䴘", "黄腹山鹪莺", "黄腹鹨", "黄腿银鸥"], "汉中市": ["淡色崖沙燕"], "扬州市": ["中华秋沙鸭", "长嘴半蹼鹬"], "成都市": ["崖沙燕", "白喉红臀鹎", "红耳鹎"], "张家界市": ["斑脸海番鸭"], "玉溪市": ["西南橙腹叶鹎", "黑冠黄鹎"], "张家口市": ["黑喉鸫"], "西宁市": ["锡嘴雀", "黑胸鸫"], "大理白族自治州": ["丽星鹩鹛"], "天津市": ["文须雀"], "银川市": ["黑尾蜡嘴雀"], "南宁市": ["普通䴓"], "普洱市": ["云南柳莺", "鹊鹞"], "北海市": ["普通海鸥", "锈胸蓝姬鹟"], "大连市": ["黑领噪鹛"], "儋州市": ["棕胸蓝姬鹟"], "丽江市": ["针尾沙锥"]}, "7": {"崇左市": ["云南白斑尾柳莺", "冠纹柳莺", "华南冠纹柳莺", "栗鸢", "棕头幽鹛", "欧亚鵟", "灰喉沙燕", "灰蓝姬鹟", "白斑尾柳莺", "白琵鹭", "绿背山雀", "蓝枕八色鸫", "蓝眉林鸲", "蓝额红尾鸲", "西南冠纹柳莺", "银耳相思鸟", "长嘴捕蛛鸟", "黄纹拟啄木鸟"], "北京市": ["三趾鸥", "原鸽", "斑头雁", "暗绿绣眼鸟", "渔鸥", "白头鸫", "红头长尾山雀", "红尾伯劳", "蓝孔雀", "角䴙䴘", "长尾雀", "领雀嘴鹎", "黑喉鸫", "黑头蜡嘴雀", "黑脸噪鹛"], "合肥市": ["栗鸮", "棕三趾鹑", "蓝胸鹑", "铁爪鹀", "长尾夜鹰", "领角鸮"], "西双版纳傣族自治州": ["印度池鹭", "叉尾太阳鸟", "宝兴歌鸫", "普通雨燕", "栗耳短脚鹎", "棕尾鵟", "橙腹叶鹎", "灰背鸫", "白眉鹀", "白腹蓝鹟", "锈胸蓝姬鹟", "黄喉穗鹛"], "南京市": ["大鵟", "白喉红臀鹎", "红胸姬鹟", "红脚鹬", "褐燕鹱"], "上海市": ["北长尾山雀", "大红鹳", "布氏鹨", "红嘴相思鸟", "黑头鹀"], "深圳市": ["亚洲辉椋鸟", "原鸽", "暗绿柳莺", "栗鹀", "棕头鸥", "灰喜鹊", "灰斑鸠", "灰腹绣眼鸟", "绒额䴓", "绿头鸭", "蓝翅希鹛", "长尾山椒鸟", "黄胸绿鹊", "黑喉石䳭"], "渭南市": ["东方白鹳", "中白鹭", "卷羽鹈鹕", "小天鹅"], "林芝市": ["日本松雀鹰", "棕腹仙鹟", "白头鹀", "锈喉鹩鹛"], "福州市": ["大沙锥", "小白额雁", "巨嘴柳莺", "斑鸫", "白腰雨燕", "白腹隼雕", "草鹭", "赤麻鸭", "黑喉噪鹛"], "泰州市": ["原鸽"], "咸阳市": ["大鵟", "小天鹅", "淡色崖沙燕", "白冠攀雀", "白额雁", "红胸秋沙鸭", "角䴙䴘", "黄腹鹨", "黑脸琵鹭"], "临沧市": ["褐头雀鹛", "黄喉穗鹛"], "长春市": ["赤颈鸫"], "汕头市": ["秃鼻乌鸦"], "迪庆藏族自治州": ["沼泽山雀", "点翅朱雀", "蓝头红尾鸲", "褐头山雀", "远东树莺", "锡嘴雀", "长尾雀", "领角鸮"], "宁波市": ["白眼潜鸭", "赤麻鸭"], "重庆市": ["崖沙燕", "布氏苇莺", "灰喉山椒鸟", "白额雁", "黑脸噪鹛"], "珠海市": ["绿背鸬鹚", "赤胸鸫"], "张掖市": ["短耳鸮", "贺兰山红尾鸲"], "台北市": ["亚洲辉椋鸟", "灰头椋鸟"], "银川市": ["八哥", "欧亚鸲", "红胸姬鹟"], "内江市": ["花脸鸭"], "海口市": ["家麻雀", "锈胸蓝姬鹟"], "苏州市": ["东方白鹳", "白颊噪鹛"], "广州市": ["亚历山大鹦鹉", "家八哥", "灰喜鹊", "灰背隼", "短趾百灵", "红翅鵙鹛", "长嘴剑鸻", "青头潜鸭", "鸿雁", "黑喉石䳭", "黑颈䴙䴘"], "温州市": ["原鸽", "绿背鸬鹚", "黑喉潜鸟"], "绵阳市": ["灰斑鸠", "红头灰雀", "红胸秋沙鸭"], "湛江市": ["家八哥", "家麻雀", "纯蓝仙鹟", "黑喉石䳭"], "佳木斯市": ["欧亚大山雀", "猎隼", "黑啄木鸟"], "石嘴山市": ["黑翅鸢"], "台州市": ["卷羽鹈鹕"], "常德市": ["小黑背银鸥"], "大连市": ["原鸽", "黑领噪鹛"], "延安市": ["斑头秋沙鸭", "白头鹀"], "丽江市": ["远东树莺", "针尾沙锥"], "潮州市": ["赤胸鸫"], "九江市": ["大天鹅", "白尾海雕", "白肩雕", "白脸鸻", "长嘴半蹼鹬"], "汕尾市": ["黑颈䴙䴘"], "哈尔滨市": ["白头鹎", "西灰伯劳"], "茂名市": ["褐顶雀鹛", "黄臀鹎", "黑喉山鹪莺"], "百色市": ["印度池鹭", "栗臀䴓", "淡眉雀鹛", "纯色啄花鸟", "银耳相思鸟", "锈胸蓝姬鹟", "领雀嘴鹎"], "黄山市": ["粉红胸鹨", "红翅鵙鹛"], "黄石市": ["黑脸琵鹭"], "济南市": ["斑头雁"], "儋州市": ["棕胸蓝姬鹟", "白腰雨燕", "短嘴山椒鸟", "黑尾鸥"], "昭通市": ["蓝眉林鸲"], "肇庆市": ["银耳相思鸟", "黑喉石䳭"], "泉州市": ["苇鹀"], "香港": ["家八哥", "斑胸钩嘴鹛", "日本歌鸲", "比氏鹟莺", "灰斑鸠", "白喉矶鸫", "红胸秋沙鸭", "绒额䴓", "蓝翅希鹛", "远东树莺", "钳嘴鹳", "银耳相思鸟", "黑颈䴙䴘"], "眉山市": ["红喉潜鸟"], "阿里地区": ["纵纹腹小鸮"], "厦门市": ["东方白鹳", "鸿雁", "黑喉石䳭", "黑头蜡嘴雀", "黑枕王鹟"], "杭州市": ["鹊鸭", "黑喉石䳭", "黑颈䴙䴘"], "玉溪市": ["绿孔雀", "西南橙腹叶鹎", "黑冠黄鹎"], "南昌市": ["大天鹅", "布氏鹨", "红脚鹬"], "桂林市": ["红胸秋沙鸭"], "张家界市": ["丝绒海番鸭", "斑脸海番鸭"], "梅州市": ["东方白鹳", "长嘴剑鸻"], "澄迈县": ["紫翅椋鸟"], "西安市": ["北长尾山雀", "小天鹅", "林鹨", "栗腹矶鸫", "角䴙䴘", "黄腹山鹪莺", "黄腹鹨", "黄腿银鸥"], "甘孜藏族自治州": ["褐头山雀"], "益阳市": ["棕头鸥", "粉红胸鹨"], "昆明市": ["红尾歌鸲", "鹪鹩", "黑冠黄鹎"], "徐州市": ["纵纹腹小鸮", "蓝额红尾鸲"], "南宁市": ["普通䴓", "纹胸鹛", "锈胸蓝姬鹟"], "汉中市": ["淡色崖沙燕", "黄眉鹀"], "中山市": ["棕头鸥", "田鹀"], "江门市": ["棕头鸥", "白额雁"], "扬州市": ["中华秋沙鸭", "长嘴半蹼鹬"], "天津市": ["文须雀", "白头鹀", "红颈苇鹀"], "成都市": ["崖沙燕", "白喉红臀鹎", "红耳鹎"], "文昌市": ["红喉姬鹟"], "张家口市": ["芦鹀", "黑喉鸫"], "西宁市": ["锡嘴雀", "黑胸鸫"], "乐东黎族自治县": ["灰头鹀"], "雅安市": ["斑脸海番鸭"], "三明市": ["中华秋沙鸭", "大斑啄木鸟"], "赣州市": ["棕尾伯劳"], "大理白族自治州": ["丽星鹩鹛"], "普洱市": ["云南柳莺", "橙腹叶鹎", "鹊鹞"], "拉萨市": ["原鸽"], "阿坝藏族羌族自治州": ["褐头山雀"], "北海市": ["普通海鸥", "锈胸蓝姬鹟"], "武汉市": ["棕头鸥"], "广安市": ["金色林鸲"], "嘉兴市": ["灰雁"]}, "15": {"崇左市": ["云南白斑尾柳莺", "冠纹柳莺", "华南冠纹柳莺", "栗鸢", "棕头幽鹛", "棕褐短翅蝗莺", "欧亚鵟", "灰喉沙燕", "灰脸鹟莺", "灰蓝姬鹟", "白斑尾柳莺", "白琵鹭", "绿背山雀", "蓝枕八色鸫", "蓝眉林鸲", "蓝额红尾鸲", "西南冠纹柳莺", "银耳相思鸟", "长嘴捕蛛鸟", "黄纹拟啄木鸟", "黑喉山鹪莺"], "北京市": ["三趾鸥", "丹顶鹤", "加拿大黑雁", "原鸽", "大鹰鹃", "小星头啄木鸟", "小鹃鸠", "斑头雁", "普通海鸥", "杂色山雀", "林八哥", "栗背短脚鹎", "渔鸥", "白头鸫", "白眉鸫", "白颈鸦", "白鹤", "红喉歌鸲", "红头长尾山雀", "苍头燕雀", "蓝孔雀", "蓝歌鸲", "虎斑地鸫", "角䴙䴘", "长尾雀", "领雀嘴鹎", "黑喉鸫", "黑头蜡嘴雀", "黑脸噪鹛"], "普洱市": ["云南柳莺", "栗耳凤鹛", "橙腹叶鹎", "淡黄腰柳莺", "鹊鹞", "黑喉山鹪莺"], "丽江市": ["东方田鹨", "淡黄腰柳莺", "远东树莺", "针尾沙锥", "鸿雁"], "郑州市": ["北朱雀", "斑头雁", "疣鼻天鹅"], "神农架林区": ["黄雀"], "泉州市": ["灰斑鸠", "白尾鹞", "红胁绣眼鸟", "苇鹀"], "福州市": ["东方白鹳", "勺嘴鹬", "大沙锥", "家八哥", "小白额雁", "巨嘴柳莺", "斑鸫", "栗苇鳽", "水雉", "白腰滨鹬", "白腰雨燕", "白腹隼雕", "草地鹨", "草鹭", "黑喉噪鹛", "黑喉石䳭"], "保山市": ["中华短趾百灵", "斑背潜鸭", "棕尾鵟", "灰头雀鹛", "白腹黑啄木鸟", "红头噪鹛", "细嘴短趾百灵", "褐喉旋木雀", "黑喉鸦雀"], "大兴安岭地区": ["普通䴓", "渡鸦", "褐头山雀"], "合肥市": ["栗鸮", "棕三趾鹑", "蓝胸鹑", "铁爪鹀", "长尾夜鹰", "领角鸮"], "西双版纳傣族自治州": ["印度池鹭", "叉尾太阳鸟", "宝兴歌鸫", "峨眉柳莺", "普通雨燕", "朱鹀", "栗耳短脚鹎", "棕尾鵟", "橙腹叶鹎", "灰喉柳莺", "灰背鸫", "白眉鹀", "白腹蓝鹟", "白颊噪鹛", "红嘴相思鸟", "黄喉穗鹛"], "南京市": ["北长尾山雀", "大鵟", "流苏鹬", "灰山椒鸟", "白喉红臀鹎", "红胸姬鹟", "红脚鹬", "褐燕鹱", "西秧鸡", "黑喉石䳭"], "上海市": ["北长尾山雀", "原鸽", "大红鹳", "家麻雀", "布氏鹨", "猎隼", "秃鼻乌鸦", "红嘴相思鸟", "绿眉鸭", "翠金鹃", "蓝眉林鸲", "长嘴半蹼鹬", "黄腰太阳鸟", "黑喉石䳭", "黑头鹀"], "深圳市": ["中华秋沙鸭", "亚历山大鹦鹉", "亚洲辉椋鸟", "原鸽", "家八哥", "小嘴乌鸦", "日本歌鸲", "暗绿柳莺", "栗鹀", "棕头鸥", "灰喜鹊", "灰斑鸠", "灰腹绣眼鸟", "田鹀", "白眶鹟莺", "红梅花雀", "红胸秋沙鸭", "绒额䴓", "蓝翅希鹛", "赤胸鸫", "达乌里寒鸦", "钳嘴鹳", "长尾山椒鸟", "黄胸绿鹊", "黑喉石䳭"], "渭南市": ["东方白鹳", "中白鹭", "卷羽鹈鹕", "小天鹅", "白额雁", "黄腹鹨"], "林芝市": ["中华秋沙鸭", "日本松雀鹰", "棕腹仙鹟", "燕雀", "白头鹀", "紫翅椋鸟", "西秧鸡", "锈喉鹩鹛", "高原岩鹨", "黄爪隼"], "张家界市": ["丝绒海番鸭", "小鸥", "白冠长尾雉", "鸦嘴卷尾"], "六安市": ["大嘴乌鸦", "家麻雀", "小嘴乌鸦", "红胸秋沙鸭", "黑鹳"], "重庆市": ["崖沙燕", "布氏苇莺", "灰喉山椒鸟", "白喉红臀鹎", "白额雁", "草地鹨", "角䴙䴘", "金色林鸲", "黑脸噪鹛"], "宝鸡市": ["栗腹䴓", "褐头雀鹛"], "佛山市": ["黑喉石䳭"], "泰州市": ["原鸽", "黑喉红尾鸲"], "广州市": ["亚历山大鹦鹉", "印度池鹭", "家八哥", "小嘴乌鸦", "林八哥", "灰喜鹊", "灰背隼", "灰雁", "爪哇池鹭", "白喉矶鸫", "白斑尾柳莺", "短趾百灵", "红翅鵙鹛", "翘鼻麻鸭", "蓝喉拟啄木鸟", "蓝翅希鹛", "达乌里寒鸦", "长嘴剑鸻", "青头潜鸭", "鸿雁", "黑喉石䳭", "黑头蜡嘴雀", "黑颈䴙䴘"], "咸阳市": ["大鵟", "小天鹅", "淡色崖沙燕", "白冠攀雀", "白额雁", "红胸秋沙鸭", "角䴙䴘", "黄腹鹨", "黑脸琵鹭"], "西宁市": ["白头鹎", "白眉歌鸫", "锡嘴雀", "青藏喜鹊", "黑胸鸫"], "成都市": ["喜山鵟", "崖沙燕", "白喉红臀鹎", "白头鹞", "红耳鹎", "草地鹨", "豆雁", "黑额山噪鹛"], "赤峰市": ["红腹红尾鸲"], "盐城市": ["北长尾山雀", "绿背鸬鹚", "苍头燕雀", "长嘴半蹼鹬"], "太原市": ["白颈鸦", "黑头蜡嘴雀"], "香港": ["亚历山大鹦鹉", "原鸽", "家八哥", "斑胸钩嘴鹛", "日本歌鸲", "栗鹀", "棕脸鹟莺", "比氏鹟莺", "灰喜鹊", "灰斑鸠", "白喉矶鸫", "白鹇", "禾雀", "红胸秋沙鸭", "绒额䴓", "绿头鸭", "绿皇鸠", "蓝翅希鹛", "赤胸鸫", "远东树莺", "金额叶鹎", "钳嘴鹳", "银耳相思鸟", "长尾阔嘴鸟", "黄眉鹀", "黑喉石䳭", "黑头黄鹂"], "临沧市": ["褐头雀鹛", "黄喉穗鹛"], "长春市": ["赤颈鸫"], "汕头市": ["秃鼻乌鸦", "黑喉石䳭"], "迪庆藏族自治州": ["喜山鵟", "棕额长尾山雀", "沼泽山雀", "点翅朱雀", "蓝头红尾鸲", "褐头山雀", "远东树莺", "锡嘴雀", "长尾雀", "领角鸮", "黑啄木鸟"], "宁波市": ["白眼潜鸭", "赤麻鸭"], "南宁市": ["四川淡背地鸫", "峨眉鹟莺", "普通䴓", "淡背地鸫", "纹胸鹛", "银耳相思鸟", "锈胸蓝姬鹟", "长嘴剑鸻", "黑喉山鹪莺", "黑头鹀"], "珠海市": ["棕尾伯劳", "绿头鸭", "绿背鸬鹚", "赤胸鸫", "黑喉石䳭"], "张掖市": ["大噪鹛", "欧亚鵟", "毛脚鵟", "白胸苦恶鸟", "短耳鸮"], "台北市": ["亚洲辉椋鸟", "灰头椋鸟", "爪哇八哥", "白腰鹊鸲"], "银川市": ["八哥", "欧亚鸲", "红胸姬鹟"], "内江市": ["花脸鸭"], "海口市": ["家麻雀", "小滨鹬", "锈胸蓝姬鹟", "长嘴半蹼鹬"], "三明市": ["中华秋沙鸭", "大斑啄木鸟", "棕头雀鹛", "棕头鸦雀", "苍鹰", "雀鹰", "鸳鸯", "黄喉鹀"], "杭州市": ["中亚短趾百灵", "大沙锥", "松雀鹰", "栗耳短脚鹎", "灰背燕尾", "红翅绿鸠", "红耳鹎", "红胁绣眼鸟", "绿背鸬鹚", "针尾沙锥", "青头潜鸭", "鹊鸭", "黑喉石䳭"], "漳州市": ["大杓鹬", "小天鹅", "岩鹭", "棕头鸦雀", "白脸鸻", "草鹭", "长嘴剑鸻"], "张家口市": ["芦鹀", "西南冠纹柳莺", "长尾雀", "黄眉柳莺", "黑喉山雀", "黑喉鸫", "黑尾鸥", "黑胸鸫"], "莆田市": ["小天鹅"], "海域": ["三趾鸥", "红喉潜鸟", "西伯利亚银鸥", "黑喉潜鸟", "黑尾鸥"], "固原市": ["灰眉岩鹀"], "拉萨市": ["原鸽", "淡灰眉岩鹀", "西南灰眉岩鹀", "高原岩鹨"], "苏州市": ["白颊噪鹛", "黑脸琵鹭"], "大理白族自治州": ["丽星鹩鹛", "小黑背银鸥", "棕额长尾山雀", "红翅薮鹛", "褐头鸫", "银喉长尾山雀"], "延安市": ["斑头秋沙鸭", "白头鹀", "长尾雀"], "绵阳市": ["灰斑鸠", "红头灰雀", "红胸秋沙鸭"], "德宏傣族景颇族自治州": ["叽喳柳莺", "斑姬地鸠", "条耳鹎", "横斑腹小鸮", "淡尾鹟莺", "灰眶雀鹛", "红腹角雉", "绿孔雀", "蓝孔雀", "黄腹花蜜鸟", "黄腹角雉"], "湛江市": ["家八哥", "家麻雀", "纯蓝仙鹟", "黑喉石䳭"], "佳木斯市": ["欧亚大山雀", "猎隼", "黑啄木鸟"], "石嘴山市": ["黑翅鸢"], "台州市": ["卷羽鹈鹕"], "常德市": ["小黑背银鸥"], "大连市": ["原鸽", "白颈噪鹛", "黑领噪鹛"], "锦州市": ["长尾鸭"], "石家庄市": ["纯色山鹪莺"], "潮州市": ["赤胸鸫"], "呼和浩特市": ["褐翅鸦鹃"], "阿坝藏族羌族自治州": ["云雀", "棕额长尾山雀", "毛脚鵟", "点翅朱雀", "褐头山雀", "长尾雀"], "贵阳市": ["山噪鹛"], "玉溪市": ["红尾噪鹛", "纯色噪鹛", "绿孔雀", "西南橙腹叶鹎", "黑冠黄鹎"], "九江市": ["大天鹅", "白尾海雕", "白肩雕", "白脸鸻", "长嘴半蹼鹬"], "汕尾市": ["黑喉石䳭", "黑颈䴙䴘"], "昆明市": ["小黑背银鸥", "红尾歌鸲", "黑冠黄鹎", "黑喉红臀鹎"], "德阳市": ["白喉红臀鹎"], "天津市": ["中华秋沙鸭", "斑背潜鸭", "斑脸海番鸭", "白头鹀", "红喉歌鸲", "苍鹰"], "哈尔滨市": ["白头鹎", "西灰伯劳"], "茂名市": ["褐顶雀鹛", "黄臀鹎", "黑喉山鹪莺"], "百色市": ["印度池鹭", "喜山蓝短翅鸫", "栗腹䴓", "栗臀䴓", "淡眉雀鹛", "纯色啄花鸟", "银耳相思鸟", "锈胸蓝姬鹟"], "黄山市": ["粉红胸鹨", "红翅鵙鹛"], "黄石市": ["黑脸琵鹭"], "济南市": ["原鸽", "斑头雁"], "儋州市": ["棕胸蓝姬鹟", "白腰雨燕", "短嘴山椒鸟", "黑尾鸥"], "温州市": ["原鸽", "家八哥", "灰眶雀鹛", "赤麻鸭", "黑喉潜鸟"], "昭通市": ["蓝眉林鸲"], "临汾市": ["沼泽山雀", "白头鹀"], "肇庆市": ["银耳相思鸟", "黑喉石䳭"], "乐东黎族自治县": ["条耳鹎", "灰头鹀", "白眉黄臀鹎", "短嘴山椒鸟", "粉红山椒鸟"], "秦皇岛市": ["长尾鸭"], "东方市": ["红喉歌鸲", "黑喉石䳭"], "眉山市": ["红喉潜鸟"], "阿里地区": ["纵纹腹小鸮"], "厦门市": ["东方白鹳", "大麻鳽", "巨嘴柳莺", "鸿雁", "黑喉石䳭", "黑头蜡嘴雀"], "西安市": ["北长尾山雀", "小天鹅", "小黑背银鸥", "林鹨", "栗腹矶鸫", "沼泽山雀", "淡眉雀鹛", "红胸秋沙鸭", "角䴙䴘", "鸿雁", "黄腹山鹪莺", "黄腹鹨", "黄腿银鸥"], "玉林市": ["白顶溪鸲"], "赣州市": ["棕尾伯劳", "白眼潜鸭"], "南昌市": ["大天鹅", "布氏鹨", "红脚鹬"], "钦州市": ["小嘴乌鸦", "灰眶雀鹛"], "桂林市": ["华南斑胸钩嘴鹛", "红胸秋沙鸭", "绿翅金鸠"], "三沙市": ["凤头潜鸭"], "梅州市": ["东方白鹳", "白颊噪鹛", "长嘴剑鸻"], "广元市": ["喜山鵟", "栗腹䴓", "灰背燕尾"], "江门市": ["棕头鸥", "白额雁", "红胁绣眼鸟", "黑颈䴙䴘"], "东莞市": ["东方白鹳"], "澄迈县": ["紫翅椋鸟"], "武汉市": ["大天鹅", "棕头鸥"], "绍兴市": ["小嘴乌鸦", "布氏鹨", "白鹇"], "甘孜藏族自治州": ["灰眉岩鹀", "褐头山雀"], "东营市": ["白尾鹲"], "黔西南布依族苗族自治州": ["绿翅短脚鹎"], "益阳市": ["棕头鸥", "粉红胸鹨"], "徐州市": ["纵纹腹小鸮", "蓝额红尾鸲"], "惠州市": ["蓝翅希鹛"], "汉中市": ["淡色崖沙燕", "牛头伯劳", "黄眉鹀"], "中山市": ["棕头鸥", "田鹀"], "凉山彝族自治州": ["长尾雀", "领雀嘴鹎"], "宁德市": ["日本歌鸲"], "扬州市": ["中华秋沙鸭", "长嘴半蹼鹬"], "河池市": ["华南斑胸钩嘴鹛", "黄胸柳莺"], "南通市": ["褐翅鸦鹃", "铜蓝鹟"], "景德镇市": ["长尾山椒鸟"], "文昌市": ["红喉姬鹟"], "丽水市": ["小白额雁", "紫翅椋鸟"], "河源市": ["钩嘴林鵙"], "上饶市": ["原鸽"], "黔南布依族苗族自治州": ["白眉棕啄木鸟"], "松原市": ["毛腿沙鸡", "短趾百灵"], "红河哈尼族彝族自治州": ["栗背短脚鹎"], "包头市": ["白眉歌鸫"], "乐山市": ["喜山鵟", "鳞头树莺"], "雅安市": ["斑脸海番鸭"], "自贡市": ["草地鹨"], "阳江市": ["短嘴山椒鸟"], "韶关市": ["黑头蜡嘴雀"], "乌鲁木齐市": ["乌鸫"], "万宁市": ["黄斑苇鳽"], "岳阳市": ["小白额雁", "小黑背银鸥", "灰山椒鸟"], "运城市": ["遗鸥"], "阿拉善盟": ["小白额雁"], "临高县": ["灰头鹀"], "十堰市": ["赤嘴潜鸭"], "北海市": ["普通海鸥", "锈胸蓝姬鹟"], "广安市": ["金色林鸲"], "常州市": ["白顶溪鸲"], "黑河市": ["红交嘴雀"], "嘉兴市": ["灰雁"]}} || {};
+  // 排除最常见 N% 对应的全国稀有度阈值（combined_rarity，越高越少见）
+  var RARITY_LEVELS = MD.levels || {} || {"11":0.42,"20":0.45,"30":0.55,"40":0.61,"50":0.65};
+  // 本地少见度阈值（1=该市最少见，0=最常见）；11 档对应深圳「≤斑鱼狗」的分界
+  var LOCAL_LEVELS = {"10": 0.1, "20": 0.2, "30": 0.3, "40": 0.4, "50": 0.5};
+  var localRarityLoading = false;
+  function ensureLocalRarity(cb) {
+    if (window.LOCAL_RARITY) { cb(); return; }
+    if (localRarityLoading) return;
+    localRarityLoading = true;
+    var s = document.createElement('script');
+    s.src = 'local_rarity.js';
+    s.onload = function() { localRarityLoading = false; cb(); };
+    s.onerror = function() { localRarityLoading = false; };
+    document.body.appendChild(s);
+  }
+  var DEFAULT_PROV = "广东省";
+  var DEFAULT_CITY = "深圳市";
+  var DEFAULT_DAYS = 7;
+  var RANK_LIMIT = 30;      // 层级显示 / 贪心排序面板条数
+  var COUNT_LIMIT = 50;     // 所有鸟点：直接列出鸟种数前 50 个点位
+  var rankItems = [];       // 推荐榜列表（全国模式下是具体点位，地图是省聚合）
+  var RANK_MARK_LIMIT = 10; // 地图气泡上显示序号的数量
+  // 下拉固定置顶：本地主要观鸟区域
+  var PROV_PRIORITY = ['广东省', '福建省'];
+  var CITY_PRIORITY = ['深圳市', '广州市', '福州市', '厦门市'];
+  var palette = ['#e6194b', '#4363d8', '#f58231', '#42d4f4', '#f032e6', '#3cb44b', '#911eb4', '#ffe119',
+                 '#46f0f0', '#bcf60c', '#008080', '#9a6324', '#808000', '#800000', '#000075', '#808080'];
+
+  // 原始点位（不预设颜色，按当前选择动态着色）
+  var rendered = [], ebirdRendered = [], renderedAll = [];
+
+  function buildRendered() {
+  var allData = window.MAP_POINTS || [];
+  var ebirdAll = window.MAP_EBIRD || [];
+  rendered = allData.map(function(d) {
+    return {
+      name: d.name,
+      value: d.value,
+      birds: d.birds,
+      dates: d.dates || '',
+      datesList: d.datesList || [],
+      birdDates: d.birdDates || {},
+      birdDateList: d.birdDateList || {},
+      // 记录中心点位里既非新鸟也非关注的其他鸟种（排除常见后作参考）
+      extra: d.extra || '',
+      extraDates: d.extraDates || {},
+      extraDateList: d.extraDateList || {},
+      // 地名外（outside_type=1，如深圳的黑喉石䳭）：不计数，红色列在最后
+      outside: d.outside || '',
+      outsideDates: d.outsideDates || {},
+      outsideDateList: d.outsideDateList || {},
+      // 合并点明细：面板第二行的合并地点列表与子点鸟种面板都依赖
+      subspots: d.subspots || [],
+      mergedNames: d.mergedNames || [],
+      province: d.province || '',
+      city: d.city || '',
+      approx: d.approx ? 1 : 0,
+      src: 'records',
+      uniqueBirds: [],
+      uniqueCount: 0,
+      novelty: 0,
+      coverRank: null,
+      coverGain: null
+    };
+  });
+
+  // eBird 补充点位：显示时与记录中心合并（参与互补分析和推荐），
+  // 仍用 src 区分来源，点位画成三角。
+  ebirdRendered = (ebirdAll || []).map(function(d) {
+    return {
+      name: d.name,
+      value: d.value,
+      birds: d.birds,
+      dates: d.dates || '',
+      datesList: d.datesList || [],
+      birdDates: d.birdDates || {},
+      birdInfo: d.birdInfo || {},
+      subspots: d.subspots || [],
+      mergedNames: d.mergedNames || [],
+      province: d.province || '',
+      city: d.city || '',
+      locId: d.locId || '',
+      src: 'ebird',
+      uniqueBirds: [],
+      uniqueCount: 0,
+      novelty: 0,
+      coverRank: null,
+      coverGain: null
+    };
+  });
+  renderedAll = rendered.concat(ebirdRendered);
+  }
+  buildRendered();
+
+  // 分省数据后台到达后合并刷新（首屏只加载默认省）
+  window.__onChunkLoaded = function () {
+    if (window.__suspendRefresh) return;
+    buildRendered();
+    applyFilter(true);
+  };
+
+  // 近 N 天窗口：按鸟种最近出现日期筛点，并重算新鸟/关注数量
+  function ymdLocal(dt) {
+    function p2(n) { return (n < 10 ? '0' : '') + n; }
+    return dt.getFullYear() + '-' + p2(dt.getMonth() + 1) + '-' + p2(dt.getDate());
+  }
+  function cutoffForDays(days) {
+    // 窗口锚点＝数据最新日期（meta.anchor），与构建时静态统计同一口径；
+    // 跨日或数据未更新时窗口不漂移，未加载省份的数字点进去不会变
+    var a = (typeof MD !== 'undefined' && MD && MD.anchor) || '';
+    var t;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(a)) {
+      t = new Date(a + 'T00:00:00');
+    } else {
+      t = new Date();
+      t.setHours(0, 0, 0, 0);
+    }
+    t.setDate(t.getDate() - days);
+    return ymdLocal(t);
+  }
+  // 当前是否处于清单模式（排除默认用户 / eBird 清单等）
+  function isListModeNow() {
+    return isListMode(selEbirdMode.value);
+  }
+
+  // 这些模式都要查深圳本地少见度（清单模式的面板列表也用本地口径）
+  function needsLocalRarity() {
+    var m = selEbirdMode.value;
+    return (m === 'uncommon_local' || isListMode(m));
+  }
+
+  // 「排除常见（深圳）」判定：本地少见度固定按深圳（0=最常见，1=最少见）
+  function keepByLocal(d, name, bi) {
+    var rv = bi ? bi.rarity : RARITY[name];
+    var th = RARITY_LEVELS[selCommonLevel.value] || 0.55;
+    var lth = LOCAL_LEVELS[selCommonLevel.value];
+    if (lth === undefined) lth = 0.1;
+    var lv = bi ? bi.loc : ((window.LOCAL_RARITY || {})['深圳市'] || {})[name];
+    var natRare = (rv === undefined || rv === null || rv >= th);
+    var locRare = (lv === undefined || lv === null) ? natRare : (lv >= lth);
+    var strict = (d.province === '广东省' || d.province === '福建省');
+    return strict ? locRare : (natRare || locRare);
+  }
+
+  // 「排除常见（全国）」判定
+  function keepByNational(name, bi) {
+    var rv = bi ? bi.rarity : RARITY[name];
+    var th = RARITY_LEVELS[selCommonLevel.value] || 0.55;
+    return (rv === undefined || rv === null || rv >= th);
+  }
+
+  function windowView(d, cutoff) {
+    // extra=记录中心点位里既非新鸟也非关注鸟的其他鸟种（供「排除常见」参考）
+    var bd = {};
+    for (var bk in (d.birdDates || {})) bd[bk] = d.birdDates[bk];
+    for (var ek in (d.extraDates || {})) bd[ek] = d.extraDates[ek];
+    var dl = d.datesList || [];
+    var fallback = dl.length ? dl[dl.length - 1] : '';
+    var mode = selEbirdMode.value;
+    var listMode = isListMode(mode);
+    var kept = [], dates = [], display = [], nNew = 0, nWatch = 0;
+    var outsideSet = {};
+    (d.outside || '').split(',').forEach(function(n) {
+      n = n.trim();
+      if (n) outsideSet[n] = 1;
+    });
+    // 当前天数窗口内该城市全部为 outside_type=1 的鸟种
+    var omDay = OUTSIDE_BY_DAYS[String(parseInt(selDays.value, 10) || 7)] || {};
+    ((omDay[d.city]) || []).forEach(function(n) { outsideSet[n] = 1; });
+    var outsideBirds = [];
+    function dateCounts(name) {
+      return (d.birdDateCounts || {})[name]
+        || (d.extraDateCounts || {})[name] || {};
+    }
+    function outsideWindowDates(name) {
+      var dl = (d.outsideDateList || {})[name]
+        || (d.birdDateList || {})[name]
+        || (d.extraDateList || {})[name]
+        || [];
+      var one = (d.outsideDates || {})[name] || bd[name];
+      if (!dl.length && one) dl = [one];
+      return dl.filter(function(x) { return x && x >= cutoff; }).sort();
+    }
+    var tokens = (d.birds || '').split(',');
+    if (d.extra) tokens = tokens.concat(d.extra.split(','));
+    var seenTok = {};
+    tokens.forEach(function(t) {
+      t = t.trim();
+      if (!t) return;
+      var star = t.indexOf('⭐') > -1;
+      var name = t.replace('⭐', '').trim();
+      if (!name || seenTok[name]) return;
+      seenTok[name] = 1;
+      // 地名外鸟种：单独在面板最后用红色列出，不计新鸟/关注/种数，
+      // 也不参与互补分析、推荐排序等任何统计
+      if (outsideSet[name]) {
+        var odates = outsideWindowDates(name);
+        if (odates.length) outsideBirds.push({name: name, dates: odates, counts: dateCounts(name)});
+        return;
+      }
+      var bi = (d.src === 'ebird') ? ((d.birdInfo || {})[name] || {}) : null;
+      // 清单模式按个人清单重新判新鸟；其他模式沿用数据集里的 ⭐ 标记
+      var isNew = !inList(LIST_SETS[mode] || LIFE_MINE, name);
+      var isWatch = !isNew && inList(WATCH_MINE, name);
+      var keep;
+      if (mode === 'rare') keep = RARE_SET.has(name);
+      else if (mode === 'uncommon') keep = keepByNational(name, bi);
+      else if (mode === 'uncommon_local') keep = keepByLocal(d, name, bi);
+      else keep = true;  // 全部 / 清单模式：清单模式下面另按 localKeep 过滤
+      if (!keep) return;
+      var dt = bd[name] || fallback;
+      if (!dt || dt < cutoff) return;
+      // 清单模式：面板列出「新鸟 + 关注鸟 + 本地少见鸟」。
+      // 新鸟不看本地常见度（必须全部列出），种数也只算新鸟；
+      // 关注鸟单独计数（value[3]），本地少见鸟仅作参考、不计数
+      if (isNew) nNew++;
+      else if (isWatch) nWatch++;
+      if (listMode) {
+        var localKeep = keepByLocal(d, name, bi);
+        if (!localKeep && !isNew && !isWatch) return;
+        display.push((isNew ? '⭐' : (isWatch ? '★' : '')) + name);
+        if (!isNew) return;
+      }
+      dates.push(dt);
+      kept.push(listMode ? name : t);
+    });
+    (d.outside || '').split(',').forEach(function(n) {
+      n = n.trim();
+      if (!n) return;
+      if (outsideBirds.some(function(o) { return o.name === n; })) return;
+      var odates = outsideWindowDates(n);
+      if (odates.length) outsideBirds.push({name: n, dates: odates, counts: dateCounts(n)});
+    });
+    if (listMode ? (!nNew && !nWatch) : !kept.length) return null;
+    var item = {};
+    if (outsideBirds.length) item.outsideBirds = outsideBirds;
+    for (var k in d) { item[k] = d[k]; }
+    if (listMode) {
+      item.displayBirds = display;
+      item.value = [d.value[0], d.value[1], nNew, nWatch];
+      item.birds = kept.join(',');
+    } else if (d.src === 'ebird') {
+      item.value = [d.value[0], d.value[1], kept.length, 0];
+      item.birds = kept.join(',');
+    } else {
+      // value = [lng, lat, 非关注种数, 关注种数]，两者相加 = 当前筛选下的种数
+      item.value = [d.value[0], d.value[1], kept.length - nWatch, nWatch];
+      item.birds = kept.join(',');
+    }
+    dates.sort();
+    item.dates = dates[0] === dates[dates.length - 1]
+      ? dates[0] : (dates[0] + ' ~ ' + dates[dates.length - 1]);
+    item.datesList = dates;
+    return item;
+  }
+
+  function uniqSpecies(d) {
+    var out = [], seen = {};
+    (d.birds || '').split(',').forEach(function(b) {
+      var k = b.replace('⭐', '').trim();
+      if (k && !seen[k]) { seen[k] = 1; out.push(k); }
+    });
+    return out;
+  }
+
+  // 省份简称：去掉「省/市/自治区」和民族名，用于聚合标签
+  function shortProv(p) {
+    return String(p || '')
+      .replace(/(特别行政区|自治区|省|市)$/, '')
+      .replace(/(维吾尔|壮族|回族|藏族|蒙古族|土家族|苗族|侗族|彝族|哈尼族|白族|傣族|傈僳族|景颇族|布依族|朝鲜族|哈萨克|柯尔克孜)+$/, '');
+  }
+
+  // 全国视图：把点位按省份聚合成一个点（种取并集），避免 4000+ 点一起渲染
+  function aggregateByProvince(list) {
+    var map = {};
+    list.forEach(function(d) {
+      if (!d.province) return;
+      var g = map[d.province];
+      if (!g) {
+        g = map[d.province] = {name: d.province, province: d.province, city: '',
+                               isAgg: true, value: [d.value[0], d.value[1], 0, 0],
+                               birds: '', pointCount: 0, _species: {}, _anchor: null};
+      }
+      g.pointCount++;
+      // 用种数最多的真实点作为省份锚点，避免算出的中心落在无人区
+      if (!g._anchor ||
+          (d.value[2] + d.value[3]) > (g._anchor.value[2] + g._anchor.value[3])) {
+        g._anchor = d;
+      }
+      var names = uniqSpecies(d);
+      // 该省单点最高鸟种数：省级排行与下拉排序都用它
+      if (names.length > (g.maxPt || 0)) g.maxPt = names.length;
+      names.forEach(function(k) { g._species[k] = 1; });
+    });
+    var out = [];
+    Object.keys(map).forEach(function(p) {
+      var g = map[p];
+      if (g._anchor) g.value = [g._anchor.value[0], g._anchor.value[1], 0, 0];
+      g.birds = Object.keys(g._species).join(',');
+      g.value[2] = Object.keys(g._species).length;
+      delete g._species;
+      delete g._anchor;
+      out.push(g);
+    });
+    return out;
+  }
+
+  // 互补分析：按当前筛选范围（全国/省/市）分组，计算独有种 / 互补价值 / 补点优先级
+  // 排位覆盖全部点位（relPos 用于相对着色），面板只展示前 RANK_LIMIT（全国为省数）
+  function computeComplement(list, groupKey, skipGreedy, poolCap) {
+    var groups = {};
+    list.forEach(function(d) {
+      var c = groupKey || '全国';
+      (groups[c] = groups[c] || []).push(d);
+    });
+
+    Object.keys(groups).forEach(function(cityKey) {
+      var group = groups[cityKey];
+
+      // 先解析一次鸟种，贪心阶段反复用，避免每轮 split
+      group.forEach(function(d) {
+        d._sp = uniqSpecies(d);
+        d.coverRank = null;
+        d.coverGain = null;
+        d.relPos = 0;
+      });
+
+      var freq = {};
+      group.forEach(function(d, i) {
+        d._sp.forEach(function(k) { (freq[k] = freq[k] || []).push(i); });
+      });
+
+      group.forEach(function(d) {
+        var unique = [], score = 0;
+        d._sp.forEach(function(k) {
+          var f = (freq[k] || []).length || 1;
+          if (f === 1) unique.push(k);
+          score += 1.0 / f;
+        });
+        d.uniqueBirds = unique;
+        d.uniqueCount = unique.length;
+        d.novelty = Math.round(score * 100) / 100;
+      });
+
+      var remaining = {};
+      Object.keys(freq).forEach(function(k) { remaining[k] = 1; });
+      var pool = group.slice().sort(function(a, b) {
+        return (b.value[2] + b.value[3]) - (a.value[2] + a.value[3]);
+      });
+      if (poolCap && pool.length > poolCap) pool = pool.slice(0, poolCap);
+      var order = [];
+      // 贪心排满全部点（不再只排前 N），颜色按相对排位；非贪心模式只保留统计
+      for (var step = 0; !skipGreedy && step < pool.length; step++) {
+        var best = null, bestGain = 0;
+        for (var i = 0; i < pool.length; i++) {
+          var d = pool[i];
+          if (d.coverRank) continue;
+          var g = 0;
+          for (var j = 0; j < d._sp.length; j++) {
+            if (remaining[d._sp[j]]) g++;
+          }
+          if (g > bestGain) { bestGain = g; best = d; }
+        }
+        if (!best || bestGain <= 0) break;
+        best.coverRank = step + 1;
+        best.coverGain = bestGain;
+        best._sp.forEach(function(k) { delete remaining[k]; });
+        order.push(best);
+      }
+      // 互补价值为 0 的点按种数往后排
+      pool.forEach(function(d) { if (!d.coverRank) order.push(d); });
+
+      var n = order.length;
+      order.forEach(function(d, i) {
+        d.coverRank = i + 1;
+        d.coverGain = d.coverGain || 0;
+        d.relPos = n > 1 ? i / (n - 1) : 0;
+      });
+      group.forEach(function(d) { delete d._sp; });
+    });
+  }
+
+  // 颜色 = 当前范围内的相对排位（越靠前越红），全国/省/市各自独立
+  var RANK_COLORS = [
+    { max: 0.05, color: '#d50000', label: '前 5%' },
+    { max: 0.15, color: '#ff6d00', label: '前 15%' },
+    { max: 0.30, color: '#ffc400', label: '前 30%' },
+    { max: 0.50, color: '#64dd17', label: '前 50%' },
+    { max: 0.75, color: '#00b0ff', label: '前 75%' },
+    { max: 1.01, color: '#b0bec5', label: '后 25%' }
+  ];
+
+  function rankBucket(pos) {
+    for (var i = 0; i < RANK_COLORS.length; i++) {
+      if (pos < RANK_COLORS[i].max) return i;
+    }
+    return RANK_COLORS.length - 1;
+  }
+
+  function symbolSize(count) {
+    return Math.max(17, 12 + Math.sqrt(count) * 5.5);
+  }
+
+  // 合并点子点：比父点小一档，随当前窗口可见种数微调
+  function subSymbolSize(cnt) {
+    return Math.max(10, 8 + Math.sqrt(cnt) * 2.2);
+  }
+
+  function styleList(list) {
+    return list.map(function(d) {
+      var bi = rankBucket(d.relPos || 0);
+      var color = RANK_COLORS[bi].color;
+      var item = {};
+      for (var k in d) { item[k] = d[k]; }
+      item.rankBucket = bi;
+      item.groupColor = color;
+      item.groupLabel = d.province || '';
+      item.symbol = d.approx ? 'emptyCircle' : 'circle';
+      item.symbolSize = (d.src === 'ebird')
+        ? Math.max(9, 7 + Math.sqrt(d.value[2]) * 2.4)
+        : symbolSize(d.value[2]);
+      var top = d.coverRank && d.coverRank <= RANK_MARK_LIMIT;
+      item.itemStyle = {
+        color: color,
+        opacity: d.approx ? 0.85 : 1,
+        // eBird 不做描边区分（来源看推荐榜里的青色字），填充仍按排位
+        borderColor: d.approx ? color : '#ffffff',
+        borderWidth: d.approx ? 3 : 2,
+        shadowBlur: 9,
+        shadowColor: 'rgba(0,0,0,0.6)'
+      };
+      // 全国视图的省级聚合点：常显省名 + 种数，点击下钻
+      if (d.isAgg) {
+        item.symbolSize = Math.max(26, 14 + Math.sqrt(d.value[2]) * 2.2);
+        item.itemStyle.opacity = 1;
+        item.label = {
+          show: true,
+          formatter: ((d.coverRank && d.coverRank <= RANK_MARK_LIMIT)
+              ? '#' + d.coverRank + ' ' : '')
+            + shortProv(d.province) + '\n' + d.value[2] + '种',
+          position: 'right',
+          fontSize: 11,
+          fontWeight: 'bold',
+          color: '#111',
+          textBorderColor: 'rgba(255,255,255,0.95)',
+          textBorderWidth: 3,
+          lineHeight: 13
+        };
+        return item;
+      }
+      // 只给市内推荐的前 10 个点显示顺序号（1 = 新鸟最多）
+      item.label = {
+        show: !!top,
+        formatter: String(d.coverRank || ''),
+        position: 'inside',
+        fontSize: d.coverRank === 1 ? 12 : 10,
+        fontWeight: 'bold',
+        color: '#111',
+        textBorderColor: 'rgba(255,255,255,0.9)',
+        textBorderWidth: 2
+      };
+      return item;
+    });
+  }
+
+  var chart = null, amap = null;
+  try {
+    chart = echarts.init(document.getElementById('map'));
+    var option = {
+      tooltip: { show: false },
+      amap: {
+        center: [114.0579, 22.5431],
+        zoom: 10,
+        viewMode: '2D',
+        resizeEnable: true,
+        mapStyle: 'amap://styles/normal',
+        showLabel: showLabelPref,
+        renderOnMoving: true,
+        echartsLayerZIndex: 2019
+      },
+      series: [{
+        type: 'scatter',
+        coordinateSystem: 'amap',
+        data: [],
+        emphasis: { scale: 1.15 }
+      }, {
+        // 合并点的子点：蓝灰小点垫底（大小随当前窗口可见种数微调）；
+        // 悬浮/点击弹出名字+种数的轻量提示（不打开完整面板）
+        type: 'scatter',
+        coordinateSystem: 'amap',
+        data: [],
+        z: 1,
+        emphasis: { scale: 1.15 },
+        itemStyle: {
+          color: '#78909c',
+          opacity: 0.92,
+          borderColor: '#ffffff',
+          borderWidth: 1.5,
+          shadowBlur: 6,
+          shadowColor: 'rgba(0,0,0,0.35)'
+        }
+      }, {
+        // 合并点父点→子点连线：细淡线示意从属，不过分抢眼
+        type: 'lines',
+        coordinateSystem: 'amap',
+        z: 0,
+        silent: true,
+        clip: false,
+        data: [],
+        lineStyle: {
+          color: '#90a4ae',
+          width: 1,
+          opacity: 0.45,
+          curveness: 0
+        }
+      }]
+    };
+    chart.setOption(option);
+    var amapComp = chart.getModel().getComponent('amap');
+    if (!amapComp) {
+      throw new Error('高德地图组件未初始化（检查 Key / 域名白名单）');
+    }
+    amap = amapComp.getAMap();
+  } catch (e) {
+    // 本地预览/离线时高德底图可能不可用：保留列表、面板与筛选，地图留空
+    console.warn('地图不可用，仅显示列表与面板：', e);
+    chart = null;
+    amap = null;
+  }
+  if (!chart || !amap) {
+    chart = {
+      setOption: function() {}, on: function() {}, off: function() {},
+      getZr: function() { return { on: function() {} }; },
+      dispatchAction: function() {}, resize: function() {},
+      getModel: function() { return { getComponent: function() { return null; } }; }
+    };
+    amap = {
+      getZoom: function() { return 10; },
+      setZoom: function() {}, getCenter: function() { return { lng: 0, lat: 0 }; },
+      getSize: function() { return { width: 1, height: 1 }; },
+      getBounds: function() {
+        return {
+          getSouthWest: function() { return { lng: 0, lat: 0 }; },
+          getNorthEast: function() { return { lng: 0, lat: 0 }; },
+          contains: function() { return true; }
+        };
+      },
+      on: function() {}, off: function() {}, add: function() {},
+      remove: function() {}, setMapStyle: function() {}
+    };
+  }
+  var satellite = null, roadnet = null;
+
+  if (typeof AMap !== 'undefined' && AMap.TileLayer) {
+    try {
+      satellite = new AMap.TileLayer.Satellite();
+    } catch (e) { satellite = null; }
+    try {
+      if (AMap.TileLayer.RoadNet) {
+        roadnet = new AMap.TileLayer.RoadNet();
+      }
+    } catch (e) { roadnet = null; }
+  }
+
+  // ---- 当前状态 ----
+  var currentList = [];     // 区域过滤后的点位（记录中心 + eBird）
+  var scopeLabel = '市内';  // 当前推荐范围：全国/省内/市内
+  var currentDays = 7;
+  var currentStyled = [];
+
+  var selProv = document.getElementById('selProv');
+  var selCity = document.getElementById('selCity');
+  var btnBack = document.getElementById('btnBack');
+  var selBird = document.getElementById('selBird');
+  var birdDatalist = document.getElementById('birdDatalist');
+  var selDays = document.getElementById('selDays');
+  var pickInfo = document.getElementById('pickInfo');
+  var showAll = document.getElementById('showAll');
+  var showEbird = document.getElementById('showEbird');
+  var selEbirdMode = document.getElementById('selEbirdMode');
+  var selCommonLevel = document.getElementById('selCommonLevel');
+  var showRoadChk = document.getElementById('showRoadChk');
+  var showLabelChk = document.getElementById('showLabelChk');
+  var selMapType = document.getElementById('selMapType');
+  var btnRank = document.getElementById('btnRank');
+  var rankPanel = document.getElementById('rankPanel');
+  var rankList = document.getElementById('rankList');
+  var rankTitle = document.getElementById('rankTitle');
+  var rankBackProv = document.getElementById('rankBackProv');
+  var rankBackNation = document.getElementById('rankBackNation');
+  var selRankMode = document.getElementById('selRankMode');
+
+  try {
+    showAll.checked = localStorage.getItem('birdmap_show_all') !== '0';
+    showEbird.checked = localStorage.getItem('birdmap_ebird') !== '0';
+    var em = localStorage.getItem('birdmap_ebird_mode2');
+    // 旧清单模式（kev/ebird）迁移到第一个 eBird 用户
+    if ((em === 'kev' || em === 'ebird') && EBIRD_USERS.length) {
+      em = 'ebird:' + EBIRD_USERS[0];
+    }
+    if (em) selEbirdMode.value = em;
+    var cl = localStorage.getItem('birdmap_common_level2');
+    if (cl === '11') cl = '10';   // 旧默认 11% 改为 10%
+    if (cl && selCommonLevel.querySelector('option[value="' + cl + '"]')) {
+      selCommonLevel.value = cl;
+    }
+    showLabelChk.checked = showLabelPref;
+    showRoadChk.checked = localStorage.getItem('birdmap_show_road') === '1';
+    var mt = localStorage.getItem('birdmap_map_type2');
+    if (mt) selMapType.value = mt;
+    // 新版默认窗口（区域地图用数据窗口，例如近15天）；旧 key 不再沿用
+    selDays.value = String(DEFAULT_DAYS || 7);
+    var md = localStorage.getItem('birdmap_days3');
+    if (md && /^[0-9]+$/.test(md)) selDays.value = md;
+    var rm = localStorage.getItem('birdmap_rank_mode4');
+    if (rm && selRankMode.querySelector('option[value="' + rm + '"]')) {
+      selRankMode.value = rm;
+    }
+  } catch (e) {}
+  // 记忆上次推荐榜模式；没有记忆时用 HTML 默认的「层级显示」
+  selRankMode.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_rank_mode4', selRankMode.value); } catch (e) {}
+    applyFilter(true);
+  });
+  selCommonLevel.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_common_level2', selCommonLevel.value); } catch (e) {}
+    applyFilter(true);
+  });
+  selEbirdMode.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_ebird_mode2', selEbirdMode.value); } catch (e) {}
+    if (selEbirdMode.value === 'uncommon_local') {
+      ensureLocalRarity(function() { applyFilter(true); });
+    } else {
+      applyFilter(true);
+    }
+  });
+  showEbird.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_ebird', showEbird.checked ? '1' : '0'); } catch (e) {}
+    applyFilter(true);
+  });
+  showAll.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_show_all', showAll.checked ? '1' : '0'); } catch (e) {}
+    refreshSeries(amap.getZoom());
+  });
+
+  var layerState = { sat: false, road: false };
+  function setLayer(layer, on, key) {
+    if (!layer || layerState[key] === on) return;
+    try {
+      if (on) { amap.add(layer); } else { amap.remove(layer); }
+      layerState[key] = on;
+    } catch (e) {}
+  }
+
+  var MAP_STYLES = {
+    normal: 'amap://styles/normal',
+    dark: 'amap://styles/dark',
+    light: 'amap://styles/light',
+    grey: 'amap://styles/grey'
+  };
+
+  function applyMapType() {
+    var t = selMapType.value;
+    var sat = (t === 'satellite');
+    setLayer(satellite, sat, 'sat');
+    try { amap.setMapStyle(sat ? MAP_STYLES.normal : (MAP_STYLES[t] || MAP_STYLES.normal)); } catch (e) {}
+    applyLayerVisibility();
+  }
+
+  function applyLayerVisibility() {
+    setLayer(roadnet, !!showRoadChk.checked, 'road');
+  }
+
+  showLabelChk.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_show_label', showLabelChk.checked ? '1' : '0'); } catch (e) {}
+    // showLabel 只能在 new AMap.Map 时生效，刷新一次
+    location.reload();
+  });
+  showRoadChk.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_show_road', showRoadChk.checked ? '1' : '0'); } catch (e) {}
+    applyLayerVisibility();
+  });
+  selMapType.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_map_type2', selMapType.value); } catch (e) {}
+    applyMapType();
+  });
+  applyMapType();
+
+  // 自绘比例尺：按当前视野（bounds + 容器像素）计算，避免 AMap.Scale 数值偏差
+  var scaleLine = document.getElementById('scaleBarLine');
+  var scaleText = document.getElementById('scaleText');
+  function havMeters(lng1, lat1, lng2) {
+    var R = 6371000, p = Math.PI / 180;
+    var dLat = 0, dLng = (lng2 - lng1) * p;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+          + Math.cos(lat1 * p) * Math.cos(lat1 * p) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  function updateScale() {
+    try {
+      var size = amap.getSize();
+      var b = amap.getBounds();
+      var c = amap.getCenter();
+      if (!size || !size.width || !b || !b.northEast || !b.southWest) return;
+      var meters = havMeters(b.southWest.lng, c.lat, b.northEast.lng);
+      var mpp = meters / size.width;
+      if (!isFinite(mpp) || mpp <= 0) return;
+      var raw = mpp * 100;
+      var pow = Math.pow(10, Math.floor(Math.log10(raw)));
+      var norm = raw / pow;
+      var nice = norm >= 5 ? 5 : (norm >= 2 ? 2 : 1);
+      var dist = nice * pow;
+      var px = dist / mpp;
+      scaleLine.style.width = Math.round(px) + 'px';
+      scaleText.textContent = dist >= 1000 ? (dist / 1000) + ' km' : Math.round(dist) + ' m';
+    } catch (e) {}
+  }
+  amap.on('zoomend', updateScale);
+  amap.on('moveend', updateScale);
+  updateScale();
+
+  // 按容器像素把经纬度范围铺满可见区域：电脑和手机看到同样范围
+  function mercY(lat) {
+    return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+  }
+  var CHINA = { minLng: 73, maxLng: 135, minLat: 18, maxLat: 54 };
+  function fitChinaZoom(pad) {
+    return zoomForBox(CHINA.maxLng - CHINA.minLng, CHINA.minLat, CHINA.maxLat, pad);
+  }
+  function zoomForBox(lngSpan, minLat, maxLat, pad) {
+    var el = document.getElementById('map');
+    var w = (el && el.clientWidth) || window.innerWidth || 1024;
+    var h = (el && el.clientHeight) || window.innerHeight || 768;
+    var p = pad || 0.9;
+    var zLng = Math.log(360 * w * p / (256 * Math.max(0.01, lngSpan))) / Math.LN2;
+    var ySpan = Math.max(0.0005, mercY(maxLat) - mercY(minLat));
+    var zLat = Math.log(h * p * 2 * Math.PI / (256 * ySpan)) / Math.LN2;
+    return Math.round(Math.max(2, Math.min(18, Math.min(zLng, zLat))) * 100) / 100;
+  }
+
+  // 按视野经度跨度决定显示阈值（与屏幕/缩放级别解耦）
+  //   全国(>30°)：>=10；省(8~30°)：>=1；市(2~8°)：>=2；区/街道(<2°)：全部
+  function viewLngSpan() {
+    try {
+      var b = amap.getBounds();
+      if (!b || !b.northEast || !b.southWest) return 999;
+      return Math.abs(b.northEast.lng - b.southWest.lng);
+    } catch (e) { return 999; }
+  }
+  function zoomThreshold(spanOverride) {
+    if (showAll && showAll.checked) return 0;
+    var span = (typeof spanOverride === 'number') ? spanOverride : viewLngSpan();
+    if (span > 30) return 10;
+    if (span > 8) return 1;
+    if (span > 2) return 2;
+    return 0;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // 推荐榜内的返回按钮：市内可回省或直接回全国，省内回全国
+  function updateRankBack() {
+    var prov = selProv.value, city = selCity.value;
+    if (city && prov) {
+      rankBackProv.style.display = '';
+      rankBackProv.textContent = '↑ ' + shortProv(prov);
+      rankBackProv.title = '返回 ' + prov + '（省内点位）';
+    } else {
+      rankBackProv.style.display = 'none';
+    }
+    if (prov) {
+      rankBackNation.style.display = '';
+      rankBackNation.textContent = '↑ 全国';
+      rankBackNation.title = '返回全国（按省聚合）';
+    } else {
+      rankBackNation.style.display = 'none';
+    }
+  }
+
+  // 推荐列表里的点位名：去掉开头的省份（列表范围内省份是冗余信息）
+  function spotLabel(d) {
+    var n = d.name || '';
+    var p = d.province || '';
+    if (p && n.indexOf(p) === 0) {
+      n = n.slice(p.length).replace(/^\s+/, '');
+    }
+    // 省下面再剥一层城市/自治州前缀（「西双版纳傣族自治州 野象谷…」→「野象谷…」）
+    var c = d.city || '';
+    if (c && n.indexOf(c) === 0) {
+      n = n.slice(c.length).replace(/^\s+/, '');
+    }
+    return n || d.name || '';
+  }
+
+  function renderRankPanel() {
+    var isNation = rankItems.length > 0 && !!rankItems[0].isAgg;
+    var isCount = selRankMode.value === 'count';
+    var isGreedy = selRankMode.value === 'greedy';
+    updateRankBack();
+    rankTitle.textContent = isNation
+      ? '各省最佳鸟点排行（点击下钻）'
+      : scopeLabel + (isCount ? '鸟种数排名（前 50）'
+        : (isGreedy ? '补点顺序（贪心）' : '鸟点排行（鸟种数）'));
+    var limit = isCount ? COUNT_LIMIT : RANK_LIMIT;
+    var ranked = rankItems.filter(function(d) {
+      return d.coverRank && (isNation || d.coverRank <= limit);
+    }).sort(function(a, b) { return a.coverRank - b.coverRank; });
+    if (!ranked.length) {
+      rankList.innerHTML = '<div style="color:#999;padding:4px 2px;">当前区域暂无推荐</div>';
+      return;
+    }
+    var html = '';
+    ranked.forEach(function(d) {
+      var label = d.isAgg ? shortProv(d.name) : spotLabel(d);
+      html += '<div class="item" data-name="' + esc(d.name) + '"'
+              + (d.isAgg ? ' data-agg="1"' : '') + '>' +
+              '<span class="no">#' + d.coverRank + '</span>' +
+              '<span class="nm" title="' + esc(label) + '"'
+              + (d.src === 'ebird' ? ' style="color:#00897b"' : '') + '>'
+              + esc(label) + '</span>' +
+              '<span class="gain">' + (d.isAgg
+                  ? '最高' + d.maxPt + '种 · 全省' + d.value[2] + '种 · ' + d.pointCount + '点'
+                  : (d.value[2] + (isListModeNow() ? 0 : d.value[3])) + '种'
+                    + (isListModeNow() && d.value[3] ? ' · 关注' + d.value[3] : '')
+                    + (selRankMode.value === 'greedy' ? ' / +' + d.coverGain : ''))
+              + '</span></div>';
+    });
+    rankList.innerHTML = html;
+  }
+
+  function refreshSeries(zoom, spanOverride) {
+    if (zoom === undefined || zoom === null) zoom = amap.getZoom();
+    var th = zoomThreshold(spanOverride);
+    var list = currentStyled.filter(function(d) { return d.value[2] >= th; });
+    while (!list.length && th > 0) {
+      th -= 1;
+      list = currentStyled.filter(function(d) { return d.value[2] >= th; });
+    }
+    // 全国视图整体缩小；省/市视图保持固定大小（省级聚合点不缩）
+    var hasAgg = currentStyled.length > 0 && currentStyled[0].isAgg;
+    var sizeScale = (zoom < 6 && !hasAgg) ? 0.55 : 1;
+    if (sizeScale !== 1) {
+      list = list.map(function(d) {
+        var item = {};
+        for (var k in d) { item[k] = d[k]; }
+        item.symbolSize = d.symbolSize * sizeScale;
+        return item;
+      });
+    }
+    // 子点：跟随主点过滤结果，只画当前窗口内还有可见鸟种的子点；
+    // 同步生成父点→子点连线（细淡线，可见性与子点同口径）
+    var subData = [], lineData = [];
+    var subCutoff = cutoffForDays(currentDays);
+    list.forEach(function(d) {
+      (d.subspots || []).forEach(function(s) {
+        var sv = windowView(s, subCutoff);
+        if (!sv || !(sv.value[2] + sv.value[3])) return;
+        var cnt = sv.value[2] + sv.value[3];
+        subData.push({
+          name: s.point || s.name || '',
+          value: s.value,
+          province: s.province || '',
+          city: s.city || '',
+          isSub: 1,
+          cnt: cnt,
+          symbolSize: subSymbolSize(cnt)
+        });
+        lineData.push({
+          coords: [[d.value[0], d.value[1]], [s.value[0], s.value[1]]]
+        });
+      });
+    });
+    chart.setOption({
+      series: [{ data: list }, { data: subData }, { data: lineData }]
+    });
+    var count = (list.length === currentList.length)
+      ? (list.length + ' 点')
+      : (list.length + ' / ' + currentList.length + ' 点');
+    var ebirdN = list.filter(function(d) { return d.src === 'ebird'; }).length;
+    var modeTxt = {uncommon: '排除常见(全国) ' + selCommonLevel.value + '%',
+                   uncommon_local: '排除常见(深圳) ' + selCommonLevel.value + '%',
+                   rare: '仅罕见', all: '全部'}[selEbirdMode.value]
+                  || listLabel(selEbirdMode.value);
+    var scopeTxt = selCity.value || selProv.value
+      || (hasAgg ? '全国（按省聚合）' : '全国');
+    pickInfo.textContent = scopeTxt + ' · 近' + currentDays + '天 · ' + modeTxt
+      + ' · ' + count + (ebirdN ? '（eBird ' + ebirdN + '）' : '')
+      + (selEbirdMode.value === 'rare' && !list.length
+          ? ' · 无罕见记录，可试「排除常见」' : '');
+  }
+
+  function populateBirds(region) {
+    var counts = {};
+    region.forEach(function(d) {
+      uniqSpecies(d).forEach(function(k) { counts[k] = (counts[k] || 0) + 1; });
+    });
+    var names = Object.keys(counts).sort(function(a, b) {
+      return counts[b] - counts[a] || a.localeCompare(b);
+    });
+    // datalist 只做输入联想；地图筛选在 applyFilter 里按输入内容匹配
+    // 首项固定「全部鸟种」，选中即清除鸟种筛选
+    birdDatalist.innerHTML = '<option value="全部鸟种">全部鸟种（不筛选）</option>'
+      + names.map(function(n) {
+          return '<option value="' + esc(n) + '">' + esc(n) + '（' + counts[n] + '）</option>';
+        }).join('');
+    // 输入的字已经不是本区域鸟种时清空，避免换了省市后还筛着旧鸟种
+    var cur = (selBird.value || '').trim();
+    if (cur && cur !== '全部鸟种' && !counts[cur]) {
+      var hit = names.some(function(n) { return n.indexOf(cur) > -1; });
+      if (!hit) selBird.value = '';
+    }
+  }
+
+  // 返回上一级：市内 → 省内 → 全国
+  function updateBackBtn(prov, city) {
+    if (!btnBack) return;
+    if (city) {
+      btnBack.style.display = '';
+      btnBack.textContent = '← ' + (prov ? shortProv(prov) : '全国');
+      btnBack.title = '返回' + (prov ? ' ' + prov + '（省内）' : '全国');
+    } else if (prov) {
+      btnBack.style.display = '';
+      btnBack.textContent = '← 全国';
+      btnBack.title = '返回全国（按省聚合）';
+    } else {
+      btnBack.style.display = 'none';
+    }
+  }
+
+  function goNationwide() {
+    selProv.value = '';
+    selCity.value = '';
+    try {
+      localStorage.setItem('birdmap_prov', '');
+      localStorage.setItem('birdmap_city', '');
+    } catch (e) {}
+    ensureProvinces(Object.keys(CH), function() {
+      populateCities();
+      applyFilter(false);
+    });
+  }
+
+  function applyFilter(keepView) {
+    if (needsLocalRarity() && !window.LOCAL_RARITY) {
+      // 本地少见度是异步加载的；模式记忆可能落在清单模式，启动时也要补加载
+      ensureLocalRarity(function() { applyFilter(true); });
+    }
+    var prov = selProv.value, city = selCity.value;
+    scopeLabel = city ? '市内' : (prov ? '省内' : '全国');
+    updateBackBtn(prov, city);
+    var scopeKey = city || prov || '全国';
+    var days = parseInt(selDays.value, 10) || 7;
+    currentDays = days;
+    var cutoff = cutoffForDays(days);
+    var region = [];
+    var provSp = {}, citySp = {}, allSp = {};
+    var provBest = {}, cityBest = {};
+    renderedAll.forEach(function(d) {
+      if (d.src === 'ebird' && !showEbird.checked) return;
+      var v = windowView(d, cutoff);
+      if (!v) return;
+      // 括号里的数字按「当前筛选下该省/市出现过的鸟种数」去重统计；
+      // 下拉排序用「该省/市内单个点位的鸟种数」最大值（单点高产者优先），
+      // 与该省总种数、点位总数都无关
+      var names = uniqSpecies(v);
+      names.forEach(function(k) { allSp[k] = 1; });
+      if (d.province) {
+        var ps = provSp[d.province] || (provSp[d.province] = {});
+        names.forEach(function(k) { ps[k] = 1; });
+        if (names.length > (provBest[d.province] || 0)) {
+          provBest[d.province] = names.length;
+        }
+      }
+      if (d.city && (!prov || d.province === prov)) {
+        var cs = citySp[d.city] || (citySp[d.city] = {});
+        names.forEach(function(k) { cs[k] = 1; });
+        if (names.length > (cityBest[d.city] || 0)) {
+          cityBest[d.city] = names.length;
+        }
+      }
+      if (prov && d.province !== prov) return;
+      if (city && d.city !== city) return;
+      region.push(v);
+    });
+    buildProvOptions(provSp, setSize(allSp), provBest);
+    populateCities(citySp, prov ? setSize(provSp[prov]) : 0, cityBest);
+    populateBirds(region);
+    var bird = (selBird.value || '').trim();
+    if (bird === '全部鸟种') bird = '';
+    // 输入的鸟种名支持部分匹配（如「柳莺」筛出所有柳莺）
+    var pointList = bird
+      ? region.filter(function(d) {
+          return uniqSpecies(d).some(function(n) { return n.indexOf(bird) > -1; });
+        })
+      : region;
+    // 层级显示时全国视图按省聚合成一个点（约 34 个），点击下钻；
+    // 「所有鸟点」「贪心排序」不聚合，直接在全国范围排点位
+    var nationwide = !prov && !city;
+    // 全国地图始终按省聚合（约 35 个气泡），避免 3000+ 点位渲染卡顿；
+    // 推荐列表仍按各自模式排具体点位
+    var mapList = nationwide ? aggregateByProvince(pointList) : pointList;
+    var panelItems = (nationwide && selRankMode.value === 'level') ? mapList : pointList;
+    var isGreedyMode = selRankMode.value === 'greedy';
+    computeComplement(panelItems, scopeKey, !isGreedyMode,
+                      (nationwide && isGreedyMode) ? 400 : 0);
+    if (!isGreedyMode) {
+      // 按当前筛选下「单点鸟种数」排序：普通点位看自身种数，
+      // 省级聚合行看该省单点最好成绩（与省市下拉排序口径一致）
+      var listModeRank = isListModeNow();
+      var rankKey = function(d) {
+        if (d.isAgg) return d.maxPt || 0;
+        return listModeRank ? d.value[2] : (d.value[2] + d.value[3]);
+      };
+      var byCount = panelItems.slice().sort(function(a, b) {
+        return (rankKey(b) - rankKey(a)) || (b.value[2] - a.value[2])
+          || (b.value[3] - a.value[3]);
+      });
+      if (nationwide && selRankMode.value === 'count') {
+        byCount = byCount.slice(0, COUNT_LIMIT);
+      }
+      var nn = byCount.length;
+      byCount.forEach(function(d, i) {
+        d.coverRank = i + 1;
+        d.coverGain = rankKey(d);
+        d.relPos = nn > 1 ? i / (nn - 1) : 0;
+      });
+      panelItems = byCount;
+    } else if (nationwide) {
+      var capped = panelItems.filter(function(d) { return d.coverRank; })
+        .sort(function(a, b) { return a.coverRank - b.coverRank; })
+        .slice(0, RANK_LIMIT);
+      var cn = capped.length;
+      capped.forEach(function(d, i) {
+        d.coverRank = i + 1;
+        d.relPos = cn > 1 ? i / (cn - 1) : 0;
+      });
+      panelItems = capped;
+    }
+    // 全国聚合气泡的着色/序号按各省鸟种数排（层级显示已由面板排序覆盖）
+    if (nationwide && selRankMode.value !== 'level') {
+      var mp = mapList.slice().sort(function(a, b) {
+        return b.value[2] - a.value[2];
+      });
+      var mn = mp.length;
+      mp.forEach(function(d, i) {
+        d.coverRank = i + 1;
+        d.relPos = mn > 1 ? i / (mn - 1) : 0;
+      });
+    }
+    currentList = mapList;
+    rankItems = panelItems;
+    currentStyled = styleList(mapList);
+    renderRankPanel();
+
+    var opt = { series: [{ data: currentStyled }] };
+    var targetZoom = amap.getZoom();
+    if (!keepView) {
+      var center = [114.0579, 22.5431];
+      var zoom = fitChinaZoom(0.9);
+      if (currentList.length) {
+        var lngs = currentList.map(function(d) { return d.value[0]; });
+        var lats = currentList.map(function(d) { return d.value[1]; });
+        var minLng = Math.min.apply(null, lngs), maxLng = Math.max.apply(null, lngs);
+        var minLat = Math.min.apply(null, lats), maxLat = Math.max.apply(null, lats);
+        center = [(minLng + maxLng) / 2, (minLat + maxLat) / 2];
+        zoom = zoomForBox(Math.max(0.01, maxLng - minLng), minLat, maxLat, 0.9);
+      }
+      opt.amap = { center: center, zoom: zoom };
+      targetZoom = zoom;
+    }
+    chart.setOption(opt);
+    // 首屏 bounds 可能还没更新，直接用目标范围算阈值
+    var viewSpan = null;
+    if (!keepView) {
+      viewSpan = 999;
+      if (currentList.length) {
+        var lngs2 = currentList.map(function(d) { return d.value[0]; });
+        viewSpan = Math.max(0.01,
+          Math.max.apply(null, lngs2) - Math.min.apply(null, lngs2));
+      }
+    }
+    refreshSeries(targetZoom, viewSpan);
+  }
+
+  // 从全国省级聚合下钻到某个省
+  function drillToProvince(prov) {
+    if (!prov || !hasOption(selProv, prov)) return;
+    selProv.value = prov;
+    selCity.value = '';
+    try {
+      localStorage.setItem('birdmap_prov', prov);
+      localStorage.setItem('birdmap_city', '');
+    } catch (e) {}
+    ensureProvinces([prov], function() {
+      populateCities();
+      applyFilter(false);
+    });
+  }
+
+  var CH = window.__MAP_INDEX__ || {};
+  if (!Object.keys(CH).length) {
+    // 内联模式（单页 alert）：索引不存在，就用已加载数据现算
+    CH = {};
+    rendered.forEach(function(d) {
+      var p = d.province || '';
+      if (!p) return;
+      if (!CH[p]) CH[p] = {n: 0, c: {}};
+      CH[p].n++;
+      if (d.city) CH[p].c[d.city] = (CH[p].c[d.city] || 0) + 1;
+    });
+  }
+
+  function hasOption(sel, v) {
+    for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === v) return true;
+    return false;
+  }
+
+  function setSize(o) { return o ? Object.keys(o).length : 0; }
+
+  // 省/市下拉的括号数字 = 鸟种数（去重）；
+  // 排序按该省/市内单个点位的最大鸟种数（单点高产优先）
+  // 数字来源：已加载的省用实时统计（跟随当前筛选），未加载的省用构建时
+  // 预计算的 MD.stat（按排除类型分桶），点选该省后再切换为实时数字
+  // 未加载省份的静态数字：meta.js 的 stat 按「近 N 天」窗口分桶
+  // （stat = {天数: {total, prov, city, modes}}），按当前天数直接取，
+  // 再按排除类型取 modes 桶；已加载的省用实时统计覆盖。
+  // statOff 是「取消勾选 eBird」时的稀疏差值，减掉后与实时一致。
+  function minusStatDelta(base, del) {
+    if (!del) return base;
+    var out = {total: Math.max(0, (base.total || 0) - (del.total || 0)),
+               prov: {}, city: {}};
+    var p, v, dd;
+    for (p in (base.prov || {})) {
+      v = base.prov[p];
+      dd = (del.prov || {})[p];
+      out.prov[p] = dd ? [Math.max(0, v[0] - dd[0]), Math.max(0, v[1] - dd[1])] : v;
+    }
+    for (p in (base.city || {})) {
+      out.city[p] = {};
+      for (var c in base.city[p]) {
+        v = base.city[p][c];
+        dd = ((del.city || {})[p] || {})[c];
+        out.city[p][c] = dd ? [Math.max(0, v[0] - dd[0]), Math.max(0, v[1] - dd[1])] : v;
+      }
+    }
+    return out;
+  }
+  function statBucket() {
+    var all = (MD && MD.stat) || {};
+    var st = all;
+    var dv = '7';
+    if (all && all.total === undefined) {
+      dv = (typeof selDays !== 'undefined' && selDays)
+          ? String(selDays.value || '7') : '7';
+      st = all[dv] || all['7'] || {};
+    }
+    var key = (typeof selEbirdMode !== 'undefined' && selEbirdMode)
+        ? selEbirdMode.value : 'all';
+    if (key === 'uncommon' || key === 'uncommon_local') {
+      key += '|' + ((selCommonLevel && selCommonLevel.value) || '10');
+    }
+    var base = (st.modes && st.modes[key]) || st;
+    if (typeof showEbird !== 'undefined' && showEbird && !showEbird.checked) {
+      var offAll = (MD && MD.statOff) || {};
+      var off = (offAll && offAll.total === undefined) ? (offAll[dv] || {}) : offAll;
+      var del = (off.modes && off.modes[key]) || off;
+      base = minusStatDelta(base, del);
+    }
+    return base;
+  }
+  function buildProvOptions(counts, total, ptMax) {
+    var cur = selProv.value;
+    selProv.innerHTML = '';
+    var SB = statBucket();
+    var PST = SB.prov || {};
+    var loadedMap = window.__provLoaded || {};
+    var chunked = !!Object.keys(CH).length;
+    function isLive(p) { return !chunked || !!loadedMap[p]; }
+    function spN(p) {
+      if (isLive(p)) return counts ? setSize(counts[p]) : 0;
+      return PST[p] ? PST[p][0] : 0;
+    }
+    function pmN(p) {
+      if (ptMax && ptMax[p] !== undefined) return ptMax[p];
+      return PST[p] ? PST[p][1] : 0;
+    }
+    var allLoaded = !chunked;
+    if (chunked) {
+      for (var _p in CH) { if (!loadedMap[_p]) { allLoaded = false; break; } }
+    }
+    var t = (counts && allLoaded) ? (total || 0)
+          : (SB.total || total || 0);
+    var all = document.createElement('option');
+    all.value = ''; all.textContent = '全国' + (t ? '（' + t + '种）' : '');
+    selProv.appendChild(all);
+    Object.keys(CH).sort(function(a, b) {
+      var pa = PROV_PRIORITY.indexOf(a), pb = PROV_PRIORITY.indexOf(b);
+      if ((pa >= 0 || pb >= 0) && pa !== pb) {
+        return (pa >= 0 ? pa : 999) - (pb >= 0 ? pb : 999);
+      }
+      var na = pmN(a), nb = pmN(b);
+      if (na !== nb) return nb - na;
+      return (spN(b) - spN(a)) || a.localeCompare(b, 'zh');
+    }).forEach(function(p) {
+      var o = document.createElement('option');
+      o.value = p;
+      var n = spN(p);
+      o.textContent = p + (n ? '（' + n + '种）' : '');
+      selProv.appendChild(o);
+    });
+    if (cur && hasOption(selProv, cur)) selProv.value = cur;
+  }
+
+  function populateCities(counts, provTotal, ptMax) {
+    var prov = selProv.value, cur = selCity.value;
+    selCity.innerHTML = '';
+    var SB = statBucket();
+    var provStat = (prov && SB.city && SB.city[prov]) || {};
+    var cities = {};
+    rendered.forEach(function(d) {
+      if (prov && d.province !== prov) return;
+      if (d.city) cities[d.city] = 1;
+    });
+    // 该省数据没加载出来（分片失败）时，用预计算的静态城市列表兜底
+    var loadedMap = window.__provLoaded || {};
+    if (prov && !loadedMap[prov]) {
+      for (var cn in provStat) cities[cn] = 1;
+    }
+    if (!provTotal && prov && SB.prov && SB.prov[prov]) {
+      provTotal = SB.prov[prov][0];
+    }
+    var all = document.createElement('option');
+    all.value = '';
+    all.textContent = '全部城市' + (provTotal ? '（' + provTotal + '种）' : '');
+    selCity.appendChild(all);
+    function cSp(name) {
+      if (counts && counts[name]) return setSize(counts[name]);
+      return provStat[name] ? provStat[name][0] : 0;
+    }
+    function cPm(name) {
+      if (ptMax && ptMax[name] !== undefined) return ptMax[name];
+      return provStat[name] ? provStat[name][1] : 0;
+    }
+    Object.keys(cities).sort(function(a, b) {
+      var pa = CITY_PRIORITY.indexOf(a), pb = CITY_PRIORITY.indexOf(b);
+      if ((pa >= 0 || pb >= 0) && pa !== pb) {
+        return (pa >= 0 ? pa : 999) - (pb >= 0 ? pb : 999);
+      }
+      var na = cPm(a), nb = cPm(b);
+      if (na !== nb) return nb - na;
+      return (cSp(b) - cSp(a)) || a.localeCompare(b, 'zh');
+    }).forEach(function(name) {
+      var o = document.createElement('option');
+      o.value = name;
+      var n = cSp(name);
+      o.textContent = name + (n ? '（' + n + '种）' : '');
+      selCity.appendChild(o);
+    });
+    if (cur && hasOption(selCity, cur)) selCity.value = cur;
+  }
+
+  function loadingShow(msg) {
+    var boot = document.getElementById('boot');
+    var tip = document.getElementById('btip');
+    if (boot) boot.style.display = '';
+    if (tip) tip.textContent = msg;
+  }
+
+  function loadingHide() {
+    var boot = document.getElementById('boot');
+    if (boot) boot.style.display = 'none';
+  }
+
+  function ensureProvinces(list, cb, quiet) {
+    var loaded = window.__provLoaded || {};
+    var pending = [];
+    for (var i = 0; i < list.length; i++) if (!loaded[list[i]]) pending.push(list[i]);
+    if (!pending.length || typeof window.__loadProv !== 'function') { cb(); return; }
+    window.__suspendRefresh = true;
+    var j = 0;
+    (function next() {
+      if (j >= pending.length) {
+        window.__suspendRefresh = false;
+        window.__onChunkLoaded();
+        if (!quiet) loadingHide();
+        cb();
+        return;
+      }
+      var prov = pending[j++];
+      if (!quiet) loadingShow('正在加载数据… ' + j + '/' + pending.length);
+      window.__loadProv(prov, next);
+    })();
+  }
+
+  buildProvOptions();
+
+  // 恢复上次选择的省/市（没有则用默认城市）
+  // 注意：曾经选过「全国」时存的是空串，要按「有记录」处理，否则会被当成没选过
+  var savedProv = '', savedCity = '', hasSaved = false;
+  try {
+    savedProv = localStorage.getItem('birdmap_prov');
+    savedCity = localStorage.getItem('birdmap_city') || '';
+    hasSaved = savedProv !== null;
+    savedProv = savedProv || '';
+  } catch (e) {}
+  var initProv = '', initCity = '';
+  if (hasSaved && (!savedProv || hasOption(selProv, savedProv))) {
+    initProv = savedProv;
+    initCity = savedCity;
+  } else {
+    initProv = window.__BOOT_PROV__ || DEFAULT_PROV || '';
+    initCity = DEFAULT_CITY || '';
+  }
+  if (initProv) selProv.value = initProv;
+
+  selProv.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_prov', selProv.value); } catch (e) {}
+    // 换省份时清掉城市：否则从「广东/深圳」切到「全国」会保留深圳，地图仍停在深圳
+    selCity.value = '';
+    try { localStorage.setItem('birdmap_city', ''); } catch (e) {}
+    var prov = selProv.value;
+    ensureProvinces(prov ? [prov] : Object.keys(CH), function() {
+      populateCities();
+      applyFilter(false);
+    });
+  });
+  selCity.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_city', selCity.value); } catch (e) {}
+    applyFilter(false);
+  });
+  btnBack.addEventListener('click', function() {
+    if (selCity.value) {
+      selCity.value = '';
+      try { localStorage.setItem('birdmap_city', ''); } catch (e) {}
+      applyFilter(false);
+      return;
+    }
+    if (selProv.value) goNationwide();
+  });
+  selBird.addEventListener('change', function() { applyFilter(true); });
+  selBird.addEventListener('keydown', function(ev) {
+    if (ev.key === 'Enter') { ev.preventDefault(); applyFilter(true); }
+    else if (ev.key === 'Escape') { selBird.value = ''; applyFilter(true); }
+  });
+  selDays.addEventListener('change', function() {
+    try { localStorage.setItem('birdmap_days3', selDays.value); } catch (e) {}
+    applyFilter(true);
+  });
+
+  ensureProvinces(selProv.value ? [selProv.value] : Object.keys(CH), function() {
+    populateCities();
+    if (initCity && hasOption(selCity, initCity)) selCity.value = initCity;
+    applyFilter(false);
+  });
+
+  if (needsLocalRarity()) {
+    ensureLocalRarity(function() { applyFilter(true); });
+  }
+
+  var defaultHit = null;
+  if (DEFAULT_CITY) {
+    rendered.forEach(function(d) { if (d.city === DEFAULT_CITY) defaultHit = d; });
+  }
+  if (hasSaved && (!savedProv || hasOption(selProv, savedProv))) {
+    // 已恢复上次筛选
+  } else if (defaultHit) {
+    if (defaultHit.province) {
+      selProv.value = defaultHit.province;
+      populateCities();
+    } else if (DEFAULT_PROV) {
+      selProv.value = DEFAULT_PROV;
+      populateCities();
+    }
+    selCity.value = DEFAULT_CITY;
+    applyFilter(false);
+  } else {
+    applyFilter(true);
+  }
+
+  // 其余省份不再后台全量预载：下拉数字用构建时预计算的 MD.stat，
+  // 用户点选省份时才按需拉取该省数据（见 selProv change / goNationwide）
+
+  amap.on('zoomend', function() { refreshSeries(amap.getZoom()); });
+
+  // ---- 面板 ----
+  var panel = document.getElementById('birdPanel');
+  var panelTitle = document.getElementById('panelTitle');
+  var panelMeta = document.getElementById('panelMeta');
+  var panelBirds = document.getElementById('panelBirds');
+  var panelCityChart = document.getElementById('panelCityChart');
+  var CITY_MONTHS = MD.months || {"years":4.0,"data":{}};
+
+  function fmtCount(n) {
+    try { return Number(n).toLocaleString('zh-CN'); } catch (e) { return String(n); }
+  }
+
+  // 点位所属城市的近 N 年记录中心月份分布
+  function renderCityMonths(d) {
+    if (!panelCityChart) return;
+    var key = (d.province || '') + '|' + (d.city || '');
+    var info = CITY_MONTHS && CITY_MONTHS.data ? CITY_MONTHS.data[key] : null;
+    // 省份缺失时按城市名兜底匹配（城市名在数据里基本唯一）
+    if ((!info || !info.length) && d.city && CITY_MONTHS && CITY_MONTHS.data) {
+      var suffix = '|' + d.city;
+      var keys = Object.keys(CITY_MONTHS.data);
+      for (var ki = 0; ki < keys.length; ki++) {
+        if (keys[ki].slice(-suffix.length) === suffix) {
+          info = CITY_MONTHS.data[keys[ki]];
+          break;
+        }
+      }
+    }
+    if (!info || !info.length) {
+      panelCityChart.style.display = 'none';
+      panelCityChart.innerHTML = '';
+      return;
+    }
+    var vals = info, max = 0, total = 0, hot = 0;
+    vals.forEach(function (v, i) {
+      if (v > max) { max = v; hot = i; }
+      total += v;
+    });
+    if (!total) {
+      panelCityChart.style.display = 'none';
+      panelCityChart.innerHTML = '';
+      return;
+    }
+    var html = '<div class="ch"><span>该市月份分布（记录中心 · 近 '
+      + (CITY_MONTHS.years || 4) + ' 年）</span><span>共 <b>' + fmtCount(total)
+      + '</b> 条</span></div><div class="bars">';
+    vals.forEach(function (v, i) {
+      var h = max ? Math.max(3, Math.round(v / max * 100)) : 3;
+      html += '<div class="bar' + (i === hot ? ' hot' : '') + '" title="'
+        + (i + 1) + '月：' + fmtCount(v) + ' 条">'
+        + '<i style="height:' + h + '%"></i></div>';
+    });
+    html += '</div><div class="ax">';
+    for (var i = 1; i <= 12; i++) html += '<span>' + i + '</span>';
+    html += '</div>';
+    panelCityChart.innerHTML = html;
+    panelCityChart.style.display = 'block';
+  }
+
+  // 面板里按全国稀有度排序（高=更罕见，放前面；无数据放最后）
+  function birdRarity(d, name) {
+    var bi = (d.birdInfo || {})[name] || {};
+    var v = (d.src === 'ebird') ? bi.rarity
+      : (RARITY[name] !== undefined ? RARITY[name] : bi.rarity);
+    return (typeof v === 'number' && isFinite(v)) ? v : -1;
+  }
+
+  // 合并地点列表（面板第二行，默认折叠）：只列当前天数窗口内有记录的原始地名；
+  // 每个地名可再展开，显示该地名对应的鸟种（同样按天数窗口过滤）
+  function mergedPlacesHtml(d) {
+    var list = d.mergedNames || [];
+    if (!list.length) return '';
+    var cutoff = cutoffForDays(parseInt(selDays.value, 10) || 7);
+    var items = list.filter(function(m) {
+      return m && m.name && (!m.date || m.date >= cutoff);
+    });
+    if (!items.length) return '';
+    // 清单模式下星号鸟排前面：清单外新鸟（⭐）> 关注鸟（★）> 其他
+    var isList = isListModeNow();
+    var mode = selEbirdMode.value;
+    function starRank(name) {
+      if (!isList) return 2;
+      var isNew = !inList(LIST_SETS[mode] || LIFE_MINE, name);
+      var isWatch = !isNew && inList(WATCH_MINE, name);
+      return isNew ? 0 : (isWatch ? 1 : 2);
+    }
+    var html = '<div class="merge-place"><div class="merge-head">'
+      + '<span class="arw">▸</span>合并地点（' + items.length + '）</div>'
+      + '<div class="merge-body">';
+    items.forEach(function(m) {
+      var birds = (m.birds || []).filter(function(b) {
+        var v = (m.birdDates || {})[b];
+        return !v || v >= cutoff;
+      });
+      birds.sort(function(a, b) {
+        var sa = starRank(a), sb = starRank(b);
+        if (sa !== sb) return sa - sb;
+        var ra = birdRarity(d, a), rb = birdRarity(d, b);
+        if (rb !== ra) return rb - ra;
+        return a.localeCompare(b, 'zh');
+      });
+      // 每个地点的鸟种默认折叠（不带 open），点击地名才展开
+      html += '<div class="merge-place merge-item"><div class="merge-head">'
+        + '<span class="arw">▸</span>' + esc(m.name)
+        + (m.date ? '<span class="md">（' + m.date.slice(5) + '）</span>' : '')
+        + (birds.length ? '<span class="md">' + birds.length + ' 种</span>' : '')
+        + '</div><div class="merge-body">';
+      birds.forEach(function(b) {
+        var v = (m.birdDates || {})[b];
+        var r = starRank(b);
+        html += '<span class="merge-bird' + (r === 1 ? ' watch' : '') + '" title="'
+          + (v ? '记录于 ' + v : '记录日期不详') + '">'
+          + (r === 0 ? '⭐ ' : '') + esc(b)
+          + (v ? '<span class="md">' + v.slice(5) + '</span>' : '')
+          + '</span>';
+      });
+      html += '</div></div>';
+    });
+    html += '</div></div>';
+    return html;
+  }
+
+  function showPanel(d) {
+    var isEbird = d.src === 'ebird';
+    panelTitle.innerHTML = esc(d.name) + '<span class="panel-type type-point">'
+      + (isEbird ? 'eBird' : (d.approx ? '近似点位' : '具体点位')) + '</span>';
+
+    var modeLabel = {uncommon: '排除常见(全国) ' + selCommonLevel.value + '%',
+                     uncommon_local: '排除常见(深圳) ' + selCommonLevel.value + '%',
+                     rare: '仅罕见', all: '全部'}[selEbirdMode.value]
+      || listLabel(selEbirdMode.value) || '我的清单外';
+    var place = [d.province, d.city].filter(Boolean).join(' · ');
+    var mergedHtml = mergedPlacesHtml(d);
+    var meta = (mergedHtml || place
+      ? '<div class="place">' + (mergedHtml || esc(place)) + '</div>' : '');
+    var inListMode = isListModeNow();
+    meta += isEbird
+      ? (inListMode
+          ? 'eBird 补充记录 · ' + d.value[2] + ' 种新鸟'
+            + (d.value[3] ? '、' + d.value[3] + ' 种关注' : '') + '（' + modeLabel + '）'
+          : 'eBird 补充记录 · ' + d.value[2] + ' 种鸟（' + modeLabel + '）')
+      : (inListMode
+          ? '共 ' + d.value[2] + ' 种新鸟'
+            + (d.value[3] ? '、' + d.value[3] + ' 种关注' : '')
+            + '（' + modeLabel + '）'
+          : '共 ' + d.value[2] + ' 种（' + modeLabel + '），' + d.value[3] + ' 种关注');
+    meta += '<br/>独有鸟种：' + (d.uniqueCount || 0) + ' 种';
+    if (d.ebirdAdded) {
+      meta += '<br/><span style="color:#00897b;font-size:14px;">●</span> 含 eBird 补充 '
+              + d.ebirdAdded + ' 种（同地点已合并）';
+    }
+    if (d.coverRank) {
+      meta += (selRankMode.value === 'greedy')
+        ? '<br/>' + scopeLabel + '补点优先级：第 ' + d.coverRank + ' 位（新增 ' + d.coverGain + ' 种）'
+        : '<br/>' + scopeLabel + '鸟种数排名：第 ' + d.coverRank + ' 位（'
+          + (inListMode
+              ? d.value[2] + ' 种新鸟' + (d.value[3] ? '、' + d.value[3] + ' 种关注' : '')
+              : (d.value[2] + d.value[3]) + ' 种') + '）';
+    }
+    if (d.approx) {
+      meta += '<br/><span style="color:#f57c00;font-size:14px;">◌</span> '
+              + '位置为高德地理编码近似值，待记录中心精确坐标更新后自动替换';
+    }
+    if (d.dates) meta += '<br/>记录时间：' + d.dates;
+    if (isEbird) {
+      meta += '<br/><span style="color:#00897b;font-size:14px;">●</span> 来源：eBird（与记录中心数据分开）';
+    }
+    meta += '<br/><span style="color:' + d.groupColor + ';font-size:14px;">●</span> ' +
+            '颜色档位：' + RANK_COLORS[d.rankBucket || 0].label
+            + '（第 ' + (d.coverRank || 1) + ' 位）';
+    panelMeta.innerHTML = meta;
+    renderCityMonths(d);
+
+    var uniqueSet = {};
+    (d.uniqueBirds || []).forEach(function(n) { uniqueSet[n] = 1; });
+    panelBirds.innerHTML = birdListHtml(d, uniqueSet) + subspotsHtml(d);
+
+    panel.style.display = 'block';
+    layoutPanels();
+  }
+
+  // 主点位或子地点的鸟种标签（含地名外红字），面板与子点共用
+  function birdListHtml(d, uniqueSet) {
+    var isEbird = d.src === 'ebird';
+    uniqueSet = uniqueSet || {};
+    // 清单模式：面板显示按本地10%口径筛选后的鸟，清单外新鸟（⭐）在前，关注鸟（★）其次
+    var list = d.displayBirds ? d.displayBirds.slice()
+      : (d.birds ? d.birds.split(',') : []);
+    function birdRank(x) {
+      if (x.indexOf('⭐') > -1) return 0;
+      if (x.indexOf('★') > -1) return 1;
+      return 2;
+    }
+    function birdName(x) { return x.replace(/[⭐★]/g, '').trim(); }
+    list.sort(function(a, b) {
+      var ra0 = birdRank(a), rb0 = birdRank(b);
+      if (ra0 !== rb0) return ra0 - rb0;
+      var ra = birdRarity(d, birdName(a));
+      var rb = birdRarity(d, birdName(b));
+      if (rb !== ra) return rb - ra;
+      return a.localeCompare(b, 'zh');
+    });
+    var outsideSeen = {}, outsideList = [];
+    (d.outsideBirds || []).forEach(function(o) {
+      if (o && o.name && !outsideSeen[o.name]) {
+        outsideSeen[o.name] = 1;
+        outsideList.push(o);
+      }
+    });
+    var outsideHtml = outsideList.map(function(o) {
+      var name = o.name;
+      var dl = (o.dates || []).slice().sort();
+      var oc = o.counts || {};
+      var total = 0;
+      var dstr = dl.map(function(x) {
+        var n = parseInt(oc[x], 10) || 0;
+        total += (n || 1);
+        return x.slice(5) + (n > 1 ? '×' + n : '');
+      }).join('、');
+      var tip = '地名外记录（outside_type=1 或整名括号的逃逸/未收录种），不计入新鸟、关注与种数';
+      var inner = dl.length
+        ? '<span class="clk">⏱' + total + '</span><span class="bdates">' + esc(dstr) + '</span>'
+        : '';
+      return '<span class="tag outside' + (dl.length ? ' has-dates' : '') + '" title="' +
+             tip + (dl.length ? ' · 记录于 ' + dl.join('、') : '') + '">' +
+             esc(name) + inner + '</span>';
+    }).join('');
+    return list.map(function(b) {
+      var name = birdName(b);
+      var isNew = b.indexOf('⭐') > -1;
+      var isWatch = b.indexOf('★') > -1;
+      // ⭐/★ 只在清单排除模式显示（清单外=新鸟，watched=关注）
+      var showStar = isListModeNow();
+      var isUnique = !!uniqueSet[name];
+      var cls = 'tag' + (isEbird ? ' ebird' : '')
+                + (showStar && isNew ? ' focus' : '')
+                + (showStar && isWatch ? ' watch' : '')
+                + (isUnique ? ' unique' : '');
+      var tip = isEbird
+        ? ('eBird 记录' + (isNew ? ' · 清单外新鸟' : (isWatch ? ' · 关注鸟' : '')) + (isUnique ? ' · 同城内只有该点记录到' : ''))
+        : (isUnique ? '同城内只有该点记录到' : (isNew ? '清单外新鸟' : (isWatch ? '关注鸟' : '已见鸟')));
+      // 新鸟带 ⭐；关注鸟同样黄框但不加符号，靠框区分
+      var mark = (showStar && isNew) ? '⭐ ' : '';
+      var dl = (d.birdDateList || {})[name]
+        || (d.extraDateList || {})[name];
+      if (!dl && (d.birdDates || {})[name]) dl = [d.birdDates[name]];
+      if (!dl && (d.extraDates || {})[name]) dl = [d.extraDates[name]];
+      dl = (dl || []).slice().sort();
+      var dc = (d.birdDateCounts || {})[name]
+        || (d.extraDateCounts || {})[name] || {};
+      var total = 0;
+      var dstr = dl.map(function(x) {
+        var n = parseInt(dc[x], 10) || 0;
+        total += (n || 1);
+        return x.slice(5) + (n > 1 ? '×' + n : '');
+      }).join('、');
+      var dtip = tip + (dstr ? ' · 记录于 ' + dl.join('、') : '');
+      // 所有鸟种都可展开：单次记录也能看具体日期
+      var inner = dl.length
+        ? '<span class="clk">⏱' + total + '</span><span class="bdates">' + esc(dstr) + '</span>'
+        : '';
+      return '<span class="' + cls + (dl.length ? ' has-dates' : '') + '" title="' + dtip + '">' +
+             mark + name + inner + '</span>';
+    }).join('') + outsideHtml;
+  }
+
+  // 同一鸟点下更细的记录地点：默认折叠，展开只作展示，不计入点位数/新鸟数
+  function subspotsHtml(d) {
+    var subs = d.subspots || [];
+    if (!subs.length) return '';
+    var cutoff = cutoffForDays(parseInt(selDays.value, 10) || 7);
+    var parts = [];
+    subs.forEach(function(s) {
+      var v = windowView(s, cutoff);
+      if (!v) return;
+      // 清单模式下关注鸟也算该子点的可见种数
+      var cnt = v.value[2] + v.value[3];
+      if (!cnt) return;
+      var label = s.point || s.name || '';
+      parts.push('<div class="subspot">'
+        + '<div class="subspot-head"><span class="arw">▸</span>'
+        + esc(label) + '（' + cnt + ' 种）</div>'
+        + '<div class="subspot-body">' + birdListHtml(v, {}) + '</div></div>');
+    });
+    return parts.length ? '<div class="subspots">' + parts.join('') + '</div>' : '';
+  }
+
+  if (panelBirds) {
+    panelBirds.addEventListener('click', function(ev) {
+      var head = ev.target;
+      while (head && head !== panelBirds
+             && !(head.classList && head.classList.contains('subspot-head'))) {
+        head = head.parentNode;
+      }
+      if (head && head !== panelBirds && head.parentNode) {
+        head.parentNode.classList.toggle('open');
+        return;
+      }
+      var t = ev.target;
+      while (t && t !== panelBirds && !(t.classList && t.classList.contains('has-dates'))) t = t.parentNode;
+      if (!t || t === panelBirds) return;
+      t.classList.toggle('open');
+    });
+  }
+
+  if (panelMeta) {
+    panelMeta.addEventListener('click', function(ev) {
+      var head = ev.target;
+      while (head && head !== panelMeta
+             && !(head.classList && head.classList.contains('merge-head'))) {
+        head = head.parentNode;
+      }
+      if (head && head !== panelMeta && head.parentNode) {
+        head.parentNode.classList.toggle('open');
+      }
+    });
+  }
+
+  function closePanel() { panel.style.display = 'none'; }
+
+  // ---- 合并点子点的轻量提示：悬浮/点击只显名字+种数，不打开完整面板 ----
+  var subTip = document.getElementById('subTip');
+  function showSubTip(d, ev) {
+    var native = (ev && ev.event) ? ev.event : ev;
+    var x = (native && native.clientX !== undefined) ? native.clientX : 0;
+    var y = (native && native.clientY !== undefined) ? native.clientY : 0;
+    // 触屏 TapEvent 没有 clientX，取第一个触点
+    if ((!x && !y) && native && native.changedTouches && native.changedTouches.length) {
+      x = native.changedTouches[0].clientX || 0;
+      y = native.changedTouches[0].clientY || 0;
+    }
+    subTip.innerHTML = esc(spotLabel(d))
+      + '<span class="cnt">' + (d.cnt || 0) + ' 种</span>';
+    subTip.style.display = 'block';
+    var w = subTip.offsetWidth, h = subTip.offsetHeight;
+    var px = x + 14, py = y + 14;
+    if (px + w > window.innerWidth - 8) px = Math.max(8, x - w - 10);
+    if (py + h > window.innerHeight - 8) py = Math.max(8, y - h - 10);
+    subTip.style.left = px + 'px';
+    subTip.style.top = py + 'px';
+  }
+  function hideSubTip() { subTip.style.display = 'none'; }
+
+  chart.on('click', function(p) {
+    if (p.componentType === 'series' && p.data) {
+      chart.dispatchAction({ type: 'hideTip' });
+      hideSubTip();
+      if (p.data.isSub) { showSubTip(p.data, p.event); return; }
+      if (p.data.isAgg) { drillToProvince(p.data.province); return; }
+      showPanel(p.data);
+    }
+  });
+
+  // 桌面端悬浮子点即出提示（触屏点按走上面的 click 分支）
+  chart.on('mouseover', function(p) {
+    if (p.data && p.data.isSub) showSubTip(p.data, p.event);
+  });
+  chart.on('mouseout', function(p) {
+    if (p.data && p.data.isSub) hideSubTip();
+  });
+
+  chart.getZr().on('click', function(e) {
+    if (!e.target) { closePanel(); hideSubTip(); }
+  });
+
+  var distLink = document.getElementById('distLink');
+  if (distLink) {
+    distLink.href = (location.protocol === 'file:')
+      ? '鸟种分布_全国.html' : 'dist.html';
+  }
+  var regionLink = document.getElementById('regionLink');
+  if (regionLink) {
+    regionLink.href = (location.protocol === 'file:')
+      ? '地区鸟类_全国.html' : 'region.html';
+  }
+
+  var closeBtn = document.getElementById('panelClose');
+  closeBtn.addEventListener('click', function(e) {
+    e.stopPropagation(); e.preventDefault(); closePanel();
+  }, false);
+  closeBtn.addEventListener('touchstart', function(e) {
+    e.stopPropagation(); e.preventDefault(); closePanel();
+  }, { passive: false });
+
+  panel.addEventListener('click', function(e) { e.stopPropagation(); });
+
+  rankList.addEventListener('click', function(e) {
+    var node = e.target;
+    while (node && node !== rankList && !(node.dataset && node.dataset.name)) {
+      node = node.parentNode;
+    }
+    if (!node || node === rankList || !node.dataset) return;
+    var target = null;
+    for (var i = 0; i < rankItems.length; i++) {
+      if (rankItems[i].name === node.dataset.name) { target = rankItems[i]; break; }
+    }
+    if (!target) return;
+    if (target.isAgg) { drillToProvince(target.province); return; }
+    chart.setOption({ amap: { center: [target.value[0], target.value[1]],
+                              zoom: Math.max(amap.getZoom(), 12) } });
+    showPanel(styleList([target])[0]);
+  });
+
+  // 电脑端：控制面板与右侧推荐榜并排，避免重叠；小屏交给媒体查询
+  function layoutPanels() {
+    if (window.innerWidth <= 600) {
+      panel.style.right = '';
+      return;
+    }
+    var rankOpen = rankPanel.style.display !== 'none';
+    panel.style.right = (rankOpen ? rankPanel.offsetWidth + 32 : 20) + 'px';
+  }
+
+  btnRank.addEventListener('click', function() {
+    rankPanel.style.display = (rankPanel.style.display === 'block') ? 'none' : 'block';
+    layoutPanels();
+  });
+  document.getElementById('rankClose').addEventListener('click', function() {
+    rankPanel.style.display = 'none';
+    layoutPanels();
+  });
+  rankBackProv.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (selProv.value) drillToProvince(selProv.value);
+  });
+  rankBackNation.addEventListener('click', function(e) {
+    e.stopPropagation();
+    goNationwide();
+  });
+
+  // 小屏：排行榜紧贴工具栏下方，避免工具栏换行后重叠
+  function syncRankTop() {
+    var pk = document.getElementById('picker');
+    var rp = document.getElementById('rankPanel');
+    if (!pk || !rp) return;
+    if (window.innerWidth <= 600) {
+      rp.style.top = Math.round(pk.getBoundingClientRect().bottom + 8) + 'px';
+    } else {
+      rp.style.top = '';
+    }
+  }
+  window.addEventListener('resize', function() {
+    chart.resize();
+    setTimeout(updateScale, 100);
+    syncRankTop();
+    layoutPanels();
+  });
+  setTimeout(syncRankTop, 0);
+}
+tryStart();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

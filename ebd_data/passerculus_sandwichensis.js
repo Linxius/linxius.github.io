@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["passerculus_sandwichensis"]={"Traveling":[[269,2,6.2,4]]};

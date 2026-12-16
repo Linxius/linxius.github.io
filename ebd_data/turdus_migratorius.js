@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["turdus_migratorius"]={"Stationary":[[81,20,66.7,4]],"Traveling":[[81,21,10.0,1]]};

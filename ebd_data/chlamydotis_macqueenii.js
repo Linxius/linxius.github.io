@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["chlamydotis_macqueenii"]={"Traveling":[[342,11,0.8,4],[342,12,0.5,2],[342,13,0.2,1],[342,14,1.4,3]],"Incidental":[[342,12,2.6,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["accipitridae_sp_old_world_vulture_sp"]={"Traveling":[[249,11,2.6,10],[343,2,2.0,2],[343,11,0.4,9],[351,3,4.5,1]],"Incidental":[[343,23,5.9,1]]};

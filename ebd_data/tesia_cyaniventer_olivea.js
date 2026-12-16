@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["tesia_cyaniventer_olivea"]={"Stationary":[[180,22,3.7,1]],"Traveling":[[141,5,1.6,6],[292,24,0.3,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["taeniopygia_guttata"]={"Traveling":[[46,10,4.3,2],[149,19,0.5,1],[200,15,14.3,1],[221,24,0.6,2]]};

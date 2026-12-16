@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["muscicapa_dauurica_williamsoni"]={"Traveling":[[51,11,0.1,1]]};

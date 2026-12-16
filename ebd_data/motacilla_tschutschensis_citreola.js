@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["motacilla_tschutschensis_citreola"]={"Stationary":[[301,14,30.8,4]],"Traveling":[[51,19,0.1,1],[178,8,0.5,4],[196,23,2.6,1]]};

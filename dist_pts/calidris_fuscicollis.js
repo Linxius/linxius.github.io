@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["calidris_fuscicollis"]=[[210,96,1],[235,24,1]];

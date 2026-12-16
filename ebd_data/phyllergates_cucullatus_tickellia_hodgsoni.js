@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["phyllergates_cucullatus_tickellia_hodgsoni"]={"Stationary":[[39,7,3.1,1]],"Traveling":[[180,7,0.5,1],[292,13,0.5,1]]};

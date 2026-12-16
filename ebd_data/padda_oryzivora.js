@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["padda_oryzivora"]={"Incidental":[[51,16,0.8,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ciconia_episcopus"]={"Traveling":[[141,2,0.2,1]]};

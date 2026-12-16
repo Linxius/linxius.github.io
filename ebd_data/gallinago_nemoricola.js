@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["gallinago_nemoricola"]={"Stationary":[[271,11,8.1,3],[351,10,1.2,1]],"Traveling":[[271,12,2.7,2],[343,9,0.1,1]]};

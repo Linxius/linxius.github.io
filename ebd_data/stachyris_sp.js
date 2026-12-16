@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["stachyris_sp"]={"Traveling":[[39,6,0.6,1],[121,9,3.0,1],[185,12,3.8,1]]};

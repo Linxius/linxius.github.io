@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["pycnonotus_finlaysoni"]=[[150,190,1],[352,50,1]];

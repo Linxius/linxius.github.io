@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["gorsachius_melanolophus_goisagi"]={"Traveling":[[214,24,1.4,1],[223,8,1.0,2]]};

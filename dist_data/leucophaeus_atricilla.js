@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["leucophaeus_atricilla"]=[[28,19,1],[28,20,30],[28,21,59],[28,22,3]];

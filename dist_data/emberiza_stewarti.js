@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["emberiza_stewarti"]=[[176,14,1],[183,18,1]];

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["tesia_sp"]={"Traveling":[[141,3,0.1,1]]};

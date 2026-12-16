@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["cyornis_rubeculoides_glaucicomans"]={"Traveling":[[292,2,0.4,1]]};

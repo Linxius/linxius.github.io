@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["collocalia_aerodramus_sp"]={"Traveling":[[39,14,1.4,1],[86,18,0.4,1]]};

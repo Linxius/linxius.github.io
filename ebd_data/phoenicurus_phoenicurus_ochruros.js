@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["phoenicurus_phoenicurus_ochruros"]={"Stationary":[[63,19,25.0,1]],"Traveling":[[342,7,28.6,2]],"Incidental":[[342,15,4.3,1]]};

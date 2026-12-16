@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["haliaeetus_humilis"]=[[279,3,1]];

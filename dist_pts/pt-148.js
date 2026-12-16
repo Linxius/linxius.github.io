@@ -1,0 +1,1 @@
+(window.__SP_PTS_DICT=window.__SP_PTS_DICT||{})[148]=["八掛山賞鷹平台","彰化横山赏鹰台"];

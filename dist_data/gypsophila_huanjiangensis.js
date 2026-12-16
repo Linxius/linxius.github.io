@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["gypsophila_huanjiangensis"]=[[156,20,1],[342,20,1]];

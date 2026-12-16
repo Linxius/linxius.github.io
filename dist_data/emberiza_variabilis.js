@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["emberiza_variabilis"]=[[0,9,1],[21,13,2],[21,14,1],[132,24,1]];

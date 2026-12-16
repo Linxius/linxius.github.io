@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["loriculus_vernalis"]=[[0,9,1],[99,1,1],[132,5,1],[132,10,1],[214,5,1]];

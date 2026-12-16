@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["pomatorhinus_phayrei_ochraceiceps"]={"Stationary":[[141,19,2.4,1]],"Traveling":[[141,2,0.2,1],[141,24,1.0,2]]};

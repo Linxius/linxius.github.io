@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["agapornis_sp"]={"Traveling":[[51,17,0.1,1]]};

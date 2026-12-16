@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["leucosticte_sp"]={"Stationary":[[162,8,6.7,1]],"Traveling":[[343,11,0.3,7]]};

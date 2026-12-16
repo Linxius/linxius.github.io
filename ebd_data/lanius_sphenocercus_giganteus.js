@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["lanius_sphenocercus_giganteus"]={"Traveling":[[216,14,0.3,1],[248,14,2.0,1],[343,4,1.5,1],[343,11,0.0,1],[343,21,1.5,1]]};

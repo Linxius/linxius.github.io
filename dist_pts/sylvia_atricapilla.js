@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["sylvia_atricapilla"]=[[6,326,1],[10,125,1]];

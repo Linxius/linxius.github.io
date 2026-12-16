@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["psilopogon_faiostrictus"]={"Stationary":[[121,6,4.3,1]],"Traveling":[[121,5,10.5,4],[121,6,11.4,10],[121,7,13.3,2],[121,12,28.6,2],[121,20,1.0,1]]};

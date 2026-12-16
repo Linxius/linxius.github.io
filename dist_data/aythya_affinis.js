@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["aythya_affinis"]=[[8,19,1],[16,24,1]];

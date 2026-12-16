@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["xema_sabini"]={"Stationary":[[6,18,2.0,6]],"Traveling":[[6,18,0.1,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["psittacula_himalayana"]=[[0,9,1],[132,1,1]];

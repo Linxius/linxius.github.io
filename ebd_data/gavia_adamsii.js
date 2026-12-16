@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["gavia_adamsii"]={"Stationary":[[76,20,35.3,6]],"Traveling":[[76,20,55.6,50],[163,2,12.1,11],[163,3,3.4,1]],"Incidental":[[76,20,66.7,4]]};

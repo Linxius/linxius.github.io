@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["fringilla_coelebs_x_montifringilla"]={"Traveling":[[46,2,7.7,2]]};

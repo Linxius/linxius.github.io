@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["pterodroma_nigripennis"]=[[240,15,1]];

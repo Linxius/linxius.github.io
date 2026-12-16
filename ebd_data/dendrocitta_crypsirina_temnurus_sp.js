@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["dendrocitta_crypsirina_temnurus_sp"]={"Traveling":[[141,23,0.4,1]]};

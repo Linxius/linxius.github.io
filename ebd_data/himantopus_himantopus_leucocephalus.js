@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["himantopus_himantopus_leucocephalus"]={"Traveling":[[196,4,5.0,1]]};

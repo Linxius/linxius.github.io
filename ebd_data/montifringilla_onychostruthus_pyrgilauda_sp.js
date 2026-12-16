@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["montifringilla_onychostruthus_pyrgilauda_sp"]={"Traveling":[[149,8,0.3,1],[212,15,1.8,3],[343,7,1.3,5]]};

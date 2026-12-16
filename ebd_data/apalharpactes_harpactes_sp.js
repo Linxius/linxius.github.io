@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["apalharpactes_harpactes_sp"]={"Stationary":[[292,2,1.8,1]],"Traveling":[[292,13,0.5,1],[292,24,0.3,1]]};

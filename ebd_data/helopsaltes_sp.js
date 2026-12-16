@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["helopsaltes_sp"]={"Stationary":[[98,19,1.8,1]],"Traveling":[[196,7,4.0,1]]};

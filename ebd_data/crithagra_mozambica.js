@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["crithagra_mozambica"]={"Traveling":[[209,9,4.0,1],[221,22,0.4,1]]};

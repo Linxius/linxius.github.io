@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["ficedula_ruficauda"]=[[66,8,2],[71,5,1],[339,13,1]];

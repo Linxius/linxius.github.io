@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["motacilla_flava_x_citreola"]={"Traveling":[[51,9,0.0,1],[86,8,4.1,2]]};

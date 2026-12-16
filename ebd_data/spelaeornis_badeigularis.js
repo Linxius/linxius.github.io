@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["spelaeornis_badeigularis"]={"Stationary":[[180,18,7.1,1]],"Traveling":[[180,17,3.8,1],[180,21,1.1,2],[180,22,3.4,10]],"Incidental":[[180,18,11.1,1]]};

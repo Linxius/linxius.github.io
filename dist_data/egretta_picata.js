@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["egretta_picata"]=[[186,17,1]];

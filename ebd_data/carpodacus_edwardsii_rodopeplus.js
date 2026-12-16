@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["carpodacus_edwardsii_rodopeplus"]={"Traveling":[[119,8,9.1,1]]};

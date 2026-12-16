@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["circus_cyaneus_pygargus"]={"Traveling":[[24,18,3.4,1]]};

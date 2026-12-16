@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ara_ararauna"]={"Stationary":[[13,15,14.3,1]],"Traveling":[[278,13,0.3,1]]};

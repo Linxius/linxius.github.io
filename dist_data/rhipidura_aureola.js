@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["rhipidura_aureola"]=[[3,1,1],[3,4,1],[3,11,1],[5,23,1],[13,15,1],[332,3,1]];

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["graminicola_striatus"]={"Stationary":[[222,10,13.3,2]],"Traveling":[[354,9,2.8,2]],"Incidental":[[222,9,8.3,1]]};

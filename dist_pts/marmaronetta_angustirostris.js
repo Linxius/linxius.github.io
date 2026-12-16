@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["marmaronetta_angustirostris"]=[[139,269,1],[356,55,1]];

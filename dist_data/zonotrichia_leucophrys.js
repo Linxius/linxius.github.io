@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["zonotrichia_leucophrys"]=[[26,19,1]];

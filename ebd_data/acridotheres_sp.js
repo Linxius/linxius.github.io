@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["acridotheres_sp"]={"Traveling":[[141,4,0.5,2],[185,18,10.0,1]]};

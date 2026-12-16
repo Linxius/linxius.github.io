@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["anser_indicus_x_anser"]={"Traveling":[[343,11,0.1,3]]};

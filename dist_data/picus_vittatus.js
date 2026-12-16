@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["picus_vittatus"]=[[76,9,1],[151,2,1]];

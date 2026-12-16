@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>鸟种分布 · 全国</title>
+<link rel="preconnect" href="https://webapi.amap.com">
+<link rel="dns-prefetch" href="https://webapi.amap.com">
+<link rel="dns-prefetch" href="https://is.autonavi.com">
+<link rel="dns-prefetch" href="https://cdn.bootcdn.net">
+<link rel="dns-prefetch" href="https://s4.zstatic.net">
+<style>
+  html,body{height:100%;margin:0;overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
+  #map{width:100%;height:100vh;height:100dvh;}
+  #boot{position:fixed;inset:0;background:#fafafa;z-index:99999;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#999;font-size:14px;}
+  #panel{position:fixed;left:12px;top:12px;z-index:9998;background:rgba(255,255,255,.96);border-radius:8px;padding:8px 10px;box-shadow:0 3px 14px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:7px;max-width:calc(100vw - 24px);}
+  #panel .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+  #speciesBox{position:relative;flex:0 1 200px;min-width:0;}
+  #speciesBox input{font-size:13px;padding:5px 8px;border:1px solid #ddd;border-radius:5px;width:100%;box-sizing:border-box;}
+  #speciesBox input:focus{outline:none;border-color:#90caf9;box-shadow:0 0 0 2px rgba(144,202,249,.35);}
+  #suggest{display:none;position:absolute;left:0;right:0;top:100%;margin-top:4px;background:#fff;border:1px solid #e3e3e3;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.16);min-width:250px;max-height:228px;overflow-y:auto;z-index:10001;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+  #suggest .item{padding:7px 10px;font-size:13px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  #suggest .item.on,#suggest .item:hover{background:#e8f0fe;}
+  #suggest .item.on{color:#0b57d0;}
+  #suggest .lat{color:#aaa;font-size:11px;margin-left:6px;}
+  #panel select{font-size:12px;padding:3px 6px;border:1px solid #ddd;border-radius:5px;background:#fff;max-width:150px;}
+  #slider{width:240px;}
+  #sliderLabel{font-size:12px;color:#333;min-width:96px;}
+  #resetView{font-size:11px;padding:3px 8px;border:1px solid #ddd;border-radius:5px;background:#fff;color:#333;cursor:pointer;}
+  #resetView:hover{border-color:#999;}
+  #scalebar{position:fixed;left:12px;bottom:12px;z-index:9997;background:rgba(255,255,255,.88);border-radius:5px;padding:4px 7px 3px;font-size:10px;color:#333;line-height:1.1;}
+  #scalebar .bar{height:7px;border:1px solid #333;border-top:none;box-sizing:border-box;margin-bottom:2px;}
+  #info{font-size:11px;color:#888;}
+  #stats{display:none;font-size:11px;color:#555;line-height:1.55;border-top:1px solid #eee;padding-top:7px;}
+  #stats .sum{color:#333;}
+  #stats .sum b{color:#1565c0;font-size:12px;}
+  #stats .chart{display:flex;align-items:flex-end;gap:2px;height:34px;margin:5px 0 1px;}
+  #stats .col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;}
+  #stats .col i{display:block;width:100%;background:#bbdefb;border-radius:2px 2px 0 0;min-height:2px;}
+  #stats .col.hot i{background:#1565c0;}
+  #stats .ax{display:flex;gap:2px;font-size:9px;color:#bbb;}
+  #stats .ax span{flex:1;text-align:center;}
+  #stats .line{margin-top:3px;color:#666;}
+  #stats .line b{color:#333;font-weight:600;}
+  #stats .sup-note{margin-top:3px;color:#aaa;font-size:10px;}
+  #modeLink{font-size:11px;color:#1565c0;text-decoration:none;}
+  #modeLink:hover{text-decoration:underline;}
+  #birdPanel{display:none;position:fixed;right:20px;bottom:20px;width:320px;max-height:60vh;overflow-y:auto;background:#fff;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:16px 18px;font-size:13px;z-index:9999;}
+  #birdPanel .h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+  #birdPanel .t{font-size:15px;font-weight:700;color:#222;line-height:1.35;}
+  #birdPanel .x{cursor:pointer;color:#999;font-size:22px;line-height:1;padding:0 4px;}
+  #birdPanel .meta{color:#666;margin-top:10px;line-height:1.8;}
+  #birdPanel .pts{margin-top:10px;padding-top:9px;border-top:1px solid #eee;line-height:1.6;}
+  #birdPanel .pts-title{color:#888;font-size:11px;margin-bottom:6px;}
+  #birdPanel .pt{display:inline-block;margin:0 6px 6px 0;padding:2px 7px;background:#f5f5f5;border-radius:4px;font-size:12px;color:#333;}
+  #birdPanel .pt b{color:#1565c0;font-weight:600;margin-left:4px;}
+  #birdPanel .loading{color:#aaa;font-size:11px;}
+  #legend{position:fixed;right:12px;bottom:12px;z-index:9997;background:rgba(255,255,255,.92);border-radius:6px;padding:6px 9px;font-size:11px;color:#555;display:flex;gap:10px;align-items:center;}
+  #footer{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:9996;max-width:64vw;background:rgba(255,255,255,.85);border-radius:5px;padding:3px 8px;font-size:10px;color:#999;line-height:1.45;text-align:center;}
+  .dot{display:inline-block;border-radius:50%;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);vertical-align:middle;margin-right:3px;}
+  @media (max-width:600px){
+    #panel{left:6px;right:6px;top:6px;max-width:none;padding:7px 8px;gap:6px;}
+    #panel .row{gap:5px;}
+    #speciesBox{flex:1 1 100%;}
+    #suggest{min-width:0;max-height:32vh;}
+    #slider{width:100%;}
+    #sliderLabel{min-width:auto;}
+    #birdPanel{left:0;right:0;bottom:0;width:auto;max-height:46vh;border-radius:14px 14px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px rgba(0,0,0,.2);}
+    #legend{right:6px;bottom:6px;font-size:10px;gap:7px;padding:4px 7px;flex-wrap:wrap;max-width:calc(100vw - 12px);}
+    #legend .note{display:none;}
+    #scalebar{left:6px;bottom:6px;}
+    #footer{font-size:9px;max-width:calc(100vw - 12px);bottom:2px;}
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="boot">⏳ 正在加载…</div>
+
+<div id="panel">
+  <div class="row">
+    <div id="speciesBox">
+      <input type="text" id="speciesInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="输入鸟种名，如 黑脸琵鹭">
+      <div id="suggest"></div>
+    </div>
+    <a id="modeLink" href="#">← 最近鸟讯</a>
+    <a id="regionLink" href="#" style="font-size:11px;color:#1565c0;text-decoration:none;white-space:nowrap;">地区鸟类</a>
+    <span style="font-size:11px;color:#888;white-space:nowrap;">来源</span>
+    <select id="selSource" title="数据来源"><option value="rc">记录中心</option><option value="ebd">eBird EBD</option></select>
+    <span id="protoLabel" style="font-size:11px;color:#888;white-space:nowrap;display:none;">协议</span>
+    <select id="selProto" title="eBird 协议（出现率口径）" style="display:none"><option value="Mixed">混合</option><option value="Stationary">固定样点</option><option value="Traveling">移动观察</option><option value="Incidental">随机遭遇</option></select>
+  </div>
+  <div class="row">
+    <span id="sliderLabel">全部时间</span>
+    <input type="range" id="slider" min="0" max="24" step="1" value="0">
+  </div>
+  <div id="stats"></div>
+  <div class="row">
+    <select id="selProv" title="按省筛选"><option value="">全部省份</option></select>
+    <button id="resetView" type="button" title="回到全国视野">回到全国</button>
+    <span id="info"></span>
+  </div>
+</div>
+
+<div id="birdPanel">
+  <div class="h"><div class="t" id="pTitle"></div><div class="x" id="pClose">×</div></div>
+  <div class="meta" id="pMeta"></div>
+</div>
+
+<div id="scalebar"><div class="bar" id="scaleBarLine"></div><span id="scaleText">—</span></div>
+
+<div id="footer">鸟种分布数据含 eBird Basic Dataset (EBD_relOct-2026), © Cornell Lab of Ornithology. 依据 eBird 数据使用条款，仅供非商业研究/教育用途；衍生数据附同等条款。</div>
+
+<div id="legend">
+  <span><i class="dot" style="width:10px;height:10px;background:#90caf9"></i>少</span>
+  <span><i class="dot" style="width:14px;height:14px;background:#42a5f5"></i>中</span>
+  <span><i class="dot" style="width:18px;height:18px;background:#1565c0"></i>多</span>
+  <span class="note" style="color:#999">半月光滑：全部时间 → 12月下半月</span>
+</div>
+
+<script>
+var started = false, ready = {e: 0, a: 0, e2: 0, d: 0};
+function mark(k, v) {
+  ready[k] = v;
+  if (ready.e === 1 && ready.a === 1 && ready.e2 === 1 && ready.d === 1 && typeof startMap === 'function' && !started) {
+    started = true;
+    try { startMap(); document.getElementById('boot').style.display = 'none'; }
+    catch (err) { document.getElementById('boot').textContent = '初始化失败: ' + (err && err.message ? err.message : err); }
+  }
+  if (v === -1) document.getElementById('boot').textContent = '地图库加载失败（检查网络）';
+}
+function loadFallback(key, url) {
+  var s = document.createElement('script');
+  s.src = url;
+  s.onload = function () { mark(key, 1); };
+  s.onerror = function () { mark(key, -1); };
+  document.body.appendChild(s);
+}
+// 中国范围 + 按容器像素适配的缩放：电脑和手机看到的范围一致
+var CHINA_BOUNDS = { minLng: 73, maxLng: 135, minLat: 18, maxLat: 54 };
+function mercY(lat) {
+  return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360));
+}
+function fitChinaZoom(pad) {
+  var el = document.getElementById('map');
+  var w = (el && el.clientWidth) || window.innerWidth;
+  var h = (el && el.clientHeight) || window.innerHeight;
+  var p = pad || 0.92;
+  var lngSpan = CHINA_BOUNDS.maxLng - CHINA_BOUNDS.minLng;
+  var ySpan = mercY(CHINA_BOUNDS.maxLat) - mercY(CHINA_BOUNDS.minLat);
+  // 256px 瓦片：2^z = 360*宽/(256*经度跨度)
+  var zLng = Math.log(360 * w * p / (256 * lngSpan)) / Math.LN2;
+  // 墨卡托纵向：2^z = 高*2π/(256*纬度跨度)
+  var zLat = Math.log(h * p * 2 * Math.PI / (256 * ySpan)) / Math.LN2;
+  var z = Math.min(zLng, zLat);
+  return Math.round(Math.max(2, Math.min(18, z)) * 100) / 100;
+}
+
+function startMap() {
+  var chart = echarts.init(document.getElementById('map'));
+  var option = {
+    tooltip: { show: false },
+    amap: {
+      center: [104.2, 35.5], zoom: fitChinaZoom(0.9), viewMode: '2D', resizeEnable: true,
+      mapStyle: 'amap://styles/normal', showLabel: true, renderOnMoving: true,
+      echartsLayerZIndex: 2019
+    },
+    series: [{
+      type: 'scatter', coordinateSystem: 'amap', data: [],
+      cursor: 'pointer', emphasis: { scale: 1.2 }
+    }]
+  };
+  chart.setOption(option);
+  var comp = chart.getModel().getComponent('amap');
+  if (!comp) throw new Error('高德地图组件未初始化（检查 Key / 域名白名单）');
+  var amap = comp.getAMap();
+
+  var DIST = window.SPECIES_DIST || null;
+  if (!DIST || !DIST.totals) {
+    document.getElementById('boot').style.display = 'flex';
+    document.getElementById('boot').textContent = 'species_dist.js 缺失或版本过旧（运行 python birdseek.py map --mode dist 生成）';
+    return;
+  }
+  // 数据来源：rc=记录中心；ebd=eBird 出现率。
+  // 行结构 [城市索引, 半月, 次数]（rc）/ [城市索引, 半月, 出现率%, 含种清单数]（ebd）。
+  // 明细按鸟种拆分按需加载：rc=dist_data/<slug>.js（window.__SP_DATA），
+  // ebd=ebd_data/<slug>.js（window.__SP_ED）；主文件只有城市/鸟种/总量。
+  var SRC = 'rc';
+  var EBD = window.EBD_DIST || null;
+  var cities = DIST.cities || [];
+  var species = DIST.species || [];
+  var dataMap = {};        // 仅 ebd 来源使用（ebd_dist.js 全量数据）
+  var totalsMap = {};      // 仅 ebd 来源使用（协议分母）
+  var rcTotals = DIST.totals || {};
+  function protoKey() {
+    var el = document.getElementById('selProto');
+    return (el && el.value) || 'Mixed';
+  }
+  // 混合 = Stationary+Traveling+Incidental 三协议分子分母分别求和再算出现率
+  //（Historical 不参与）；前端聚合，不增加数据体积
+  var EBD_MIX_PROTOCOLS = ['Stationary', 'Traveling', 'Incidental'];
+  var _mixedTot = null;   // 混合分母查找表: "城市索引,半月" -> 总清单数
+  var _totLook = null;    // 当前协议分母查找表（同上），随来源切换失效
+  function mixedTot() {
+    if (_mixedTot) return _mixedTot;
+    _mixedTot = {};
+    EBD_MIX_PROTOCOLS.forEach(function (p) {
+      (totalsMap[p] || []).forEach(function (t) {
+        var k = t[0] + ',' + t[1];
+        _mixedTot[k] = (_mixedTot[k] || 0) + (t[2] || 0);
+      });
+    });
+    return _mixedTot;
+  }
+  function totLook() {
+    var pk = protoKey();
+    if (pk === 'Mixed') return mixedTot();
+    if (_totLook && _totLook.key === pk) return _totLook.map;
+    var m = {};
+    (totalsMap[pk] || []).forEach(function (t) {
+      m[t[0] + ',' + t[1]] = t[2] || 0;
+    });
+    _totLook = { key: pk, map: m };
+    return m;
+  }
+  function mixedRows(latin) {
+    var mt = mixedTot(), byKey = {};
+    EBD_MIX_PROTOCOLS.forEach(function (p) {
+      ((ebdRows(latin))[p] || []).forEach(function (r) {
+        var k = r[0] + ',' + r[1];
+        var e = byKey[k] || (byKey[k] = [r[0], r[1], 0, 0]);
+        e[3] += r[3] || 0;
+      });
+    });
+    var out = [];
+    Object.keys(byKey).forEach(function (k) {
+      var e = byKey[k], tot = mt[k] || 0;
+      if (!tot) return;
+      out.push([e[0], e[1], Math.round(1000 * e[3] / tot) / 10, e[3]]);
+    });
+    return out;
+  }
+  function rcRows(latin) {
+    var s = byLatin[String(latin).toLowerCase()];
+    var slug = s ? s[2] : '';
+    if (!slug) return [];
+    return (window.__SP_DATA || {})[slug] || [];
+  }
+  function rowsOf(latin) {
+    if (SRC !== 'ebd') return rcRows(latin);
+    return protoKey() === 'Mixed' ? mixedRows(latin)
+      : ((ebdRows(latin))[protoKey()] || []);
+  }
+  // eBird 明细按需加载：ebd_data/<slug>.js（{协议: 行数组}），切来源后选中鸟种才加载
+  var ebdDataFailed = {};
+  function ebdRows(latin) {
+    var s = byLatin[String(latin).toLowerCase()];
+    var slug = s ? s[2] : '';
+    if (!slug) return {};
+    return (window.__SP_ED || {})[slug] || {};
+  }
+  function ensureEbdData(latin, cb) {
+    var s = byLatin[String(latin).toLowerCase()];
+    var slug = s ? s[2] : '';
+    if (!slug) return cb(false);
+    if ((window.__SP_ED || {})[slug]) return cb(true);
+    if (ebdDataFailed[slug]) return cb(false);
+    loadScript('ebd_data/' + slug + '.js', function () {
+      if ((window.__SP_ED || {})[slug]) cb(true);
+      else { ebdDataFailed[slug] = 1; cb(false); }
+    });
+  }
+  // 记录中心明细按需加载：dist_data/<slug>.js 加载一次后进 window.__SP_DATA
+  var rcDataFailed = {};
+  function ensureRcData(latin, cb) {
+    var s = byLatin[String(latin).toLowerCase()];
+    var slug = s ? s[2] : '';
+    if (!slug) return cb(false);
+    if ((window.__SP_DATA || {})[slug]) return cb(true);
+    if (rcDataFailed[slug]) return cb(false);
+    loadScript('dist_data/' + slug + '.js', function () {
+      if ((window.__SP_DATA || {})[slug]) cb(true);
+      else { rcDataFailed[slug] = 1; cb(false); }
+    });
+  }
+
+  var input = document.getElementById('speciesInput');
+  var suggestEl = document.getElementById('suggest');
+  var MAX_SUG = window.innerWidth <= 600 ? 5 : 8;
+  var sugList = [], sugIdx = -1, composing = false;
+  // 建议排序用全国总量（常见种优先）：rc=记录次数和，ebd=含种清单数和
+  var byLatin = {}, spCount = {}, hotList = [];
+  function rebuildIndex() {
+    byLatin = {};
+    species.forEach(function (s) { byLatin[String(s[1]).toLowerCase()] = s; });
+    spCount = {};
+    if (SRC === 'ebd') {
+      // eBird 建议排序用主文件预计算的含种清单数合计（stot）
+      Object.keys(EBD.stot || {}).forEach(function (latin) {
+        spCount[latin] = EBD.stot[latin];
+      });
+    } else {
+      // 记录中心：主文件预计算的全国总次数，无需拉明细
+      Object.keys(rcTotals).forEach(function (latin) { spCount[latin] = rcTotals[latin]; });
+    }
+    hotList = species.slice().sort(byCount);
+    rebuildProvSelect();
+  }
+  function byCount(a, b) {
+    var d = (spCount[b[1]] || 0) - (spCount[a[1]] || 0);
+    return d || String(a[0]).localeCompare(String(b[0]), 'zh');
+  }
+
+  function hideSuggest() { suggestEl.style.display = 'none'; sugIdx = -1; }
+
+  function paintSuggest(items) {
+    if (!items.length) { hideSuggest(); return; }
+    sugList = items;
+    var html = '';
+    for (var j = 0; j < sugList.length; j++) {
+      html += '<div class="item" data-i="' + j + '">' + escHtml(sugList[j][0])
+        + (sugList[j][1] ? '<span class="lat">' + escHtml(sugList[j][1]) + '</span>' : '')
+        + '</div>';
+    }
+    suggestEl.innerHTML = html;
+    suggestEl.style.display = 'block';
+    sugIdx = -1;
+  }
+
+  // 空输入时显示常见鸟（按全国总量排序，rebuildIndex 里维护），仍限制条数避免遮挡输入法
+  var MAX_EMPTY = window.innerWidth <= 600 ? 10 : 20;
+
+  function showSuggest(q) {
+    q = String(q || '').trim().toLowerCase();
+    if (!q) { paintSuggest(hotList.slice(0, MAX_EMPTY)); return; }
+    var head = [], rest = [];
+    for (var i = 0; i < species.length; i++) {
+      var name = String(species[i][0] || ''), latin = String(species[i][1] || '');
+      var nl = name.toLowerCase(), ll = latin.toLowerCase();
+      if (nl.indexOf(q) === 0) head.push(species[i]);
+      else if (nl.indexOf(q) > -1 || ll.indexOf(q) > -1) rest.push(species[i]);
+    }
+    head.sort(byCount);
+    rest.sort(byCount);
+    paintSuggest(head.concat(rest).slice(0, MAX_SUG));
+  }
+
+  function highlightSuggest() {
+    var items = suggestEl.querySelectorAll('.item');
+    for (var i = 0; i < items.length; i++) {
+      if (i === sugIdx) {
+        items[i].className = 'item on';
+        if (items[i].scrollIntoView) items[i].scrollIntoView({ block: 'nearest' });
+      } else {
+        items[i].className = 'item';
+      }
+    }
+  }
+
+  function pickSuggest(i) {
+    var s = sugList[i];
+    if (!s) return;
+    input.value = s[0];
+    hideSuggest();
+    render();
+    try { input.blur(); } catch (e) {}   // 手机上收起输入法
+  }
+
+  var slider = document.getElementById('slider');
+  var sliderLabel = document.getElementById('sliderLabel');
+  var selProv = document.getElementById('selProv');
+  var info = document.getElementById('info');
+  var scaleLine = document.getElementById('scaleBarLine');
+  var scaleText = document.getElementById('scaleText');
+  function havMeters(lng1, lat1, lng2) {
+    var R = 6371000, p = Math.PI / 180, dLng = (lng2 - lng1) * p;
+    var a = Math.cos(lat1 * p) * Math.cos(lat1 * p) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.sqrt(a));
+  }
+  function updateScale() {
+    try {
+      var size = amap.getSize(), b = amap.getBounds(), c = amap.getCenter();
+      if (!size || !size.width || !b || !b.northEast || !b.southWest) return;
+      var meters = havMeters(b.southWest.lng, c.lat, b.northEast.lng);
+      var mpp = meters / size.width;
+      if (!isFinite(mpp) || mpp <= 0) return;
+      var raw = mpp * 100, pow = Math.pow(10, Math.floor(Math.log10(raw)));
+      var norm = raw / pow, nice = norm >= 5 ? 5 : (norm >= 2 ? 2 : 1);
+      var dist = nice * pow, px = dist / mpp;
+      scaleLine.style.width = Math.round(px) + 'px';
+      scaleText.textContent = dist >= 1000 ? (dist / 1000) + ' km' : Math.round(dist) + ' m';
+    } catch (e) {}
+  }
+  amap.on('zoomend', updateScale);
+  amap.on('moveend', updateScale);
+  updateScale();
+
+  var FN_CENTER = [104.2, 35.5];
+  var DIST_YEARS = 4.0;
+  var statsEl = document.getElementById('stats');
+  function fmtNum(n) {
+    try { return Number(n).toLocaleString('zh-CN'); } catch (e) { return String(n); }
+  }
+  function renderStats(sp) {
+    if (!sp || !statsEl) { if (statsEl) statsEl.style.display = 'none'; return; }
+    var rows = rowsOf(sp[1]);
+    var prov = selProv.value;
+    var months = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    var byProv = {}, total = 0, deno = 0;
+    rows.forEach(function (r) {
+      var c = cities[r[0]];
+      if (!c) return;
+      if (prov && c[1] !== prov) return;
+      var m = Math.ceil(r[1] / 2);
+      if (m < 1 || m > 12) return;
+      var n = SRC === 'ebd' ? (r[3] || 0) : r[2];
+      if (!n) return;
+      months[m - 1] += n;
+      if (c[1]) byProv[c[1]] = (byProv[c[1]] || 0) + n;
+      total += n;
+    });
+    if (SRC === 'ebd') {
+      // 分母：该协议（混合=三协议合计）全部清单数（含未出现该种的城×半月）
+      var pk = protoKey();
+      var denoLists = pk === 'Mixed' ? EBD_MIX_PROTOCOLS : [pk];
+      denoLists.forEach(function (p) {
+        (totalsMap[p] || []).forEach(function (t) {
+          var c = cities[t[0]];
+          if (!c) return;
+          if (prov && c[1] !== prov) return;
+          deno += t[2] || 0;
+        });
+      });
+    }
+    if (!total) { statsEl.style.display = 'none'; return; }
+    var maxM = Math.max.apply(null, months);
+    var topM = months.map(function (v, i) { return [i + 1, v]; })
+      .filter(function (x) { return x[1] > 0; })
+      .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 3);
+    var topP = Object.keys(byProv)
+      .map(function (p) { return [p, byProv[p]]; })
+      .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5);
+    var unit = SRC === 'ebd' ? ' 份清单' : ' 条';
+    var html;
+    if (SRC === 'ebd') {
+      var avg = deno ? (100 * total / deno) : 0;
+      html = '<div class="sum">含该种清单 <b>' + fmtNum(total)
+        + '</b> / 总清单 <b>' + fmtNum(deno) + '</b> · 平均出现率 <b>'
+        + avg.toFixed(1) + '%</b></div>';
+    } else {
+      html = '<div class="sum">近 ' + DIST_YEARS + ' 年共 <b>' + fmtNum(total)
+        + '</b> 条 · 年均 <b>' + fmtNum(Math.round(total / DIST_YEARS))
+        + '</b> 条</div>';
+    }
+    html += '<div class="chart">';
+    for (var i = 0; i < 12; i++) {
+      var h = maxM ? Math.max(3, Math.round(months[i] / maxM * 100)) : 3;
+      var hot = (months[i] === maxM && maxM > 0) ? ' hot' : '';
+      html += '<div class="col' + hot + '" title="' + (i + 1) + '月：'
+        + fmtNum(months[i]) + unit + '"><i style="height:' + h + '%"></i></div>';
+    }
+    html += '</div><div class="ax">';
+    for (var j = 1; j <= 12; j++) html += '<span>' + j + '</span>';
+    html += '</div>';
+    if (topM.length) {
+      html += '<div class="line">旺季：' + topM.map(function (x) {
+        return x[0] + '月 <b>' + fmtNum(x[1]) + '</b>';
+      }).join(' · ') + '</div>';
+    }
+    if (topP.length) {
+      html += '<div class="line">省份：' + topP.map(function (x) {
+        return x[0] + ' <b>' + fmtNum(x[1]) + '</b>';
+      }).join(' · ') + '</div>';
+    }
+    // eBird 补充信息（B2 居留型 + B3 每人时强度；ebd_info.js 预计算，可缺失）
+    var EBI = window.EBD_INFO || {};
+    var inf = EBI[String(sp[1] || '').toLowerCase().replace(/\s+/g, ' ').trim()];
+    if (inf) {
+      if (inf[0]) {
+        var confZh = {high: '高', medium: '中', low: '低'}[inf[1]] || '';
+        html += '<div class="line">居留型（eBird 推断）：<b>' + inf[0] + '</b>'
+          + (confZh ? ' · 置信度 ' + confZh : '') + '</div>';
+      }
+      var eff = [];
+      if (inf[2] != null) eff.push('每百人时 <b>' + inf[2] + '</b> 只');
+      if (inf[3] != null) eff.push('约 <b>' + inf[3] + '</b> 人时/只');
+      if (eff.length) {
+        html += '<div class="line">观察强度（eBird）：' + eff.join(' · ') + '</div>';
+      }
+      html += '<div class="sup-note">由 eBird EBD 数据推断（全国口径），仅供参照</div>';
+    }
+    statsEl.innerHTML = html;
+    statsEl.style.display = 'block';
+  }
+  var resetView = document.getElementById('resetView');
+  var panel = document.getElementById('birdPanel');
+  var pTitle = document.getElementById('pTitle');
+  var pMeta = document.getElementById('pMeta');
+
+  function rebuildProvSelect() {
+    while (selProv.options.length > 1) selProv.remove(1);
+    var provs = {};
+    cities.forEach(function (c) { if (c[1]) provs[c[1]] = 1; });
+    Object.keys(provs).sort().forEach(function (p) {
+      var o = document.createElement('option'); o.value = p; o.textContent = p;
+      selProv.appendChild(o);
+    });
+  }
+
+  var currentLatin = '';
+  var currentPoints = [];
+
+  function halfLabel(h) {
+    if (h <= 0) return '全部时间';
+    var m = Math.ceil(h / 2), part = (h % 2 === 1) ? '上半月' : '下半月';
+    return m + '月' + part;
+  }
+
+  function resolveSpecies(text) {
+    text = String(text || '').trim().toLowerCase();
+    if (!text) return null;
+    if (byLatin[text]) return byLatin[text];
+    for (var i = 0; i < species.length; i++) {
+      if (String(species[i][0]).toLowerCase() === text) return species[i];
+    }
+    for (var j = 0; j < species.length; j++) {
+      if (String(species[j][0]).toLowerCase().indexOf(text) > -1) return species[j];
+    }
+    return null;
+  }
+
+  function colorFor(n) {
+    if (SRC === 'ebd') {
+      // 出现率（%）分档
+      if (n >= 25) return '#0d47a1';
+      if (n >= 10) return '#1565c0';
+      if (n >= 5) return '#1e88e5';
+      if (n >= 1) return '#42a5f5';
+      return '#90caf9';
+    }
+    if (n >= 20) return '#0d47a1';
+    if (n >= 10) return '#1565c0';
+    if (n >= 5) return '#1e88e5';
+    if (n >= 2) return '#42a5f5';
+    return '#90caf9';
+  }
+
+  var renderToken = 0;
+  function render() {
+    var sp = resolveSpecies(input.value);
+    var hv = parseInt(slider.value, 10) || 0;
+    sliderLabel.textContent = halfLabel(hv);
+    if (!sp) {
+      renderToken++;
+      chart.setOption({ series: [{ data: [] }] });
+      info.textContent = input.value ? '未找到该鸟种' : '请输入鸟种名';
+      currentPoints = [];
+      renderStats(null);
+      return;
+    }
+    var token = ++renderToken;
+    var ensure = (SRC === 'ebd') ? ensureEbdData : ensureRcData;
+    info.textContent = sp[0] + ' · 加载数据…';
+    ensure(sp[1], function (ok) {
+      if (token !== renderToken) return;
+      if (!ok) {
+        chart.setOption({ series: [{ data: [] }] });
+        currentPoints = [];
+        info.textContent = sp[0] + ' · 数据缺失，请重新运行 map --mode dist';
+        return;
+      }
+      doRender(sp, token);
+    });
+  }
+
+  function doRender(sp, token) {
+    if (token !== renderToken) return;
+    currentLatin = sp[1];
+    renderStats(sp);
+    var rows = rowsOf(currentLatin);
+    var h = parseInt(slider.value, 10) || 0;
+    var prov = selProv.value;
+    var agg = {}, aggN = {}, aggT = {};
+    var tl = SRC === 'ebd' ? totLook() : null;
+    rows.forEach(function (r) {
+      var idx = r[0], rh = r[1];
+      if (h > 0 && rh !== h) return;
+      var c = cities[idx];
+      if (!c) return;
+      if (prov && c[1] !== prov) return;
+      if (SRC === 'ebd') {
+        aggN[idx] = (aggN[idx] || 0) + (r[3] || 0);
+        aggT[idx] = (aggT[idx] || 0) + (tl[r[0] + ',' + r[1]] || 0);
+        if (h > 0) agg[idx] = r[2];   // 单半月：直接用该格出现率
+      } else {
+        agg[idx] = (agg[idx] || 0) + r[2];
+      }
+    });
+    if (SRC === 'ebd' && h === 0) {
+      // 全部时间：加权出现率 = Σ含种清单 ÷ Σ总清单（跨半月合并）
+      Object.keys(aggN).forEach(function (idx) {
+        agg[idx] = aggT[idx] ? Math.round(1000 * aggN[idx] / aggT[idx]) / 10 : 0;
+      });
+    }
+    var out = Object.keys(agg).map(function (idx) {
+      var c = cities[idx];
+      var v = agg[idx];
+      var n = SRC === 'ebd' ? (aggN[idx] || 0) : v;
+      return {
+        name: c[0] || '',
+        value: [c[2], c[3], v],
+        city: c[0], province: c[1], count: n,
+        rate: SRC === 'ebd' ? v : null,
+        symbolSize: Math.max(8, Math.min(30, 6 + Math.sqrt(v) * 4)),
+        itemStyle: {
+          color: colorFor(v), borderColor: '#fff', borderWidth: 1.5,
+          opacity: 0.9, shadowBlur: 6, shadowColor: 'rgba(0,0,0,.4)'
+        }
+      };
+    });
+    chart.setOption({ series: [{ data: out }] });
+    currentPoints = out;
+    info.textContent = sp[0] + ' · ' + halfLabel(h) + ' · ' + out.length
+      + ' 个城市' + (SRC === 'ebd' ? '（出现率）' : '');
+
+  }
+
+  input.addEventListener('change', render);
+  input.addEventListener('focus', function () { showSuggest(input.value); });
+  input.addEventListener('click', function () { showSuggest(input.value); });
+  input.addEventListener('input', function () {
+    if (composing) return;
+    showSuggest(input.value);
+    if (input.value.length >= 2) render();
+  });
+  input.addEventListener('compositionstart', function () { composing = true; });
+  input.addEventListener('compositionend', function () {
+    composing = false;
+    showSuggest(input.value);
+    if (input.value.length >= 2) render();
+  });
+  input.addEventListener('keydown', function (e) {
+    var open = suggestEl.style.display === 'block';
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!open) { showSuggest(input.value); return; }
+      e.preventDefault();
+      if (!sugList.length) return;
+      sugIdx = (sugIdx + (e.key === 'ArrowDown' ? 1 : -1) + sugList.length) % sugList.length;
+      highlightSuggest();
+    } else if (e.key === 'Enter') {
+      if (open && sugIdx >= 0) { e.preventDefault(); pickSuggest(sugIdx); }
+      else { hideSuggest(); render(); }
+    } else if (e.key === 'Escape') {
+      hideSuggest();
+    }
+  });
+  input.addEventListener('blur', function () { setTimeout(hideSuggest, 150); });
+  // 点击输入框和建议列表以外的任何位置（包括地图）都收起列表
+  document.addEventListener('pointerdown', function (e) {
+    if (e.target === input || suggestEl.contains(e.target)) return;
+    hideSuggest();
+    try { input.blur(); } catch (e2) {}
+  }, true);
+  suggestEl.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  suggestEl.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('.item') : null;
+    if (!el) return;
+    pickSuggest(parseInt(el.getAttribute('data-i'), 10));
+  });
+  slider.addEventListener('input', render);
+  selProv.addEventListener('change', render);
+
+  // 数据来源切换：rc=记录中心；ebd=eBird 出现率（按需加载 ebd_dist.js）
+  var selSource = document.getElementById('selSource');
+  var selProtoEl = document.getElementById('selProto');
+  var protoLabel = document.getElementById('protoLabel');
+  var ebdLoadFailed = false;
+  function loadEbd(cb) {
+    if (EBD) return cb();
+    if (ebdLoadFailed) {
+      info.textContent = 'ebd_dist.js 缺失（运行 map --mode dist 生成）';
+      return;
+    }
+    info.textContent = '正在加载 eBird 数据…';
+    var s = document.createElement('script');
+    s.src = 'ebd_dist.js';
+    s.onload = function () { EBD = window.EBD_DIST || null; cb(); };
+    s.onerror = function () {
+      ebdLoadFailed = true;
+      info.textContent = 'ebd_dist.js 加载失败';
+      selSource.value = 'rc';
+    };
+    document.body.appendChild(s);
+  }
+  function applySource() {
+    _mixedTot = null; _totLook = null;   // 分母查找表随来源失效
+    if (selSource.value === 'ebd') {
+      loadEbd(function () {
+        if (!EBD || !EBD.cities || !EBD.cities.length) {
+          info.textContent = 'ebd_dist.js 无数据';
+          selSource.value = 'rc';
+          applySource();
+          return;
+        }
+        SRC = 'ebd';
+        cities = EBD.cities; species = EBD.species;
+        dataMap = {}; totalsMap = EBD.totals || {};
+        selProtoEl.style.display = '';
+        if (protoLabel) protoLabel.style.display = '';
+        rebuildIndex();
+        render();
+      });
+    } else {
+      SRC = 'rc';
+      cities = DIST.cities || []; species = DIST.species || [];
+      dataMap = {}; totalsMap = {};
+      selProtoEl.style.display = 'none';
+      if (protoLabel) protoLabel.style.display = 'none';
+      rebuildIndex();
+      render();
+    }
+  }
+  selSource.addEventListener('change', applySource);
+  selProtoEl.addEventListener('change', render);
+  resetView.addEventListener('click', function() {
+    chart.setOption({ amap: { center: FN_CENTER, zoom: fitChinaZoom(0.9) } });
+    setTimeout(updateScale, 200);
+  });
+  window.addEventListener('resize', function() {
+    chart.resize();
+    setTimeout(updateScale, 100);
+  });
+
+  var ptToken = 0;
+  // src -> ''(未加载)|'loading'|'done'|'error'；loading 期间的回调排队，
+  // 加载完成后依次执行（同一文件并发请求只发一次）
+  var loadedScripts = {}, scriptCbs = {};
+  function flushCbs(src) {
+    var cbs = scriptCbs[src] || [];
+    scriptCbs[src] = [];
+    for (var i = 0; i < cbs.length; i++) {
+      try { cbs[i](); } catch (e) {}
+    }
+  }
+  function loadScript(src, cb) {
+    var st = loadedScripts[src];
+    if (st === 'done' || st === 'error') return cb();
+    if (st === 'loading') { (scriptCbs[src] = scriptCbs[src] || []).push(cb); return; }
+    loadedScripts[src] = 'loading';
+    var el = document.createElement('script');
+    el.src = src;
+    el.onload = function () { loadedScripts[src] = 'done'; flushCbs(src); cb(); };
+    el.onerror = function () { loadedScripts[src] = 'error'; flushCbs(src); cb(); };
+    document.body.appendChild(el);
+  }
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  // 点城市后按需加载：城市名 -> 该鸟种点位 -> 城市点位名
+  function fillCityPoints(city, slug, token) {
+    var box = document.getElementById('pPts');
+    if (!box) return;
+    box.innerHTML = '<span class="loading">加载点位…</span>';
+    loadScript('dist_pts/cities.js', function () {
+      var list = window.__SP_CITIES || [];
+      var ci = list.indexOf(city);
+      if (ci < 0) { box.innerHTML = ''; return; }
+      loadScript('dist_pts/' + slug + '.js', function () {
+        var rows = ((window.__SP_PTS || {})[slug] || []).filter(function (r) {
+          return r[0] === ci;
+        }).sort(function (a, b) { return b[2] - a[2]; });
+        if (!rows.length) { box.innerHTML = ''; return; }
+        loadScript('dist_pts/pt-' + ci + '.js', function () {
+          if (token !== ptToken) return;
+          var names = (window.__SP_PTS_DICT || {})[ci] || [];
+          var html = '<div class="pts-title">该市具体鸟点（按记录次数）</div>';
+          html += rows.map(function (r) {
+            return '<span class="pt">' + escHtml(names[r[1]] || '')
+              + '<b>' + r[2] + '</b></span>';
+          }).join('');
+          box.innerHTML = html;
+        });
+      });
+    });
+  }
+
+  chart.on('click', function (p) {
+    if (p.componentType !== 'series' || !p.data) return;
+    var d = p.data;
+    var sp = resolveSpecies(input.value) || ['', '', ''];
+    var token = ++ptToken;
+    pTitle.textContent = (d.city || d.name) + (d.province ? '（' + d.province + '）' : '');
+    pMeta.innerHTML =
+      '<div>鸟种：<b>' + escHtml(sp[0]) + '</b>'
+      + (sp[1] ? '<br/><span style="color:#999;font-size:11px;">' + escHtml(sp[1]) + '</span>' : '')
+      + '</div>'
+      + '<div style="margin-top:6px;">时间段：' + halfLabel(parseInt(slider.value, 10) || 0) + '</div>'
+      + (d.rate != null
+          ? '<div>出现率：<b>' + d.rate.toFixed(1) + '%</b>（含种清单 '
+            + d.count + ' 份）</div>'
+          : '<div>记录次数：<b>' + d.count + '</b></div>')
+      + '<div id="pPts" class="pts"></div>'
+      + '<div style="margin-top:8px;color:#999;font-size:11px;">点地图空白处关闭</div>';
+    panel.style.display = 'block';
+    // 点位明细（dist_pts/）按记录中心 slug 命名，仅 rc 来源可加载
+    var pslug = (SRC === 'rc') ? sp[2] : '';
+    if (pslug && d.city) fillCityPoints(d.city, pslug, token);
+    try { chart.dispatchAction({ type: 'highlight', seriesIndex: 0, dataIndex: p.dataIndex }); } catch (e) {}
+  });
+  chart.getZr().on('click', function (e) {
+    if (!e.target) { panel.style.display = 'none'; ptToken++; }
+  });
+  document.getElementById('pClose').addEventListener('click', function () {
+    panel.style.display = 'none';
+    ptToken++;
+  });
+
+  var link = document.getElementById('modeLink');
+  link.href = (location.protocol === 'file:') ? '鸟讯地图_全国.html' : './';
+  var rlink = document.getElementById('regionLink');
+  if (rlink) {
+    rlink.href = (location.protocol === 'file:') ? '地区鸟类_全国.html' : 'region.html';
+  }
+
+  rebuildIndex();
+  render();
+}
+</script>
+
+<script>window._AMapSecurityConfig = {securityJsCode: "8ca7feb6b8b7b991d7c2d1729ebe2d10"};</script>
+<script src="echarts.min.js" onload="mark('e',1)" onerror="loadFallback('e','https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js')"></script>
+<script src="https://webapi.amap.com/maps?v=2.0&key=da973e365f9144e9feee0a00aa99bcdc" onload="mark('a',1)" onerror="mark('a',-1)"></script>
+<script src="echarts-extension-amap.min.js" onload="mark('e2',1)" onerror="loadFallback('e2','https://s4.zstatic.net/npm/echarts-extension-amap@1.12.0/dist/echarts-extension-amap.min.js')"></script>
+<script src="species_dist.js" onload="mark('d',1)" onerror="mark('d',-1)"></script>
+<script src="ebd_info.js"></script>
+</body>
+</html>

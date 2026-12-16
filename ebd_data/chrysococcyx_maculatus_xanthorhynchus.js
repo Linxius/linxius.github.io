@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["chrysococcyx_maculatus_xanthorhynchus"]={"Traveling":[[292,23,1.2,1]]};

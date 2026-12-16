@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["apus_leuconyx"]={"Traveling":[[162,9,8.6,5],[180,11,1.2,2]],"Incidental":[[180,11,2.4,1]]};

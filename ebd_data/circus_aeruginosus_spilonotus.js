@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["circus_aeruginosus_spilonotus"]={"Traveling":[[95,5,11.2,10]]};

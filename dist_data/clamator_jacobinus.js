@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["clamator_jacobinus"]=[[5,19,10],[15,20,1],[150,13,1]];

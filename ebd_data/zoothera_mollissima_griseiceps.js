@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["zoothera_mollissima_griseiceps"]={"Traveling":[[21,1,0.8,1],[149,5,0.5,1]],"Incidental":[[351,6,16.7,1]]};

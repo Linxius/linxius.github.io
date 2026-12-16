@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["aegithalos_caudatus_x_glaucogularis"]={"Stationary":[[6,1,0.8,3],[51,24,0.4,1]],"Traveling":[[6,1,0.1,1],[6,2,0.3,2],[6,3,1.0,6],[6,4,0.3,2],[6,6,0.1,1],[51,22,0.2,2]],"Incidental":[[6,4,1.4,2],[51,22,1.0,1]]};

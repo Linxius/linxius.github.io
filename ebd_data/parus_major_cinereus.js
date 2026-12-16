@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["parus_major_cinereus"]={"Traveling":[[81,6,10.0,1],[81,24,28.6,2],[322,6,3.1,1]]};

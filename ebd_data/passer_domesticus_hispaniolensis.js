@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["passer_domesticus_hispaniolensis"]={"Stationary":[[342,13,0.9,1]],"Traveling":[[342,13,0.2,1],[342,14,0.5,1],[342,15,3.2,1]]};

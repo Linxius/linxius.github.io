@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["sula_granti"]=[[112,92,1],[118,5,16]];

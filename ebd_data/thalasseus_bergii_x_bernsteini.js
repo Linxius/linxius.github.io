@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["thalasseus_bergii_x_bernsteini"]={"Traveling":[[196,15,10.0,4],[266,14,1.6,1]]};

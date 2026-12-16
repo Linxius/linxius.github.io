@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["oceanites_oceanicus"]={"Stationary":[[178,13,14.6,31],[223,15,25.7,9]],"Traveling":[[55,13,1.4,1],[178,13,5.7,31]],"Incidental":[[178,13,1.6,2]]};

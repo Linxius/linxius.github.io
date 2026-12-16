@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["fulmarus_glacialis"]={"Incidental":[[105,21,12.5,1]]};

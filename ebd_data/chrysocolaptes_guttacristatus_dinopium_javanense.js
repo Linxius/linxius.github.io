@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["chrysocolaptes_guttacristatus_dinopium_javanense"]={"Traveling":[[141,9,0.2,1]]};

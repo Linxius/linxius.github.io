@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["lanius_vittatus"]={"Stationary":[[162,14,14.3,1],[223,9,1.7,1]]};

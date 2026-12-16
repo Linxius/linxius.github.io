@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["pterodroma_hypoleuca"]=[[6,241,1],[6,395,1]];

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["helopsaltes_fasciolatus_amnicola"]={"Traveling":[[178,10,0.1,1]]};

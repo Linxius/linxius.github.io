@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ardea_cinerea_purpurea"]={"Traveling":[[131,19,0.3,1],[196,4,5.0,1],[221,4,0.4,1],[221,19,0.6,2]]};

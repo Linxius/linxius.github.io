@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["pitta_brachyura"]={"Traveling":[[180,8,1.7,3],[180,9,1.1,1]]};

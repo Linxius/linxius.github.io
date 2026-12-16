@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["buteo_eagle_sp"]={"Traveling":[[64,4,1.4,1]]};

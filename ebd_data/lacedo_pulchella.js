@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["lacedo_pulchella"]={"Stationary":[[292,13,2.6,1],[292,15,7.1,1],[292,16,25.0,4]],"Traveling":[[292,15,1.7,1]]};

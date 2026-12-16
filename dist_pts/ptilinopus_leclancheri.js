@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["ptilinopus_leclancheri"]=[[270,196,1],[369,138,1]];

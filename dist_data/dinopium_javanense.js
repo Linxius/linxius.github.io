@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["dinopium_javanense"]=[[15,14,1],[15,17,1],[255,5,1]];

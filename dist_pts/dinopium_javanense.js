@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["dinopium_javanense"]=[[306,2,1],[306,63,1]];

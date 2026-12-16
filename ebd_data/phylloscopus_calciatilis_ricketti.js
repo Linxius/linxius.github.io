@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["phylloscopus_calciatilis_ricketti"]={"Traveling":[[255,6,1.6,1]]};

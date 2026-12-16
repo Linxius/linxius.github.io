@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["niltava_davidi_sundara_oatesi"]={"Traveling":[[39,8,0.9,1],[95,19,1.5,1],[261,12,0.2,1],[351,10,0.2,1]]};

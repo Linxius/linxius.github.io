@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["onychoprion_fuscatus_anaethetus"]={"Stationary":[[6,13,0.7,1],[6,18,0.3,1],[178,13,0.5,1]],"Traveling":[[6,13,0.5,2],[67,15,6.2,2],[178,13,0.2,1]]};

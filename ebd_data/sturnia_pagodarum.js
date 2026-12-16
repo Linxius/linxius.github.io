@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["sturnia_pagodarum"]={"Traveling":[[180,8,1.7,3]]};

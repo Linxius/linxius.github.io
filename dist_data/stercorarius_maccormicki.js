@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["stercorarius_maccormicki"]=[[37,9,10],[183,10,1]];

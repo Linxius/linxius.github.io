@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["pseudobulweria_rostrata"]=[[4,4,1],[118,3,1]];

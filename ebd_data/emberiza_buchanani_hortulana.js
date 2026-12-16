@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["emberiza_buchanani_hortulana"]={"Traveling":[[342,12,0.9,4],[342,13,0.6,3]]};

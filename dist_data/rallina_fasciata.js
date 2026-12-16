@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["rallina_fasciata"]=[[15,10,3],[321,13,4]];

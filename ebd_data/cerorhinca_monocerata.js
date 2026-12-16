@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["cerorhinca_monocerata"]={"Traveling":[[163,2,3.3,3]]};

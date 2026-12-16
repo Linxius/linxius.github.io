@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["turdus_dissimilis_x_cardis"]={"Traveling":[[297,23,3.7,1],[311,6,6.7,1],[311,10,6.1,3],[311,11,3.1,2],[311,14,12.9,4]]};

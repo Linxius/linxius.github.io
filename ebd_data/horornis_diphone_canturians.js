@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["horornis_diphone_canturians"]={"Traveling":[[6,8,0.2,2],[6,9,0.1,1],[6,21,0.4,3],[6,22,0.3,2],[278,9,0.2,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["tragopan_blythii"]=[[150,11,1],[367,17,1]];

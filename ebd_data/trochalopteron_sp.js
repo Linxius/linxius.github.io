@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["trochalopteron_sp"]={"Traveling":[[95,16,1.5,1],[119,16,16.7,1],[129,8,1.0,1]]};

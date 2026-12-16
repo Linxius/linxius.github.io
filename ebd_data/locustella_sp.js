@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["locustella_sp"]={"Traveling":[[25,20,2.8,3],[51,19,0.1,1],[221,21,0.4,1]]};

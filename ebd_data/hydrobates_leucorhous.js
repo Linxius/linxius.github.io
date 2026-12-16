@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["hydrobates_leucorhous"]={"Traveling":[[67,13,35.3,6]]};

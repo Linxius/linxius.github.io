@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["thalasseus_sp"]={"Traveling":[[266,13,1.9,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["agapornis_roseicollis"]={"Traveling":[[51,7,0.1,1],[278,17,0.2,1]],"Incidental":[[6,7,0.5,1]]};

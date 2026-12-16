@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["psittacula_sp"]={"Traveling":[[141,2,0.3,2],[141,11,3.7,2]]};

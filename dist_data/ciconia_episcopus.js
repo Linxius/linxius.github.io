@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["ciconia_episcopus"]=[[5,2,6],[199,3,1]];

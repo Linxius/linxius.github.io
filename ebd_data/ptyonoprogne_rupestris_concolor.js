@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ptyonoprogne_rupestris_concolor"]={"Traveling":[[164,11,4.8,1]]};

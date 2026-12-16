@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["locustella_tacsanowskia_davidi"]={"Stationary":[[51,16,0.5,1]],"Traveling":[[51,9,0.0,1],[51,17,0.8,10]],"Incidental":[[343,10,0.2,1]]};

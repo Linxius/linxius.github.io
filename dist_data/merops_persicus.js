@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["merops_persicus"]=[[174,10,1]];

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["nucifraga_caryocatactes_hemispila"]={"Stationary":[[137,11,7.7,2],[137,12,5.0,1]]};

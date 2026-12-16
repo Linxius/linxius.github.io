@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["platalea_leucorodia_x_minor"]={"Traveling":[[6,4,0.2,1],[6,9,0.2,2]]};

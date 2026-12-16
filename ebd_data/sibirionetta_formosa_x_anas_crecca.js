@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["sibirionetta_formosa_x_anas_crecca"]={"Traveling":[[51,5,0.1,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["pomatorhinus_ruficollis_schisticeps"]={"Traveling":[[141,1,0.8,2]]};

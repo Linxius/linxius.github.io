@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["passer_fiaveolus"]=[[10,108,1],[139,19,1],[306,44,1],[306,279,4]];

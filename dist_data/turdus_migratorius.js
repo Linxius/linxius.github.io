@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["turdus_migratorius"]=[[382,20,6],[382,21,10]];

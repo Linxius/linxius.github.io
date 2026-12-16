@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["strix_sp"]={"Traveling":[[39,1,0.8,2]]};

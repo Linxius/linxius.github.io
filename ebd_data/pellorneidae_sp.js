@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["pellorneidae_sp"]={"Traveling":[[292,12,2.7,5],[292,24,0.3,1]]};

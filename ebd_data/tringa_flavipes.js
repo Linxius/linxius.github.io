@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["tringa_flavipes"]={"Stationary":[[55,7,1.4,1],[161,7,60.0,30],[161,8,20.0,1]],"Traveling":[[161,7,14.1,13],[161,8,2.9,2]],"Incidental":[[161,7,13.6,3]]};

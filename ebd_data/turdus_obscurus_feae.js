@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["turdus_obscurus_feae"]={"Traveling":[[51,9,0.0,1],[100,17,4.2,1]]};

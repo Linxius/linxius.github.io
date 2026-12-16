@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["phylloscopus_sindianus_collybita"]={"Stationary":[[165,18,14.3,1]],"Traveling":[[43,10,3.0,1],[342,7,28.6,2],[342,11,0.2,1],[342,12,0.2,1]]};

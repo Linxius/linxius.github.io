@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["psittaciformes_sp_parakeet_sp"]={"Traveling":[[141,11,5.6,3],[141,13,3.8,2]]};

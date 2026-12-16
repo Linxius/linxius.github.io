@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ardeola_speciosa"]={"Stationary":[[6,11,3.6,7],[51,11,1.2,4]],"Traveling":[[6,11,6.6,43],[51,11,1.7,26]],"Incidental":[[6,11,1.3,3],[51,11,0.9,2]]};

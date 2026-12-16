@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["falco_sp_large_falcon_sp"]={"Traveling":[[169,17,9.1,1]],"Incidental":[[39,23,4.2,1],[164,21,5.3,1]]};

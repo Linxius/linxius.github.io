@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["phaethon_rubricauda"]={"Stationary":[[223,14,16.7,1]],"Traveling":[[148,6,2.9,2]]};

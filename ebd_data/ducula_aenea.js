@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ducula_aenea"]={"Traveling":[[141,16,4.8,2]]};

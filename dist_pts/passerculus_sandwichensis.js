@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["passerculus_sandwichensis"]=[[282,37,1],[314,210,1]];

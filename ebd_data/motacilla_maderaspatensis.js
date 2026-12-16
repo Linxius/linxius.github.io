@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["motacilla_maderaspatensis"]={"Stationary":[[162,8,6.7,1],[162,14,14.3,1]],"Traveling":[[162,8,2.6,1],[162,10,10.0,1]]};

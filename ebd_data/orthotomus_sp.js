@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["orthotomus_sp"]={"Traveling":[[292,22,1.4,4]]};

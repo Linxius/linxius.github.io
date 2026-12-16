@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["psilopogon_sp"]={"Traveling":[[121,3,1.3,1]]};

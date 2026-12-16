@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["larvivora_ruficeps"]=[[325,6,1],[362,9,1]];

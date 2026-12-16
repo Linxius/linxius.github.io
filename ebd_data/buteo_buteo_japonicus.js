@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["buteo_buteo_japonicus"]={"Stationary":[[124,5,25.0,1]]};

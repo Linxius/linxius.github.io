@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["anser_caerulescens_x_albifrons"]={"Traveling":[[192,1,3.8,4],[192,23,2.1,2]]};

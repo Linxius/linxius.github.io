@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["mergellus_lophodytes_mergus_sp"]={"Stationary":[[354,4,20.0,2]],"Traveling":[[51,7,0.1,1],[61,1,1.2,1],[178,24,0.3,2],[192,24,1.6,2],[225,22,10.0,2],[354,4,3.4,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["tringa_solitaria"]=[[146,276,1],[279,160,1]];

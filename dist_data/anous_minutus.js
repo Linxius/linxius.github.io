@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["anous_minutus"]=[[37,9,1],[140,8,1],[140,9,109],[240,13,1]];

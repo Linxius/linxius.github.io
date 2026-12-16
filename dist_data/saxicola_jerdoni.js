@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["saxicola_jerdoni"]=[[0,7,1],[3,3,1],[5,12,1],[13,4,1],[15,19,1]];

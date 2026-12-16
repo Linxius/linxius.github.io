@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["gygis_candida"]={"Stationary":[[178,13,5.6,12]],"Traveling":[[6,13,0.5,2],[178,13,3.3,18]],"Incidental":[[178,13,0.8,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["sarkidiornis_melanotos"]={"Stationary":[[95,15,4.3,1]]};

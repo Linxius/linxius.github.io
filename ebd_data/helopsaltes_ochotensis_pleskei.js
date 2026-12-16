@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["helopsaltes_ochotensis_pleskei"]={"Traveling":[[6,20,0.3,3],[306,17,11.1,2]]};

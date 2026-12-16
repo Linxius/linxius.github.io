@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["cuculus_canorus_optatus"]={"Traveling":[[6,18,0.2,2],[98,19,0.6,1],[131,17,0.5,1],[221,8,0.4,1],[316,13,33.3,1]]};

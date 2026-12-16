@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["linaria_flavirostris_cannabina"]={"Traveling":[[342,13,0.6,3]]};

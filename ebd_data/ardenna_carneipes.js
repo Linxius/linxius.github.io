@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["ardenna_carneipes"]={"Traveling":[[105,9,3.5,5]],"Incidental":[[67,8,8.3,1]]};

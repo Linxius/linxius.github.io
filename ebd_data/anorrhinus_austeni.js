@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["anorrhinus_austeni"]={"Stationary":[[292,6,2.6,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["podiceps_auritus_nigricollis"]={"Stationary":[[6,23,0.4,1]],"Traveling":[[6,1,0.2,2],[6,2,0.1,1],[34,14,2.2,1],[320,15,6.7,1]]};

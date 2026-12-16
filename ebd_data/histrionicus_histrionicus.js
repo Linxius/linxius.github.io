@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["histrionicus_histrionicus"]={"Traveling":[[81,9,3.2,1],[81,10,24.2,8]]};

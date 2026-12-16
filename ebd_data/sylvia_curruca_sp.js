@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["sylvia_curruca_sp"]={"Traveling":[[43,12,2.0,1],[66,18,33.3,1],[264,14,8.3,1]]};

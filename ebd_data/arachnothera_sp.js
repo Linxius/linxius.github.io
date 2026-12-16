@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["arachnothera_sp"]={"Stationary":[[141,4,0.6,1]]};

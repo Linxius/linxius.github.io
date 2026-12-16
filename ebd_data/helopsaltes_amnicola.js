@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["helopsaltes_amnicola"]={"Stationary":[[96,12,59.1,13],[96,13,10.0,1]],"Traveling":[[96,12,47.6,20],[96,13,2.0,1]],"Incidental":[[96,12,23.5,4]]};

@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["antigone_antigone"]=[[194,2,1],[194,5,1],[194,18,1]];

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["tetraogallus_tibetanus_himalayensis"]={"Incidental":[[243,12,0.9,1]]};

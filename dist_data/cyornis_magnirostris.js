@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["cyornis_magnirostris"]=[[4,15,1],[332,10,2],[332,12,2]];

@@ -1,0 +1,1 @@
+(window.__SP_PTS=window.__SP_PTS||{})["gyps_bengalensis"]=[[163,94,1],[174,38,2],[261,30,1]];

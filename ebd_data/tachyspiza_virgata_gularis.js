@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["tachyspiza_virgata_gularis"]={"Stationary":[[53,19,3.2,1]],"Traveling":[[6,23,0.1,1],[68,5,1.2,1],[221,7,0.3,1]]};

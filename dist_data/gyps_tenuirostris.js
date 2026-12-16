@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["gyps_tenuirostris"]=[[330,8,1]];

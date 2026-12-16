@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["lymnocryptes_minimus"]={"Stationary":[[200,15,16.7,1]],"Traveling":[[196,24,2.0,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["tringa_melanoleuca"]={"Stationary":[[257,16,9.8,5]],"Traveling":[[257,16,8.1,15]],"Incidental":[[257,16,9.1,2]]};

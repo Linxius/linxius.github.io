@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["gavia_arctica_pacifica"]={"Traveling":[[163,2,2.2,2]]};

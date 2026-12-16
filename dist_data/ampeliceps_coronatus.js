@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["ampeliceps_coronatus"]=[[5,9,1],[5,19,7],[29,1,2],[150,21,1],[188,10,1],[279,20,1]];

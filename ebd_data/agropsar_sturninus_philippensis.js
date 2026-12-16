@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["agropsar_sturninus_philippensis"]={"Stationary":[[6,18,0.3,1]],"Traveling":[[6,8,0.1,1],[6,19,0.4,4],[86,18,1.3,3],[266,18,0.9,1],[276,9,1.9,2]],"Incidental":[[6,18,0.6,1],[86,18,4.5,1]]};

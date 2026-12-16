@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["hirundapus_celebensis"]=[[321,17,4]];

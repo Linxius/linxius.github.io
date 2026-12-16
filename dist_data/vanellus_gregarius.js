@@ -1,0 +1,1 @@
+(window.__SP_DATA=window.__SP_DATA||{})["vanellus_gregarius"]=[[174,15,1]];

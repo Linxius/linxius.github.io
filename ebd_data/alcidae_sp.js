@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["alcidae_sp"]={"Traveling":[[163,2,1.1,1]]};

@@ -1,0 +1,1 @@
+(window.__SP_ED=window.__SP_ED||{})["carduelis_carduelis"]={"Stationary":[[24,19,7.1,1]],"Traveling":[[24,20,6.7,1],[252,19,6.7,1],[342,24,50.0,2]]};
