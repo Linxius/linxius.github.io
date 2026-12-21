@@ -1,5 +1,5 @@
 /* 鸟讯地图 Service Worker：静态资源与数据分片缓存 */
-const CACHE = 'birdmap-60ddb5c5';
+const CACHE = 'birdmap-a63d7f04';
 const TIMEOUT_MS = 3000;
 
 self.addEventListener('install', function () {
